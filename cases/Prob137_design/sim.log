@@ -1,0 +1,7 @@
+VCD info: dumpfile wave.vcd opened for output.
+tb.sv:45: $finish called at 4526 (1ps)
+Hint: Output 'done' has 60 mismatches. First mismatch occurred at time 110.
+Hint: Total mismatched samples is 60 out of 905 samples
+
+Simulation finished at 4526 ps
+Mismatches: 60 in 905 samples

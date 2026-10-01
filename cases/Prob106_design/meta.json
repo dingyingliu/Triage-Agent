@@ -1,0 +1,14 @@
+{
+  "problem": "Prob106_always_nolatches",
+  "side": "design",
+  "class": "comb",
+  "operator": "CAS",
+  "line_number": 15,
+  "original_line": "      16'he074: right = 1;",
+  "mutated_line": "",
+  "paired_same_site": true,
+  "mismatches": 2,
+  "samples": 30020,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

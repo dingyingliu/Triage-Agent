@@ -1,0 +1,14 @@
+{
+  "problem": "Prob051_gates4",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 9,
+  "original_line": "  assign out_and = &in;",
+  "mutated_line": "  assign out_and = |in;",
+  "paired_same_site": true,
+  "mismatches": 209,
+  "samples": 234,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

@@ -1,0 +1,9 @@
+VCD info: dumpfile wave.vcd opened for output.
+tb.sv:63: $finish called at 2166 (1ps)
+Hint: Output 'out_and' has 420 mismatches. First mismatch occurred at time 30.
+Hint: Output 'out_or' has no mismatches.
+Hint: Output 'out_xor' has no mismatches.
+Hint: Total mismatched samples is 420 out of 433 samples
+
+Simulation finished at 2166 ps
+Mismatches: 420 in 433 samples

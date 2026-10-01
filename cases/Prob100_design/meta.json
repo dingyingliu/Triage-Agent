@@ -1,0 +1,14 @@
+{
+  "problem": "Prob100_fsm3comb",
+  "side": "design",
+  "class": "comb",
+  "operator": "NEG",
+  "line_number": 16,
+  "original_line": "      D: next_state = in ? B : C;",
+  "mutated_line": "      D: next_state = in ? C : B;",
+  "paired_same_site": true,
+  "mismatches": 18,
+  "samples": 100,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

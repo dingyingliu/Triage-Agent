@@ -1,0 +1,14 @@
+{
+  "problem": "Prob076_always_case",
+  "side": "tb",
+  "class": "comb",
+  "operator": "CAS",
+  "line_number": 189,
+  "original_line": "      3'h4: out = data4;",
+  "mutated_line": "",
+  "paired_same_site": true,
+  "mismatches": 13,
+  "samples": 118,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

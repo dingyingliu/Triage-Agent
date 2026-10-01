@@ -1,0 +1,14 @@
+{
+  "problem": "Prob070_ece241_2013_q2",
+  "side": "tb",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 197,
+  "original_line": "  assign pos1 = c & (~b|d)&(~a|d);",
+  "mutated_line": "  assign pos1 = c & (~b|d)&(~a&d);",
+  "paired_same_site": true,
+  "mismatches": 3,
+  "samples": 107,
+  "compile_warnings": [],
+  "log_presumes_design": true
+}

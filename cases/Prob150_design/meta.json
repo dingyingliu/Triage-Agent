@@ -1,0 +1,14 @@
+{
+  "problem": "Prob150_review2015_fsmonehot",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 22,
+  "original_line": "  assign Count_next = state[B3] | state[Count]&~done_counting;",
+  "mutated_line": "  assign Count_next = state[B3] | state[Count]|~done_counting;",
+  "paired_same_site": true,
+  "mismatches": 131,
+  "samples": 300,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

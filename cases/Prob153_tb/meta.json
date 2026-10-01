@@ -1,0 +1,14 @@
+{
+  "problem": "Prob153_gshare",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 339,
+  "original_line": "        if (train_mispredicted)",
+  "mutated_line": "        if (!(train_mispredicted))",
+  "paired_same_site": true,
+  "mismatches": 565,
+  "samples": 1083,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

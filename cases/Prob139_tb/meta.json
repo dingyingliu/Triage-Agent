@@ -1,0 +1,14 @@
+{
+  "problem": "Prob139_2013_q2bfsm",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 166,
+  "original_line": "      S1: next = x ? S1 : S10;",
+  "mutated_line": "      S1: next = x ? S10 : S1;",
+  "paired_same_site": true,
+  "mismatches": 756,
+  "samples": 1002,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

@@ -1,0 +1,14 @@
+{
+  "problem": "Prob081_7458",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 17,
+  "original_line": "  assign p1y = &{p1a, p1b, p1c} | &{p1d, p1e, p1f};",
+  "mutated_line": "  assign p1y = &{p1a, p1b, p1c} | |{p1d, p1e, p1f};",
+  "paired_same_site": true,
+  "mismatches": 381,
+  "samples": 439,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

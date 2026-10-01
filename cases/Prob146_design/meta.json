@@ -1,0 +1,14 @@
+{
+  "problem": "Prob146_fsm_serialdata",
+  "side": "design",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 27,
+  "original_line": "      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.",
+  "mutated_line": "      STOP: next = in ? ERR : DONE;  // stop bit is 1. Idle state is 1.",
+  "paired_same_site": true,
+  "mismatches": 64,
+  "samples": 905,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

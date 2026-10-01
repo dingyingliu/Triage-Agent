@@ -1,0 +1,14 @@
+{
+  "problem": "Prob151_review2015_fsm",
+  "side": "tb",
+  "class": "seq",
+  "operator": "REL",
+  "line_number": 255,
+  "original_line": "    if (state == Wait)",
+  "mutated_line": "    if (state != Wait)",
+  "paired_same_site": true,
+  "mismatches": 5066,
+  "samples": 5069,
+  "compile_warnings": [],
+  "log_presumes_design": true
+}

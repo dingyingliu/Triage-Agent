@@ -1,0 +1,14 @@
+{
+  "problem": "Prob044_vectorgates",
+  "side": "tb",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 172,
+  "original_line": "  assign out_or_bitwise = a | b;",
+  "mutated_line": "  assign out_or_bitwise = a & b;",
+  "paired_same_site": true,
+  "mismatches": 222,
+  "samples": 261,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

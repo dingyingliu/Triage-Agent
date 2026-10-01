@@ -1,0 +1,14 @@
+{
+  "problem": "Prob129_ece241_2013_q8",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 209,
+  "original_line": "      S: next = x ? S1 : S;",
+  "mutated_line": "      S: next = x ? S : S1;",
+  "paired_same_site": true,
+  "mismatches": 26,
+  "samples": 440,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

@@ -1,0 +1,9 @@
+VCD info: dumpfile wave.vcd opened for output.
+tb.sv:63: $finish called at 1241 (1ps)
+Hint: Output 'heater' has no mismatches.
+Hint: Output 'aircon' has 120 mismatches. First mismatch occurred at time 90.
+Hint: Output 'fan' has no mismatches.
+Hint: Total mismatched samples is 120 out of 248 samples
+
+Simulation finished at 1241 ps
+Mismatches: 120 in 248 samples

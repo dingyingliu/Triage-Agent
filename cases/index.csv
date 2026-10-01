@@ -1,0 +1,81 @@
+case_id,problem,side,class,operator,line_number,original_line,mutated_line,paired_same_site,mismatches,samples,log_presumes_design
+Prob150_design,Prob150_review2015_fsmonehot,design,comb,LOG,22,  assign Count_next = state[B3] | state[Count]&~done_counting;,  assign Count_next = state[B3] | state[Count]|~done_counting;,True,131,300,False
+Prob150_tb,Prob150_review2015_fsmonehot,tb,comb,LOG,230,  assign Count_next = state[B3] | state[Count]&~done_counting;,  assign Count_next = state[B3] | state[Count]|~done_counting;,True,131,300,False
+Prob087_design,Prob087_gates,design,comb,LOG,14,  assign out_and = a&b;,  assign out_and = a|b;,True,121,210,False
+Prob087_tb,Prob087_gates,tb,comb,LOG,219,  assign out_and = a&b;,  assign out_and = a|b;,True,121,210,False
+Prob143_design,Prob143_fsm_onehot,design,comb,LOG,10,  assign out1 = state[8] | state[9];,  assign out1 = state[8] & state[9];,True,45,224,False
+Prob143_tb,Prob143_fsm_onehot,tb,comb,LOG,195,  assign out1 = state[8] | state[9];,  assign out1 = state[8] & state[9];,True,45,224,False
+Prob072_design,Prob072_thermostat,design,comb,LOG,14,  assign aircon = (~mode & too_hot);,  assign aircon = (~mode | too_hot);,True,120,248,False
+Prob072_tb,Prob072_thermostat,tb,comb,LOG,208,  assign aircon = (~mode & too_hot);,  assign aircon = (~mode | too_hot);,True,120,248,False
+Prob094_design,Prob094_gatesv,design,comb,IDX,10,  assign out_any[3:1]  = in[2:0] | in[3:1];,  assign out_any[3:1]  = in[2:0] | in[3:0];,True,160,213,False
+Prob094_tb,Prob094_gatesv,tb,comb,IDX,173,  assign out_any[3:1]  = in[2:0] | in[3:1];,  assign out_any[3:1]  = in[2:0] | in[3:0];,True,160,213,False
+Prob106_design,Prob106_always_nolatches,design,comb,CAS,15,      16'he074: right = 1;,,True,2,30020,False
+Prob106_tb,Prob106_always_nolatches,tb,comb,CAS,188,      16'he074: right = 1;,,True,2,30020,False
+Prob114_design,Prob114_bugs_case,design,comb,CAS,18,      8'h1e: out = 2;,,True,5,1041,False
+Prob114_tb,Prob114_bugs_case,tb,comb,CAS,184,      8'h1e: out = 2;,,True,5,1041,False
+Prob092_design,Prob092_gatesv100,design,comb,LOG,13,"  assign out_different = in ^ { in[0], in[99:1] };","  assign out_different = in ~^ { in[0], in[99:1] };",True,201,201,False
+Prob092_tb,Prob092_gatesv100,tb,comb,LOG,150,"  assign out_different = in ^ { in[0], in[99:1] };","  assign out_different = in ~^ { in[0], in[99:1] };",True,201,201,False
+Prob132_design,Prob132_always_if2,design,comb,CON,21,      keep_driving = 1'b0;,      keep_driving = 1'b1;,True,56,121,False
+Prob132_tb,Prob132_always_if2,tb,comb,CON,182,      keep_driving = 1'b0;,      keep_driving = 1'b1;,True,56,121,False
+Prob052_design,Prob052_gates100,design,comb,LOG,9,  assign out_and = &in;,  assign out_and = |in;,True,420,433,False
+Prob052_tb,Prob052_gates100,tb,comb,LOG,191,  assign out_and = &in;,  assign out_and = |in;,True,420,433,False
+Prob044_design,Prob044_vectorgates,design,comb,LOG,10,  assign out_or_bitwise = a | b;,  assign out_or_bitwise = a & b;,True,222,261,False
+Prob044_tb,Prob044_vectorgates,tb,comb,LOG,172,  assign out_or_bitwise = a | b;,  assign out_or_bitwise = a & b;,True,222,261,False
+Prob070_design,Prob070_ece241_2013_q2,design,comb,LOG,14,  assign pos1 = c & (~b|d)&(~a|d);,  assign pos1 = c & (~b|d)&(~a&d);,True,15,107,False
+Prob070_tb,Prob070_ece241_2013_q2,tb,comb,LOG,197,  assign pos1 = c & (~b|d)&(~a|d);,  assign pos1 = c & (~b|d)&(~a&d);,True,3,107,True
+Prob123_design,Prob123_bugs_addsubz,design,comb,CON,13,      1: out = a - b;,      2: out = a - b;,True,61,118,False
+Prob123_tb,Prob123_bugs_addsubz,tb,comb,CON,186,      1: out = a - b;,      2: out = a - b;,True,61,118,False
+Prob039_design,Prob039_always_if,design,comb,NEG,12,  always @(*) out_always = (sel_b1 & sel_b2) ? b : a;,  always @(*) out_always = (sel_b1 & sel_b2) ? a : b;,True,51,114,False
+Prob039_tb,Prob039_always_if,tb,comb,NEG,177,  always @(*) out_always = (sel_b1 & sel_b2) ? b : a;,  always @(*) out_always = (sel_b1 & sel_b2) ? a : b;,True,51,114,False
+Prob081_design,Prob081_7458,design,comb,LOG,17,"  assign p1y = &{p1a, p1b, p1c} | &{p1d, p1e, p1f};","  assign p1y = &{p1a, p1b, p1c} | |{p1d, p1e, p1f};",True,381,439,False
+Prob081_tb,Prob081_7458,tb,comb,LOG,205,"  assign p1y = &{p1a, p1b, p1c} | &{p1d, p1e, p1f};","  assign p1y = &{p1a, p1b, p1c} | |{p1d, p1e, p1f};",True,381,439,False
+Prob097_design,Prob097_mux9to1v,design,comb,CAS,26,      4'h7: out = h;,,True,8,220,False
+Prob097_tb,Prob097_mux9to1v,tb,comb,CAS,204,      4'h7: out = h;,,True,8,220,False
+Prob079_design,Prob079_fsm3onehot,design,comb,LOG,12,  assign next_state[B] = (state[A] | state[B] | state[D]) & in;,  assign next_state[B] = (state[A] | state[B] | state[D]) | in;,True,88,200,False
+Prob079_tb,Prob079_fsm3onehot,tb,comb,LOG,144,  assign next_state[B] = (state[A] | state[B] | state[D]) & in;,  assign next_state[B] = (state[A] | state[B] | state[D]) | in;,True,88,200,False
+Prob076_design,Prob076_always_case,design,comb,CAS,19,      3'h4: out = data4;,,True,13,118,False
+Prob076_tb,Prob076_always_case,tb,comb,CAS,189,      3'h4: out = data4;,,True,13,118,False
+Prob100_design,Prob100_fsm3comb,design,comb,NEG,16,      D: next_state = in ? B : C;,      D: next_state = in ? C : B;,True,18,100,False
+Prob100_tb,Prob100_fsm3comb,tb,comb,NEG,146,      D: next_state = in ? B : C;,      D: next_state = in ? C : B;,True,18,100,False
+Prob051_design,Prob051_gates4,design,comb,LOG,9,  assign out_and = &in;,  assign out_and = |in;,True,209,234,False
+Prob051_tb,Prob051_gates4,tb,comb,LOG,163,  assign out_and = &in;,  assign out_and = |in;,True,209,234,False
+Prob155_design,Prob155_lemmings4,design,seq,REL,56,  assign aaah = (state == FALLL) || (state == FALLR);,  assign aaah = (state != FALLL) || (state == FALLR);,True,955,1003,False
+Prob155_tb,Prob155_lemmings4,tb,seq,REL,362,  assign aaah = (state == FALLL) || (state == FALLR);,  assign aaah = (state != FALLL) || (state == FALLR);,True,955,1003,False
+Prob153_design,Prob153_gshare,design,seq,NEG,40,        if (train_mispredicted),        if (!(train_mispredicted)),True,565,1083,False
+Prob153_tb,Prob153_gshare,tb,seq,NEG,339,        if (train_mispredicted),        if (!(train_mispredicted)),True,565,1083,False
+Prob156_design,Prob156_review2015_fancytimer,design,seq,ARI,63,      scount <= scount - 1'b1;,      scount <= scount + 1'b1;,True,169744,200000,True
+Prob156_tb,Prob156_review2015_fancytimer,tb,seq,ARI,284,      scount <= scount - 1'b1;,      scount <= scount + 1'b1;,True,144122,200000,True
+Prob152_design,Prob152_lemmings3,design,seq,NEG,33,      DIGR: next = ground ? DIGR : FALLR;,      DIGR: next = ground ? FALLR : DIGR;,True,15,443,False
+Prob152_tb,Prob152_lemmings3,tb,seq,NEG,275,      DIGR: next = ground ? DIGR : FALLR;,      DIGR: next = ground ? FALLR : DIGR;,True,15,443,False
+Prob141_design,Prob141_count_clock,design,seq,CON,26,      else if (enable[0]) ss[3:0] <= ss[3:0] + 1;,      else if (enable[0]) ss[3:0] <= ss[3:0] + 2;,True,199935,200000,False
+Prob141_tb,Prob141_count_clock,tb,seq,CON,292,      else if (enable[0]) ss[3:0] <= ss[3:0] + 1;,      else if (enable[0]) ss[3:0] <= ss[3:0] + 2;,True,199935,200000,False
+Prob151_design,Prob151_review2015_fsm,design,seq,REL,46,    if (state == Wait),    if (state != Wait),True,5066,5069,True
+Prob151_tb,Prob151_review2015_fsm,tb,seq,REL,255,    if (state == Wait),    if (state != Wait),True,5066,5069,True
+Prob149_design,Prob149_ece241_2013_q4,design,seq,CON,38,      C1: fr = 4'b0010;,      C1: fr = 4'b0011;,True,283,2040,False
+Prob149_tb,Prob149_ece241_2013_q4,tb,seq,CON,262,      C1: fr = 4'b0010;,      C1: fr = 4'b0011;,True,283,2040,False
+Prob142_design,Prob142_lemmings2,design,seq,NEG,19,      WL: next = ground ? (bump_left ? WR : WL) : FALLL;,      WL: next = ground ? (bump_left ? WL : WR) : FALLL;,True,165,441,False
+Prob142_tb,Prob142_lemmings2,tb,seq,NEG,232,      WL: next = ground ? (bump_left ? WR : WL) : FALLL;,      WL: next = ground ? (bump_left ? WL : WR) : FALLL;,True,165,441,False
+Prob144_design,Prob144_conwaylife,design,seq,ARI,28,        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i+1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;,        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i-1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;,True,5008,5023,False
+Prob144_tb,Prob144_conwaylife,tb,seq,ARI,227,        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i+1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;,        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i-1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;,True,10,5023,False
+Prob118_design,Prob118_history_shift,design,seq,RST,16,      predict_history = 0;,      predict_history = 1;,True,42,2055,True
+Prob118_tb,Prob118_history_shift,tb,seq,RST,239,      predict_history = 0;,      predict_history = 1;,True,42,2055,True
+Prob154_design,Prob154_fsm_ps2data,design,seq,NEG,18,      BYTE1: next = in3 ? BYTE2 : BYTE1;,      BYTE1: next = in3 ? BYTE1 : BYTE2;,True,820,1619,False
+Prob154_tb,Prob154_fsm_ps2data,tb,seq,NEG,163,      BYTE1: next = in3 ? BYTE2 : BYTE1;,      BYTE1: next = in3 ? BYTE1 : BYTE2;,True,820,1619,False
+Prob148_design,Prob148_2013_q2afsm,design,seq,IDX,21,         else if (r[2]) next = D;,         else if (r[1]) next = D;,True,128,1054,False
+Prob148_tb,Prob148_2013_q2afsm,tb,seq,IDX,217,         else if (r[2]) next = D;,         else if (r[1]) next = D;,True,128,1054,False
+Prob146_design,Prob146_fsm_serialdata,design,seq,NEG,27,      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.,      STOP: next = in ? ERR : DONE;  // stop bit is 1. Idle state is 1.,True,64,905,False
+Prob146_tb,Prob146_fsm_serialdata,tb,seq,NEG,186,      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.,      STOP: next = in ? ERR : DONE;  // stop bit is 1. Idle state is 1.,True,64,905,False
+Prob127_design,Prob127_lemmings1,design,seq,REL,28,  assign walk_right = (state==WR);,  assign walk_right = (state!=WR);,True,229,229,True
+Prob127_tb,Prob127_lemmings1,tb,seq,REL,219,  assign walk_right = (state==WR);,  assign walk_right = (state!=WR);,True,229,229,True
+Prob140_design,Prob140_fsm_hdlc,design,seq,NEG,29,      SDISC: state <= in ? S1 : S0;,      SDISC: state <= in ? S0 : S1;,True,2,801,False
+Prob140_tb,Prob140_fsm_hdlc,tb,seq,NEG,174,      SDISC: state <= in ? S1 : S0;,      SDISC: state <= in ? S0 : S1;,True,2,801,False
+Prob075_design,Prob075_counter_2bc,design,seq,NEG,13,    else if (train_valid) begin,    else if (!(train_valid)) begin,True,761,1051,False
+Prob075_tb,Prob075_counter_2bc,tb,seq,NEG,216,    else if (train_valid) begin,    else if (!(train_valid)) begin,True,761,1051,False
+Prob139_design,Prob139_2013_q2bfsm,design,seq,NEG,24,      S1: next = x ? S1 : S10;,      S1: next = x ? S10 : S1;,True,756,1002,False
+Prob139_tb,Prob139_2013_q2bfsm,tb,seq,NEG,166,      S1: next = x ? S1 : S10;,      S1: next = x ? S10 : S1;,True,756,1002,False
+Prob129_design,Prob129_ece241_2013_q8,design,seq,NEG,20,      S: next = x ? S1 : S;,      S: next = x ? S : S1;,True,26,440,False
+Prob129_tb,Prob129_ece241_2013_q8,tb,seq,NEG,209,      S: next = x ? S1 : S;,      S: next = x ? S : S1;,True,26,440,False
+Prob137_design,Prob137_fsm_serial,design,seq,NEG,15,      START: next = in ? START : B0;  // start bit is 0,      START: next = in ? B0 : START;  // start bit is 0,True,60,905,False
+Prob137_tb,Prob137_fsm_serial,tb,seq,NEG,163,      START: next = in ? START : B0;  // start bit is 0,      START: next = in ? B0 : START;  // start bit is 0,True,60,905,False
+Prob068_design,Prob068_countbcd,design,seq,IDX,9,"  wire [3:0] enable = { q[11:0]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};","  wire [3:0] enable = { q[11:1]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};",True,35194,39805,False
+Prob068_tb,Prob068_countbcd,tb,seq,IDX,187,"  wire [3:0] enable = { q[11:0]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};","  wire [3:0] enable = { q[11:1]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};",True,35195,39805,False

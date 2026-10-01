@@ -1,0 +1,14 @@
+{
+  "problem": "Prob142_lemmings2",
+  "side": "design",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 19,
+  "original_line": "      WL: next = ground ? (bump_left ? WR : WL) : FALLL;",
+  "mutated_line": "      WL: next = ground ? (bump_left ? WL : WR) : FALLL;",
+  "paired_same_site": true,
+  "mismatches": 165,
+  "samples": 441,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

@@ -1,0 +1,11 @@
+VCD info: dumpfile wave.vcd opened for output.
+Hint: Your FSM didn't pass the sample timing diagram posted with the problem statement. Perhaps try debugging that?
+TIMEOUT
+tb.sv:216: $finish called at 1000000 (1ps)
+Hint: Output 'count' has 143388 mismatches. First mismatch occurred at time 10130.
+Hint: Output 'counting' has 956 mismatches. First mismatch occurred at time 20130.
+Hint: Output 'done' has 448 mismatches. First mismatch occurred at time 20130.
+Hint: Total mismatched samples is 144122 out of 200000 samples
+
+Simulation finished at 1000000 ps
+Mismatches: 144122 in 200000 samples

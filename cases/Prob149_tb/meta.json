@@ -1,0 +1,14 @@
+{
+  "problem": "Prob149_ece241_2013_q4",
+  "side": "tb",
+  "class": "seq",
+  "operator": "CON",
+  "line_number": 262,
+  "original_line": "      C1: fr = 4'b0010;",
+  "mutated_line": "      C1: fr = 4'b0011;",
+  "paired_same_site": true,
+  "mismatches": 283,
+  "samples": 2040,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

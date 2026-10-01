@@ -1,0 +1,9 @@
+VCD info: dumpfile wave.vcd opened for output.
+Hint: Your circuit passes on the 12 required input combinations, but doesn't match the don't-care cases. Are you using minimal SOP and POS?
+tb.sv:63: $finish called at 535 (1ps)
+Hint: Output 'out_sop' has no mismatches.
+Hint: Output 'out_pos' has 3 mismatches. First mismatch occurred at time 250.
+Hint: Total mismatched samples is 3 out of 107 samples
+
+Simulation finished at 535 ps
+Mismatches: 3 in 107 samples

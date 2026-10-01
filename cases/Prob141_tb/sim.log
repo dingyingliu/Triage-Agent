@@ -1,0 +1,11 @@
+VCD info: dumpfile wave.vcd opened for output.
+TIMEOUT
+tb.sv:261: $finish called at 1000000 (1ps)
+Hint: Output 'pm' has 86400 mismatches. First mismatch occurred at time 434270.
+Hint: Output 'hh' has 177947 mismatches. First mismatch occurred at time 38270.
+Hint: Output 'mm' has 196187 mismatches. First mismatch occurred at time 2870.
+Hint: Output 'ss' has 196613 mismatches. First mismatch occurred at time 30.
+Hint: Total mismatched samples is 199935 out of 200000 samples
+
+Simulation finished at 1000000 ps
+Mismatches: 199935 in 200000 samples

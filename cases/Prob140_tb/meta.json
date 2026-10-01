@@ -1,0 +1,14 @@
+{
+  "problem": "Prob140_fsm_hdlc",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 174,
+  "original_line": "      SDISC: state <= in ? S1 : S0;",
+  "mutated_line": "      SDISC: state <= in ? S0 : S1;",
+  "paired_same_site": true,
+  "mismatches": 2,
+  "samples": 801,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

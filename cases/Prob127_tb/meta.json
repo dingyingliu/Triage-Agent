@@ -1,0 +1,14 @@
+{
+  "problem": "Prob127_lemmings1",
+  "side": "tb",
+  "class": "seq",
+  "operator": "REL",
+  "line_number": 219,
+  "original_line": "  assign walk_right = (state==WR);",
+  "mutated_line": "  assign walk_right = (state!=WR);",
+  "paired_same_site": true,
+  "mismatches": 229,
+  "samples": 229,
+  "compile_warnings": [],
+  "log_presumes_design": true
+}

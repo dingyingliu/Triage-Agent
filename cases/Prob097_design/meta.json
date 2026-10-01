@@ -1,0 +1,14 @@
+{
+  "problem": "Prob097_mux9to1v",
+  "side": "design",
+  "class": "comb",
+  "operator": "CAS",
+  "line_number": 26,
+  "original_line": "      4'h7: out = h;",
+  "mutated_line": "",
+  "paired_same_site": true,
+  "mismatches": 8,
+  "samples": 220,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

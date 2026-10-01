@@ -1,0 +1,8 @@
+VCD info: dumpfile wave.vcd opened for output.
+Hint: Your reset doesn't seem to be working.
+tb.sv:104: $finish called at 10276 (1ps)
+Hint: Output 'predict_history' has 42 mismatches. First mismatch occurred at time 10.
+Hint: Total mismatched samples is 42 out of 2055 samples
+
+Simulation finished at 10276 ps
+Mismatches: 42 in 2055 samples

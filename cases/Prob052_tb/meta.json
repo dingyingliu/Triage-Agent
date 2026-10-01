@@ -1,0 +1,14 @@
+{
+  "problem": "Prob052_gates100",
+  "side": "tb",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 191,
+  "original_line": "  assign out_and = &in;",
+  "mutated_line": "  assign out_and = |in;",
+  "paired_same_site": true,
+  "mismatches": 420,
+  "samples": 433,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

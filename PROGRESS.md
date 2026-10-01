@@ -15,3 +15,10 @@
 - Measured full judge prompt on clean cases: median 6,920 chars, p90 10,085, max 18,456 (about 2.3k / 3.4k / 6.2k tokens at chars/3). sim.log median 240 chars.
 - Output tokens are the unknown and dominate cost for reasoning models; smoke test will measure.
 - Next: Dingying confirms budget split and model shortlist; then build cases (section 5).
+
+## 2026-10-02, cases built, checkpoint A
+- Plan 1 agreed: largest 40 problems, thinking off, ~15 models; budget 5 USD testing + 15 USD run (DEVIATIONS 7-11).
+- inject.py (tokenizer, 8 operators) with test_inject.py (6 groups, pass). build_cases.py builds and simulates in WSL (~1 min).
+- Result: 80 cases from 40 problems (20 comb, 20 seq), all pairs on the same site, 9 logs flagged log_presumes_design, max operator share NEG 30%.
+- review_sample.md written. STOPPED at checkpoint A, waiting for Dingying's go.
+- Next after go: prereg.md (7.2), judge_prompt.py, smoke test on the shortlist.

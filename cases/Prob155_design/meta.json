@@ -1,0 +1,14 @@
+{
+  "problem": "Prob155_lemmings4",
+  "side": "design",
+  "class": "seq",
+  "operator": "REL",
+  "line_number": 56,
+  "original_line": "  assign aaah = (state == FALLL) || (state == FALLR);",
+  "mutated_line": "  assign aaah = (state != FALLL) || (state == FALLR);",
+  "paired_same_site": true,
+  "mismatches": 955,
+  "samples": 1003,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

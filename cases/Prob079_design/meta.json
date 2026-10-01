@@ -1,0 +1,14 @@
+{
+  "problem": "Prob079_fsm3onehot",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 12,
+  "original_line": "  assign next_state[B] = (state[A] | state[B] | state[D]) & in;",
+  "mutated_line": "  assign next_state[B] = (state[A] | state[B] | state[D]) | in;",
+  "paired_same_site": true,
+  "mismatches": 88,
+  "samples": 200,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

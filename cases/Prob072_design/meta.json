@@ -1,0 +1,14 @@
+{
+  "problem": "Prob072_thermostat",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 14,
+  "original_line": "  assign aircon = (~mode & too_hot);",
+  "mutated_line": "  assign aircon = (~mode | too_hot);",
+  "paired_same_site": true,
+  "mismatches": 120,
+  "samples": 248,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

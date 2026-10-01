@@ -1,0 +1,14 @@
+{
+  "problem": "Prob114_bugs_case",
+  "side": "design",
+  "class": "comb",
+  "operator": "CAS",
+  "line_number": 18,
+  "original_line": "      8'h1e: out = 2;",
+  "mutated_line": "",
+  "paired_same_site": true,
+  "mismatches": 5,
+  "samples": 1041,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

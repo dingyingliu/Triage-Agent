@@ -1,0 +1,14 @@
+{
+  "problem": "Prob092_gatesv100",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 13,
+  "original_line": "  assign out_different = in ^ { in[0], in[99:1] };",
+  "mutated_line": "  assign out_different = in ~^ { in[0], in[99:1] };",
+  "paired_same_site": true,
+  "mismatches": 201,
+  "samples": 201,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

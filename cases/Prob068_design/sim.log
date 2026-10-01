@@ -1,0 +1,8 @@
+VCD info: dumpfile wave.vcd opened for output.
+tb.sv:68: $finish called at 199026 (1ps)
+Hint: Output 'ena' has 38 mismatches. First mismatch occurred at time 13030.
+Hint: Output 'q' has 35190 mismatches. First mismatch occurred at time 13040.
+Hint: Total mismatched samples is 35194 out of 39805 samples
+
+Simulation finished at 199026 ps
+Mismatches: 35194 in 39805 samples

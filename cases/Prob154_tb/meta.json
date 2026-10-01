@@ -1,0 +1,14 @@
+{
+  "problem": "Prob154_fsm_ps2data",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 163,
+  "original_line": "      BYTE1: next = in3 ? BYTE2 : BYTE1;",
+  "mutated_line": "      BYTE1: next = in3 ? BYTE1 : BYTE2;",
+  "paired_same_site": true,
+  "mismatches": 820,
+  "samples": 1619,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

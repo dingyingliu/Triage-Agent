@@ -1,0 +1,14 @@
+{
+  "problem": "Prob094_gatesv",
+  "side": "tb",
+  "class": "comb",
+  "operator": "IDX",
+  "line_number": 173,
+  "original_line": "  assign out_any[3:1]  = in[2:0] | in[3:1];",
+  "mutated_line": "  assign out_any[3:1]  = in[2:0] | in[3:0];",
+  "paired_same_site": true,
+  "mismatches": 160,
+  "samples": 213,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

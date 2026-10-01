@@ -1,0 +1,14 @@
+{
+  "problem": "Prob141_count_clock",
+  "side": "design",
+  "class": "seq",
+  "operator": "CON",
+  "line_number": 26,
+  "original_line": "      else if (enable[0]) ss[3:0] <= ss[3:0] + 1;",
+  "mutated_line": "      else if (enable[0]) ss[3:0] <= ss[3:0] + 2;",
+  "paired_same_site": true,
+  "mismatches": 199935,
+  "samples": 200000,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

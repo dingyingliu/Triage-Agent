@@ -1,0 +1,14 @@
+{
+  "problem": "Prob039_always_if",
+  "side": "design",
+  "class": "comb",
+  "operator": "NEG",
+  "line_number": 12,
+  "original_line": "  always @(*) out_always = (sel_b1 & sel_b2) ? b : a;",
+  "mutated_line": "  always @(*) out_always = (sel_b1 & sel_b2) ? a : b;",
+  "paired_same_site": true,
+  "mismatches": 51,
+  "samples": 114,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

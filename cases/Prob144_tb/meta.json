@@ -1,0 +1,14 @@
+{
+  "problem": "Prob144_conwaylife",
+  "side": "tb",
+  "class": "seq",
+  "operator": "ARI",
+  "line_number": 227,
+  "original_line": "        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i+1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;",
+  "mutated_line": "        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i-1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;",
+  "paired_same_site": true,
+  "mismatches": 10,
+  "samples": 5023,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

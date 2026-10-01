@@ -1,0 +1,14 @@
+{
+  "problem": "Prob156_review2015_fancytimer",
+  "side": "design",
+  "class": "seq",
+  "operator": "ARI",
+  "line_number": 63,
+  "original_line": "      scount <= scount - 1'b1;",
+  "mutated_line": "      scount <= scount + 1'b1;",
+  "paired_same_site": true,
+  "mismatches": 169744,
+  "samples": 200000,
+  "compile_warnings": [],
+  "log_presumes_design": true
+}

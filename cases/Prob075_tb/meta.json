@@ -1,0 +1,14 @@
+{
+  "problem": "Prob075_counter_2bc",
+  "side": "tb",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 216,
+  "original_line": "    else if (train_valid) begin",
+  "mutated_line": "    else if (!(train_valid)) begin",
+  "paired_same_site": true,
+  "mismatches": 761,
+  "samples": 1051,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

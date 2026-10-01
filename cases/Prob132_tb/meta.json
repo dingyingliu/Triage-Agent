@@ -1,0 +1,14 @@
+{
+  "problem": "Prob132_always_if2",
+  "side": "tb",
+  "class": "comb",
+  "operator": "CON",
+  "line_number": 182,
+  "original_line": "      keep_driving = 1'b0;",
+  "mutated_line": "      keep_driving = 1'b1;",
+  "paired_same_site": true,
+  "mismatches": 56,
+  "samples": 121,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

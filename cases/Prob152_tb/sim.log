@@ -1,0 +1,10 @@
+VCD info: dumpfile wave.vcd opened for output.
+tb.sv:94: $finish called at 2216 (1ps)
+Hint: Output 'walk_left' has 4 mismatches. First mismatch occurred at time 540.
+Hint: Output 'walk_right' has 6 mismatches. First mismatch occurred at time 520.
+Hint: Output 'aaah' has 7 mismatches. First mismatch occurred at time 510.
+Hint: Output 'digging' has 13 mismatches. First mismatch occurred at time 510.
+Hint: Total mismatched samples is 15 out of 443 samples
+
+Simulation finished at 2216 ps
+Mismatches: 15 in 443 samples

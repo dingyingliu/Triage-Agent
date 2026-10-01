@@ -1,0 +1,14 @@
+{
+  "problem": "Prob148_2013_q2afsm",
+  "side": "tb",
+  "class": "seq",
+  "operator": "IDX",
+  "line_number": 217,
+  "original_line": "         else if (r[2]) next = D;",
+  "mutated_line": "         else if (r[1]) next = D;",
+  "paired_same_site": true,
+  "mismatches": 128,
+  "samples": 1054,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

@@ -1,0 +1,14 @@
+{
+  "problem": "Prob087_gates",
+  "side": "design",
+  "class": "comb",
+  "operator": "LOG",
+  "line_number": 14,
+  "original_line": "  assign out_and = a&b;",
+  "mutated_line": "  assign out_and = a|b;",
+  "paired_same_site": true,
+  "mismatches": 121,
+  "samples": 210,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

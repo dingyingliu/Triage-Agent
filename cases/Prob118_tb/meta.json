@@ -1,0 +1,14 @@
+{
+  "problem": "Prob118_history_shift",
+  "side": "tb",
+  "class": "seq",
+  "operator": "RST",
+  "line_number": 239,
+  "original_line": "      predict_history = 0;",
+  "mutated_line": "      predict_history = 1;",
+  "paired_same_site": true,
+  "mismatches": 42,
+  "samples": 2055,
+  "compile_warnings": [],
+  "log_presumes_design": true
+}

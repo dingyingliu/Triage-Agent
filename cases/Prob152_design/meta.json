@@ -1,0 +1,14 @@
+{
+  "problem": "Prob152_lemmings3",
+  "side": "design",
+  "class": "seq",
+  "operator": "NEG",
+  "line_number": 33,
+  "original_line": "      DIGR: next = ground ? DIGR : FALLR;",
+  "mutated_line": "      DIGR: next = ground ? FALLR : DIGR;",
+  "paired_same_site": true,
+  "mismatches": 15,
+  "samples": 443,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

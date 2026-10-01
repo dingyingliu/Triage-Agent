@@ -1,0 +1,14 @@
+{
+  "problem": "Prob068_countbcd",
+  "side": "tb",
+  "class": "seq",
+  "operator": "IDX",
+  "line_number": 187,
+  "original_line": "  wire [3:0] enable = { q[11:0]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};",
+  "mutated_line": "  wire [3:0] enable = { q[11:1]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};",
+  "paired_same_site": true,
+  "mismatches": 35195,
+  "samples": 39805,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}

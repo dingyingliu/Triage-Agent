@@ -1,0 +1,13 @@
+VCD info: dumpfile wave.vcd opened for output.
+Hint: The first test case should count for 2000 cycles. Your circuit counted 2003
+Hint: The second test case should count for 15000 cycles. Your circuit counted 13996
+Hint: Your FSM didn't pass the sample timing diagram posted with the problem statement. Perhaps try debugging that?
+TIMEOUT
+tb.sv:216: $finish called at 1000000 (1ps)
+Hint: Output 'count' has 168992 mismatches. First mismatch occurred at time 10130.
+Hint: Output 'counting' has 26578 mismatches. First mismatch occurred at time 20130.
+Hint: Output 'done' has 26070 mismatches. First mismatch occurred at time 20130.
+Hint: Total mismatched samples is 169744 out of 200000 samples
+
+Simulation finished at 1000000 ps
+Mismatches: 169744 in 200000 samples

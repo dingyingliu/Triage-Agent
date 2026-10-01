@@ -1,0 +1,9 @@
+item,count
+compile_error,14
+no_mismatch,40
+scan_under_2_sites,35
+scan_clean_fails,1
+scan_problems_tried,40
+scan_used_comb,20
+scan_used_seq,20
+problems_total,156

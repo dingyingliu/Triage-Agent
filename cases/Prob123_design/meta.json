@@ -1,0 +1,14 @@
+{
+  "problem": "Prob123_bugs_addsubz",
+  "side": "design",
+  "class": "comb",
+  "operator": "CON",
+  "line_number": 13,
+  "original_line": "      1: out = a - b;",
+  "mutated_line": "      2: out = a - b;",
+  "paired_same_site": true,
+  "mismatches": 61,
+  "samples": 118,
+  "compile_warnings": [],
+  "log_presumes_design": false
+}
