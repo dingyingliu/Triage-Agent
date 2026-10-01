@@ -6,3 +6,12 @@
 - Done: `git init` (branch main), `.gitignore`, empty `.env` + `.env.example`, `.venv` with `openai` 3.22.1 and `python-dotenv`. Logged in DEVIATIONS.md.
 - Open: folder-not-in-OneDrive not explicitly confirmed (path is outside `C:\Users\dingy\OneDrive`); GitHub remote URL; model list.
 - Next: Dingying adds key to `.env`; tiny OpenRouter test call; list models and propose a set; clone vendor repos (section 4).
+
+## 2026-10-02, key test, clones, input-size measurement
+- OpenRouter key works (tiny test call OK; key limit 20 USD, 0 used). Pushed repo to github.com/dingyingliu/Triage-Agent.
+- Cloned VerilogEval and MAGE (hashes in ENVIRONMENT.md). 156 problems, no _ifc.txt (DEVIATIONS 6).
+- MAGE judge: system prompt + one user turn (GENERATION_PROMPT with add_lineno on rtl and tb) + one user turn (ORDER_PROMPT + EXTRA_ORDER_PROMPT). No truncation of logs or code.
+- Toolchain check: built clean cases for all 156 problems in WSL iverilog 12; 155 pass, Prob099_m2014_q6c does not (excluded by 5.3 step 1).
+- Measured full judge prompt on clean cases: median 6,920 chars, p90 10,085, max 18,456 (about 2.3k / 3.4k / 6.2k tokens at chars/3). sim.log median 240 chars.
+- Output tokens are the unknown and dominate cost for reasoning models; smoke test will measure.
+- Next: Dingying confirms budget split and model shortlist; then build cases (section 5).
