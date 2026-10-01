@@ -22,3 +22,12 @@
 - Result: 80 cases from 40 problems (20 comb, 20 seq), all pairs on the same site, 9 logs flagged log_presumes_design, max operator share NEG 30%.
 - review_sample.md written. STOPPED at checkpoint A, waiting for Dingying's go.
 - Next after go: prereg.md (7.2), judge_prompt.py, smoke test on the shortlist.
+
+## 2026-10-02, prereg, judge prompt, smoke test
+- prereg.md committed at ebeb3af2f1a482156f0e239f65c1497ebb6c46a9 (text exactly as handoff 7.2).
+- judge_prompt.py: MAGE strings extracted from source at MAGE 90c9636 and asserted identical; add_lineno copied; messages = system, user, user (as SimJudge.chat). No truncation in MAGE, none here.
+- config.json: 15 slots, OpenRouter prices of 2026-10-02, max_tokens 2000, temperature 0 where supported.
+- run_judge.py. First smoke run (results/smoke_20261002_015536) crashed on a response with no usage block; only 1 record saved, other answers lost though billed. Fixed (records written as they complete, unexpected shapes logged). Folder kept, not overwritten.
+- Smoke run results/smoke_20261002_015636, cases Prob044_design + Prob052_tb (random.Random(20261002)): 13 models returned valid JSON on both cases; both Claude models blocked by Anthropic's content filter (DEVIATIONS 12).
+- Projected full run for the 13 working models: about $4.05 (measured tokens, inputs scaled x1.24 to the 80-case mean). Key spent so far $0.149.
+- STOPPED: Dingying picks the final model set before the full run.

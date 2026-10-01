@@ -1,0 +1,144 @@
+{
+  "prices_date": "2026-10-02",
+  "prices_source": "https://openrouter.ai/api/v1/models (USD per 1M tokens)",
+  "base_url": "https://openrouter.ai/api/v1",
+  "max_tokens": 2000,
+  "temperature": 0,
+  "reasoning_off_attempts": [
+    {
+      "enabled": false
+    },
+    {
+      "effort": "minimal"
+    },
+    {
+      "effort": "low"
+    }
+  ],
+  "budget_usd": {
+    "testing": 5,
+    "full_run": 15
+  },
+  "models": [
+    {
+      "slot": "gpt-6.1-sol",
+      "id": "openai/gpt-6.1-sol",
+      "tier": "frontier",
+      "price_in": 2.0,
+      "price_out": 10.0,
+      "temperature_supported": false
+    },
+    {
+      "slot": "claude-sonnet-5.5",
+      "id": "anthropic/claude-sonnet-5.5",
+      "tier": "frontier",
+      "price_in": 2.0,
+      "price_out": 10.0,
+      "temperature_supported": true
+    },
+    {
+      "slot": "gemini-3.1-pro",
+      "id": "google/gemini-3.1-pro-preview",
+      "tier": "frontier",
+      "price_in": 2.0,
+      "price_out": 12.0,
+      "temperature_supported": true
+    },
+    {
+      "slot": "grok-4.7",
+      "id": "x-ai/grok-4.7",
+      "tier": "frontier",
+      "price_in": 2.0,
+      "price_out": 6.0,
+      "temperature_supported": true
+    },
+    {
+      "slot": "claude-opus-5.5",
+      "id": "anthropic/claude-opus-5.5",
+      "tier": "frontier",
+      "price_in": 4.0,
+      "price_out": 20.0,
+      "temperature_supported": true
+    },
+    {
+      "slot": "gemini-3.8-flash",
+      "id": "google/gemini-3.8-flash",
+      "tier": "mid",
+      "price_in": 0.75,
+      "price_out": 3.75,
+      "temperature_supported": true
+    },
+    {
+      "slot": "glm-5.3",
+      "id": "z-ai/glm-5.3",
+      "tier": "mid",
+      "price_in": 0.2219,
+      "price_out": 3.39,
+      "temperature_supported": true
+    },
+    {
+      "slot": "qwen3.8-27b",
+      "id": "qwen/qwen3.8-27b",
+      "tier": "mid",
+      "price_in": 0.42,
+      "price_out": 3.0,
+      "temperature_supported": true
+    },
+    {
+      "slot": "kimi-k2.6",
+      "id": "moonshotai/kimi-k2.6",
+      "tier": "mid",
+      "price_in": 0.4341,
+      "price_out": 1.828,
+      "temperature_supported": true
+    },
+    {
+      "slot": "minimax-m3",
+      "id": "minimax/minimax-m3",
+      "tier": "mid",
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "temperature_supported": true
+    },
+    {
+      "slot": "deepseek-v4-pro",
+      "id": "deepseek/deepseek-v4-pro",
+      "tier": "cheap",
+      "price_in": 0.2088,
+      "price_out": 0.4176,
+      "temperature_supported": true
+    },
+    {
+      "slot": "deepseek-v4.1-flash",
+      "id": "deepseek/deepseek-v4.1-flash",
+      "tier": "cheap",
+      "price_in": 0.03,
+      "price_out": 0.5,
+      "temperature_supported": true
+    },
+    {
+      "slot": "gpt-6-luna",
+      "id": "openai/gpt-6-luna",
+      "tier": "cheap",
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "temperature_supported": false
+    },
+    {
+      "slot": "qwen3.8-flash",
+      "id": "qwen/qwen3.8-flash",
+      "tier": "cheap",
+      "price_in": 0.15,
+      "price_out": 0.47,
+      "temperature_supported": true
+    },
+    {
+      "slot": "glm-5.3-flash",
+      "id": "z-ai/glm-5.3-flash",
+      "tier": "cheap",
+      "price_in": 0.15,
+      "price_out": 0.5,
+      "temperature_supported": true
+    }
+  ]
+}

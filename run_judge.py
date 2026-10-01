@@ -1,0 +1,141 @@
+"""Run MAGE's judge on cases through OpenRouter (handoff 7.3 / 7.4, DEVIATIONS 8).
+
+python run_judge.py smoke  CASE1 CASE2      # all slots in config.json
+python run_judge.py full   all  --slots a,b # chosen slots, all 80 cases
+Each run writes to a new folder results/<kind>_<timestamp>/<slot>.jsonl. Nothing is overwritten.
+"""
+import argparse, csv, datetime, json, os, re, threading, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dotenv import load_dotenv
+from openai import OpenAI, APIStatusError, APITimeoutError, APIConnectionError
+import judge_prompt
+
+load_dotenv(".env")
+CFG = json.load(open("config.json"))
+client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url=CFG["base_url"], timeout=300)
+lock = threading.Lock()
+spent = 0.0
+stop = threading.Event()
+vendor_sem = {}
+reasoning_choice = {}  # slot -> the reasoning setting that was accepted
+
+
+def parse(content):
+    for attempt in ("strict", "block"):
+        try:
+            if attempt == "strict":
+                obj = json.loads(content, strict=False)
+            else:
+                obj = json.JSONDecoder(strict=False).raw_decode(content[content.index("{"):])[0]
+        except (ValueError, json.JSONDecodeError):
+            continue
+        v = obj.get("tb_needs_fix") if isinstance(obj, dict) else None
+        if isinstance(v, str) and v.lower() in ("true", "false"):  # pydantic bool coercion, as MAGE
+            v = v.lower() == "true"
+        if isinstance(v, bool) and "reasoning" in obj:
+            return v, None
+        return None, "missing or non-boolean fields"
+    return None, "unparseable JSON"
+
+
+def call(model, case_id, budget):
+    case = f"cases/{case_id}"
+    msgs = judge_prompt.messages(*(open(f"{case}/{f}", encoding="utf-8").read()
+                                   for f in ("spec.txt", "sim.log", "TopModule.sv", "tb.sv")))
+    base = {"model": model["id"], "messages": msgs, "max_tokens": CFG["max_tokens"]}
+    if model["temperature_supported"]:
+        base["temperature"] = CFG["temperature"]
+    tries = [reasoning_choice[model["slot"]]] if model["slot"] in reasoning_choice else CFG["reasoning_off_attempts"]
+    rec = dict(case_id=case_id, slot=model["slot"], model=model["id"])
+    with vendor_sem.setdefault(model["id"].split("/")[0], threading.Semaphore(4)):
+        for reasoning in tries:
+            if stop.is_set():
+                return None
+            for attempt in range(4):  # 1 try + 3 retries on API errors only
+                t0 = time.time()
+                try:
+                    r = client.chat.completions.create(**base, extra_body={"reasoning": reasoning, "usage": {"include": True}})
+                    break
+                except APIStatusError as e:
+                    if e.status_code == 400:  # setting rejected: try the next reasoning setting
+                        r, err = None, f"400: {str(e)[:300]}"
+                        break
+                    if e.status_code == 429 or e.status_code >= 500:
+                        r, err = None, f"{e.status_code}: {str(e)[:300]}"
+                        time.sleep(2 ** attempt * 5)
+                        continue
+                    raise
+                except (APITimeoutError, APIConnectionError) as e:
+                    r, err = None, repr(e)[:300]
+                    time.sleep(2 ** attempt * 5)
+            if r is not None:
+                reasoning_choice[model["slot"]] = reasoning
+                break
+        latency = time.time() - t0
+    if r is None:
+        rec.update(timestamp=datetime.datetime.now().isoformat(), api_error=err, prediction=None, invalid_reason="api_error")
+        return rec
+    if r.usage is None or not r.choices:
+        rec.update(timestamp=datetime.datetime.now().isoformat(), api_error="no usage/choices: " + r.model_dump_json()[:500],
+                   prediction=None, invalid_reason="api_error")
+        return rec
+    u = r.usage
+    extra = u.model_extra or {}
+    cost = extra.get("cost") or 0.0
+    details = getattr(u, "completion_tokens_details", None)
+    msg = r.choices[0].message
+    content = msg.content or ""
+    pred, why = parse(content)
+    if why and r.choices[0].finish_reason == "length":
+        why = "truncated"
+    if why and not content.strip():
+        why = "empty or refusal"
+    rec.update(timestamp=datetime.datetime.now().isoformat(),
+               settings={k: base[k] for k in ("max_tokens", "temperature") if k in base} | {"reasoning": reasoning},
+               provider=getattr(r, "provider", None) or (r.model_extra or {}).get("provider"),
+               prompt_tokens=u.prompt_tokens, completion_tokens=u.completion_tokens,
+               reasoning_tokens=getattr(details, "reasoning_tokens", None) if details else None,
+               cost_usd=cost, latency_s=round(latency, 2), finish_reason=r.choices[0].finish_reason,
+               content=content, reasoning_text=(msg.model_extra or {}).get("reasoning"),
+               prediction=pred, invalid_reason=why)
+    global spent
+    with lock:
+        spent += cost
+        if spent >= budget:
+            stop.set()
+    return rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("kind", choices=["smoke", "full"])
+    ap.add_argument("cases", nargs="+")
+    ap.add_argument("--slots", default="")
+    ap.add_argument("--budget", type=float, default=None)
+    a = ap.parse_args()
+    models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]
+    cases = [r["case_id"] for r in csv.DictReader(open("cases/index.csv"))] if a.cases == ["all"] else a.cases
+    budget = a.budget or CFG["budget_usd"]["testing" if a.kind == "smoke" else "full_run"]
+    out = f"results/{a.kind}_{datetime.datetime.now():%Y%m%d_%H%M%S}"
+    os.makedirs(out)
+    files = {m["slot"]: open(f"{out}/{m['slot']}.jsonl", "a", encoding="utf-8") for m in models}
+    jobs = [(m, c) for c in cases for m in models]
+    def safe(m, c):
+        try:
+            return call(m, c, budget)
+        except Exception as e:  # never lose a record to an unexpected response shape
+            return dict(case_id=c, slot=m["slot"], model=m["id"], timestamp=datetime.datetime.now().isoformat(),
+                        api_error=repr(e)[:500], prediction=None, invalid_reason="api_error")
+
+    with ThreadPoolExecutor(16) as ex:
+        for fut in as_completed([ex.submit(safe, m, c) for m, c in jobs]):
+            rec = fut.result()
+            if rec:
+                with lock:
+                    files[rec["slot"]].write(json.dumps(rec) + "\n")
+                    files[rec["slot"]].flush()
+    print(f"{out}: {len(jobs)} calls planned, spent ${spent:.4f}" + (" STOPPED AT BUDGET" if stop.is_set() else ""))
+
+
+if __name__ == "__main__":
+    main()

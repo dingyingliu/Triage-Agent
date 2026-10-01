@@ -11,3 +11,6 @@
 9. **About 15 models instead of 4.** The shortlist gets the smoke test; Dingying picks the final set from measured costs. (2026-10-02)
 10. **Clock name.** Prob145_circuit8 uses `clock`, not `clk`; it counts as sequential. (2026-10-02)
 11. **Budget split.** 20 USD key limit: 5 USD for testing and smoke tests, 15 USD for the full run. Replaces item 3. (2026-10-02)
+12. **Claude models blocked.** Both `anthropic/claude-sonnet-5.5` and `anthropic/claude-opus-5.5` refused every smoke call with `finish_reason: content_filter`: "This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs." Not retried or worked around; Dingying decides. (2026-10-02)
+13. **Thinking-off setting differs by model.** `reasoning: {enabled: false}` was accepted by DeepSeek, GPT-6 Luna, Kimi, MiniMax and Qwen. Gemini, Grok, GLM and GPT-6.1 Sol rejected it and run at `effort: minimal`; Gemini and Grok still use about 100 to 330 reasoning tokens per call. The accepted setting is saved in every result record. GPT models get no temperature (unsupported). (2026-10-02)
+14. **Two consecutive user messages.** MAGE sends system, user (task), user (output format). Copied as is. (2026-10-02)
