@@ -139,6 +139,33 @@
       "price_in": 0.15,
       "price_out": 0.5,
       "temperature_supported": true
+    },
+    {
+      "slot": "gpt-6-astra",
+      "id": "openai/gpt-6-astra",
+      "tier": "frontier",
+      "price_in": 10.0,
+      "price_out": 50.0,
+      "temperature_supported": false,
+      "added": "2026-10-02, second batch"
+    },
+    {
+      "slot": "kimi-k3",
+      "id": "moonshotai/kimi-k3",
+      "tier": "frontier",
+      "price_in": 0.6635,
+      "price_out": 10.0,
+      "temperature_supported": true,
+      "added": "2026-10-02, second batch"
+    },
+    {
+      "slot": "mimo-v2.6-pro",
+      "id": "xiaomi/mimo-v2.6-pro",
+      "tier": "mid",
+      "price_in": 0.435,
+      "price_out": 0.87,
+      "temperature_supported": true,
+      "added": "2026-10-02, second batch"
     }
   ]
 }

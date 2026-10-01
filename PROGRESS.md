@@ -42,3 +42,8 @@
 ## 2026-10-02, spend and error list
 - Spend: key usage $5.16; logged per-call costs $5.08 (full $4.79, retries $0.22, smoke $0.07); the $0.08 gap is the first crashed smoke run plus the key test call.
 - results/errors.csv: all 165 wrong answers, one row each (model, case, true side, answer or invalid reason, operator, diff, start of reasoning).
+
+## 2026-10-02, second batch
+- Ran gpt-6-astra, kimi-k3, mimo-v2.6-pro on all 80 cases (results/full_20261002_024711): 240 calls, no provider errors, no invalid answers. Gemini 4 Argon not on OpenRouter.
+- REPORT.md, results/summary.csv, breakdown.csv, errors.csv now cover 16 models. Key spent in total: $9.68.
+- Readings: gpt-6-astra Easy, mimo-v2.6-pro Unclear, kimi-k3 Gap.

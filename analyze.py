@@ -1,12 +1,14 @@
 """Analysis and report (handoff section 8).
-python analyze.py results/full_<ts> [results/retry_<ts> ...]
+python analyze.py results/full_<ts> [results/full_<ts> ...] [results/retry_<ts> ...]
 Retry records replace the full-run record for the same slot and case (API errors only).
 Every answer is re-parsed from its saved raw text with run_judge.parse.
 """
 import csv, glob, json, math, statistics, sys, collections
 from run_judge import parse
 
-run, retries = sys.argv[1], sys.argv[2:]
+runs = [a for a in sys.argv[1:] if "retry_" not in a]
+retries = [a for a in sys.argv[1:] if "retry_" in a]
+run = ", ".join(runs)
 idx = {r["case_id"]: r for r in csv.DictReader(open("cases/index.csv"))}
 cfg = {m["slot"]: m for m in json.load(open("config.json"))["models"]}
 
@@ -39,7 +41,7 @@ for d in retries:
             r = json.loads(l)
             retry[(r["slot"], r["case_id"])] = r
 recovered = collections.Counter()
-for f in sorted(glob.glob(f"{run}/*.jsonl")):
+for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
     R = [json.loads(l) for l in open(f, encoding="utf-8")]
     R = [retry.get((r["slot"], r["case_id"]), r) for r in R]
     slot = R[0]["slot"]
@@ -120,7 +122,7 @@ L = ["# RTL triage pilot: report", "",
      "## 1. What was run", "",
      f"- Cases: 80 from VerilogEval v2 spec-to-rtl (commit c498220), 40 problems, the largest 20 per class; one design-side and one testbench-side single injected fault each.",
      "- Judge: MAGE's sim judge prompt verbatim (MAGE commit 90c9636); system + two user messages.",
-     f"- Retries: {sum(s['retried'] for s in S)} calls that ended in a provider error were re-sent (`{', '.join(retries)}`). Answers are parsed with strict JSON, then the first valid JSON object in the text; the fixed fallback recovered {sum(s["parser_recovered"] for s in S)} answer(s) that the run-time parser had marked unparseable.",
+     f"- Retries (API errors only): {sum(s['retried'] for s in S)} calls that ended in a provider error were re-sent (`{', '.join(retries)}`). Answers are parsed with strict JSON, then the first valid JSON object in the text; the fixed fallback recovered {sum(s["parser_recovered"] for s in S)} answer(s) that the run-time parser had marked unparseable.",
      f"- Models: {len(S)} via OpenRouter, one call per case, thinking off or minimal, max 2,000 output tokens, temperature 0 where supported. Claude models dropped (blocked by Anthropic's filter). Run folder `{run}`, date 2026-10-02.",
      "- Pre-registration: `prereg.md`, commit ebeb3af. Deviations from the handoff: `DEVIATIONS.md`.", "",
      "## 2. Main results", "",
