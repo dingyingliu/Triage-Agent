@@ -1,0 +1,17 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Upstream repos (pinned by commit hash in ENVIRONMENT.md, not committed)
+vendor/
+
+# Simulator scratch
+*.vvp
