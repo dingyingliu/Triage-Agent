@@ -38,3 +38,7 @@
 - analyze.py -> results/summary.csv, results/breakdown.csv, REPORT.md. Key spent in total: $5.15.
 - Readings: Easy for grok-4.7, gemini-3.1-pro, gpt-6.1-sol, gemini-3.8-flash, glm-5.3; Unclear for qwen3.8-27b, gpt-6-luna; Gap for minimax-m3, kimi-k2.6, qwen3.8-flash, deepseek-v4.1-flash, glm-5.3-flash, deepseek-v4-pro.
 - STOPPED after the report, waiting for Dingying.
+
+## 2026-10-02, spend and error list
+- Spend: key usage $5.16; logged per-call costs $5.08 (full $4.79, retries $0.22, smoke $0.07); the $0.08 gap is the first crashed smoke run plus the key test call.
+- results/errors.csv: all 165 wrong answers, one row each (model, case, true side, answer or invalid reason, operator, diff, start of reasoning).
