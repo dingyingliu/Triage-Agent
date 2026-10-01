@@ -31,3 +31,10 @@
 - Smoke run results/smoke_20261002_015636, cases Prob044_design + Prob052_tb (random.Random(20261002)): 13 models returned valid JSON on both cases; both Claude models blocked by Anthropic's content filter (DEVIATIONS 12).
 - Projected full run for the 13 working models: about $4.05 (measured tokens, inputs scaled x1.24 to the 80-case mean). Key spent so far $0.149.
 - STOPPED: Dingying picks the final model set before the full run.
+
+## 2026-10-02, full run, analysis, report
+- Dingying: drop Claude, run the other 13. Full run results/full_20261002_021539 (1,040 calls).
+- 25 provider-error calls retried (DEVIATIONS 15); parser fallback fixed (DEVIATIONS 16); truncation noted (DEVIATIONS 17).
+- analyze.py -> results/summary.csv, results/breakdown.csv, REPORT.md. Key spent in total: $5.15.
+- Readings: Easy for grok-4.7, gemini-3.1-pro, gpt-6.1-sol, gemini-3.8-flash, glm-5.3; Unclear for qwen3.8-27b, gpt-6-luna; Gap for minimax-m3, kimi-k2.6, qwen3.8-flash, deepseek-v4.1-flash, glm-5.3-flash, deepseek-v4-pro.
+- STOPPED after the report, waiting for Dingying.

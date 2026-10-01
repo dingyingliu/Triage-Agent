@@ -20,13 +20,24 @@ vendor_sem = {}
 reasoning_choice = {}  # slot -> the reasoning setting that was accepted
 
 
+def first_json_object(content):
+    """The first {...} block that parses as a JSON object (prose before it may contain braces)."""
+    dec = json.JSONDecoder(strict=False)
+    for i, ch in enumerate(content):
+        if ch == "{":
+            try:
+                obj = dec.raw_decode(content[i:])[0]
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                return obj
+    raise ValueError("no JSON object")
+
+
 def parse(content):
     for attempt in ("strict", "block"):
         try:
-            if attempt == "strict":
-                obj = json.loads(content, strict=False)
-            else:
-                obj = json.JSONDecoder(strict=False).raw_decode(content[content.index("{"):])[0]
+            obj = json.loads(content, strict=False) if attempt == "strict" else first_json_object(content)
         except (ValueError, json.JSONDecodeError):
             continue
         v = obj.get("tb_needs_fix") if isinstance(obj, dict) else None
@@ -55,6 +66,10 @@ def call(model, case_id, budget):
                 t0 = time.time()
                 try:
                     r = client.chat.completions.create(**base, extra_body={"reasoning": reasoning, "usage": {"include": True}})
+                    if r.choices and r.choices[0].finish_reason == "error":  # provider failed mid-answer: an API error
+                        r, err = None, "finish_reason error: " + (r.choices[0].message.content or "")[:200]
+                        time.sleep(2 ** attempt * 5)
+                        continue
                     break
                 except APIStatusError as e:
                     if e.status_code == 400:  # setting rejected: try the next reasoning setting
@@ -108,18 +123,23 @@ def call(model, case_id, budget):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["smoke", "full"])
-    ap.add_argument("cases", nargs="+")
+    ap.add_argument("kind", choices=["smoke", "full", "retry"])
+    ap.add_argument("cases", nargs="+", help="case ids, 'all', or for retry a JSON file of [slot, case_id] pairs")
     ap.add_argument("--slots", default="")
     ap.add_argument("--budget", type=float, default=None)
     a = ap.parse_args()
     models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]
     cases = [r["case_id"] for r in csv.DictReader(open("cases/index.csv"))] if a.cases == ["all"] else a.cases
     budget = a.budget or CFG["budget_usd"]["testing" if a.kind == "smoke" else "full_run"]
+    if a.kind == "retry":
+        by_slot = {m["slot"]: m for m in CFG["models"]}
+        jobs = [(by_slot[s], c) for s, c in json.load(open(a.cases[0]))]
+        models = list({m["slot"]: m for m, _ in jobs}.values())
+    else:
+        jobs = [(m, c) for c in cases for m in models]
     out = f"results/{a.kind}_{datetime.datetime.now():%Y%m%d_%H%M%S}"
     os.makedirs(out)
     files = {m["slot"]: open(f"{out}/{m['slot']}.jsonl", "a", encoding="utf-8") for m in models}
-    jobs = [(m, c) for c in cases for m in models]
     def safe(m, c):
         try:
             return call(m, c, budget)
