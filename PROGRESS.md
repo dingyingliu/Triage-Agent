@@ -216,7 +216,7 @@
 - R9.5, check the rules on clean code they were not tuned on. Taken up. A held-out set is built from the Gemini rewrites (modules_v3_gemini/), and each rule's false alarms on its clean designs are reported.
 - R9.6, fix the composed retry path. Taken up before any judge run.
 
-## 2026-10-02 22.25 UTC, hunter rules scored once, version 3 fails the bar
+## 2026-10-02 22.16 UTC, hunter rules scored once, version 3 fails the bar
 - Scorer leak fixed first (anonymous, shuffled folder names in the copy each rule sees). Checked beforehand that no handed-in rule uses its folder path for anything but opening the four visible files.
 - All 12 rules scored once (results/hunt_rules_v3/scores.json). On the 90 held-out pairs, plain and reweighted to the real 12 against 8 mix.
   - Code only (a leak, R9.2). code_1 87% and 84%, code_6 (generic marks only) 82% and 78%, spec_5 79% and 76%, spec_4 67% and 64%, code_2 66% and 63%, code_4 63% and 61%, code_5 62% and 63%, spec_3 63% and 62%, code_3 62% and 60%.
@@ -224,7 +224,7 @@
   - On all 98 hunter-only pairs the picture is the same (spec_1 93%, code_1 87%).
 - Result. 10 of the 12 rules are above the pre-registered 60% bar, the best by a wide margin. Under prereg_composed.md, version 3 is not judged as it is. No judge call has been made.
 
-## 2026-10-02 22.45 UTC, R9.5 check, retry fix, Yosys test, and a proposal for version 4
+## 2026-10-02 22.20 UTC, R9.5 check, retry fix, Yosys test, and a proposal for version 4
 - R9.6 done. A retry on composed cases (run_judge.py retry with --cases-dir other than cases) now uses the 6,000-token limit and pinned reasoning, and refuses Claude models. Tested without an API call.
 - R9.5 done. A check set of 40 pairs was built from the Gemini rewrites (modules_v3_gemini/, seed 777, work/gemini_cases), clean code the rules were not tuned on. Scores (results/hunt_rules_v3/scores_gemini_code.json), with correct calls on the testbench side, where the design is clean.
   - spec_1 61% overall, testbench side 14 of 40 (26 false alarms on clean designs). code_1 62%, testbench side 24 of 40. code_6 65%, code_2 64%, spec_2 59%, the rest 50 to 59%.
