@@ -12,13 +12,21 @@ Version 3: python compose_expected.py --v3 --src designs_v3 --out cases_composed
 Designs built from second implementations (compose.py --rewrites). Logic faults inside modules only, a fault is kept
 only if a generic lint shows nothing new in the faulty design, the if-negation is written as (!x), and each output is
 padded to whole hex digits in expected.mem so an unknown bit cannot spread into the next output.
+
+Version 4: python compose_expected.py --v4 --src designs_v3 --out <folder>
+Version 3 plus decoys (decoys.py, Cowork R10.3 and R10.5). Each design gets 1 to 3 decoys, shared by both cases of
+the pair. A fault that one of the frozen code-only rules (results/hunt_rules_v3) sees is kept only if a decoy in the
+same block, given to the testbench-side case, makes every one of those rules see the two cases alike.
 """
-import argparse, csv, json, os, re, shutil, collections
+import argparse, csv, importlib.util, json, os, random, re, shutil, collections
 import compose as C
+import decoys as DC
 from inject import tokenize
 
 SHOWN = 5  # mismatches displayed in the log, as MAGE's testbench prompt asks for the first mismatch
-V3 = False
+V3 = V4 = False
+PROVEN = {}  # module -> proven decoys (version 4)
+CODE_RULES = ["code_1", "code_2", "code_3", "code_4", "code_5", "code_6", "spec_3", "spec_4", "spec_5"]  # code only (R9.2)
 
 
 def to_ref(top_text):
@@ -381,17 +389,79 @@ def candidates(x, src):
     return out
 
 
+def onto(base, clean, changed):
+    """The one-line change from clean to changed, made in base (clean plus decoys). None if a decoy holds that line."""
+    a, b, c = clean.split("\n"), changed.split("\n"), base.split("\n")
+    i = next(i for i in range(len(a)) if i >= len(b) or a[i] != b[i])
+    if c[i] != a[i]:
+        return None
+    return "\n".join(c[:i] + b[i:i + 1] + c[i + 1:]) if len(a) == len(b) else "\n".join(c[:i] + c[i + 1:])
+
+
+def frozen_rules():
+    out = {}
+    for n in CODE_RULES:
+        spec = importlib.util.spec_from_file_location(n, f"results/hunt_rules_v3/{n}.py")
+        out[n] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(out[n])
+    return out
+
+
+def seen_by(rules, path, files):
+    """What the frozen code-only rules see in a case. Each rule's answer, and code_1's marks per block."""
+    put(path, files)
+    return {n: m.rule(path) for n, m in rules.items()}, sorted((b, tag) for b, tag, _, _ in rules["code_1"].flags(path))
+
+
+def match(d, n, p, ld, lt, rules, stats):
+    """Cowork R10.3. True if the frozen code-only rules see the two cases alike, after giving the testbench-side case
+    one decoy in the fault's block when they see the fault. Sets d["extra"] to that decoy or None."""
+    c, top, _ = d["cands"][n]
+    files = lambda t, log: {"spec.txt": d["spec"], "sim.log": log, "TopModule.sv": t, "tb.sv": d["tb"]}
+    want = seen_by(rules, f"{p}/seen_design", files(top, ld))
+    d["extra"] = None
+    if seen_by(rules, f"{p}/seen_tb", files(d["clean_top"], lt)) == want:
+        stats["fault_unseen"] += 1
+        return True
+    base = lint(d["clean_top"])
+    opts = [o for o in d["options"] if o["block"] == c["block"]]
+    random.Random(f"{C.SEED}-{d['name']}-{n}").shuffle(opts)
+    for j, o in enumerate(opts):
+        t = onto(d["clean_top"], d["plain"], o["top"])  # the testbench side holds the log lt, which a decoy cannot change
+        if t is None or (lint(t) - base) or line_marks(d["clean_top"], t):
+            continue
+        if seen_by(rules, f"{p}/seen_tb{j}", files(t, lt)) == want:
+            d["extra"] = dict(o, top=t)
+            stats["fault_seen_and_matched"] += 1
+            return True
+    stats["fault_seen_no_match"] += 1
+    return False
+
+
+def decoy_variants(x):
+    """Every proven decoy of each block of a design, as the whole design text with that one decoy."""
+    d, ms = design_of(x)
+    clean = C.design_text(d, ms)
+    out = []
+    for k, (b, m) in enumerate(zip(d["blocks"], ms)):
+        for text, form, _ in PROVEN.get(m["p"], []):
+            out.append(dict(block=k, form=form, top=clean.replace(C.block_text(m, b["name"]), text.replace("module DECOY", f"module {b['name']}", 1), 1)))
+    return clean, out
+
+
 def main():
-    global V3
+    global V3, V4
     ap = argparse.ArgumentParser()
     ap.add_argument("--v3", action="store_true")
+    ap.add_argument("--v4", action="store_true")
     ap.add_argument("--src", default="cases_composed")
     ap.add_argument("--out", default="cases_composed_v2")
     ap.add_argument("--rewrites", default="modules_v3")
     ap.add_argument("--seed", type=int, default=C.SEED, help="must match the seed the designs were built with")
     ap.add_argument("--allow-skip", action="store_true", help="drop a design with no usable fault (hunter-only set)")
+    ap.add_argument("--n-pairs", type=int, default=None, help="with --allow-skip, keep the first n designs with a usable fault")
     a = ap.parse_args()
-    V3, SRC, OUT = a.v3, a.src, a.out
+    V3, V4, SRC, OUT = a.v3 or a.v4, a.v4, a.src, a.out
     C.SEED = a.seed
     C.WORK = "work/" + os.path.basename(OUT)
     if V3:
@@ -402,6 +472,15 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(C.WORK)
     stats, D = collections.Counter(), []
+    if V4:  # every decoy of every module in use, proven once by Yosys
+        mods = sorted({p for x in info for p in x["modules"]})
+        texts = {p: C.block_text(C.load(p), "DECOY") for p in mods}
+        var = [(p, v) for p in mods for v in DC.variants(texts[p])]
+        ok = DC.prove([(texts[p], v[0]) for p, v in var], f"{C.WORK}/decoys")
+        for k, (p, v) in enumerate(var):
+            PROVEN.setdefault(p, []).append(v) if k in ok else None
+        stats["decoy_variants"], stats["decoys_proven"] = len(var), len(ok)
+        rules = frozen_rules()
     for x in info:
         name = x["design"]
         ins, outs = [tuple(i) for i in x["inputs"]], [tuple(o) for o in x["outputs"]]
@@ -410,6 +489,20 @@ def main():
         if not V3:
             assert to_ref(clean_top) == clean_ref, name  # version 2: the design is the reference code
         cands = candidates(x, SRC)
+        plain, options, decoyed = clean_top, [], []
+        if V4:  # 1 to 3 decoys in different blocks, shared by both cases. In each block a form is chosen first.
+            plain, options = decoy_variants(x)
+            assert plain == clean_top, name
+            rng = random.Random(f"{C.SEED}-{name}")
+            blocks = sorted({o["block"] for o in options})
+            for k in rng.sample(blocks, min(rng.choice([1, 2, 3]), len(blocks))):
+                form = rng.choice(sorted({o["form"] for o in options if o["block"] == k}))
+                decoyed.append(rng.choice([o for o in options if o["block"] == k and o["form"] == form]))
+                clean_top = onto(clean_top, plain, decoyed[-1]["top"])
+            stats["shared_decoys"] += len(decoyed)
+            cands = [(c, onto(clean_top, plain, top), dd) for c, top, dd in cands]
+            stats["fault_on_a_decoy_line"] += sum(top is None for _, top, _ in cands)
+            cands = [c for c in cands if c[1] is not None]
         if V3:  # keep a fault only if a generic lint sees nothing in the faulty design that the clean one lacks
             base = lint(clean_top)
             kept = [c for c in cands if not (lint(c[1]) - base) and not line_marks(clean_top, c[1])]
@@ -419,7 +512,8 @@ def main():
                 stats[f"lint_rejected_{c[0]['op']}"] += c not in kept
             cands = kept
         D.append(dict(name=name, ins=ins, outs=outs, clean_top=clean_top, clean_ref=clean_ref, cands=cands, tried=0,
-                      pick=None, spec=open(f"{SRC}/designs/{name}/spec.txt").read(), modules=x["modules"]))
+                      pick=None, spec=open(f"{SRC}/designs/{name}/spec.txt").read(), modules=x["modules"],
+                      plain=plain, options=options, decoyed=decoyed, extra=None))
         put(f"{C.WORK}/{name}/rec_clean", {"TopModule.sv": clean_top, "tb.sv": recorder(ins, outs), "ref.sv": clean_ref})
     C.simulate([f"{C.WORK}/{d['name']}/rec_clean" for d in D])
     for d in D:
@@ -456,14 +550,17 @@ def main():
             if ok and V3 and key in used_faults:  # version 3: no two designs share the same fault
                 stats["same_fault_as_another_design"] += 1
                 ok = False
+            if ok and V4:
+                ok = match(d, n, p, ld, lt, rules, stats)
             if ok:
                 d["pick"] = n
                 used_faults.add(key)
         for d in D:
             d["tried"] = min(d["tried"] + 6, len(d["cands"])) if d["pick"] is None else d["tried"]
     if a.allow_skip:
-        stats["design_without_usable_fault"] = sum(d["pick"] is None for d in D)
-        D = [d for d in D if d["pick"] is not None]
+        kept = [d for d in D if d["pick"] is not None][:a.n_pairs]
+        stats["design_without_usable_fault"] = sum(d["pick"] is None for d in D[:D.index(kept[-1]) + 1])
+        D = kept
     for d in D:
         assert d["pick"] is not None, d["name"]
         stats["first_candidate_kept"] += d["pick"] == 0
@@ -472,7 +569,7 @@ def main():
         mem = open(f"{C.WORK}/{d['name']}/try{d['pick']}/rec/expected.mem").read()
         d["cases"] = {"clean": (d["clean_top"], d["exp_clean"], d["clean_ref"]),
                       "design": (top, d["exp_clean"], d["clean_ref"]),
-                      "tb": (d["clean_top"], mem, to_ref(top))}
+                      "tb": (d["extra"]["top"] if d["extra"] else d["clean_top"], mem, to_ref(top))}
     runs = []
     for d in D:
         for kind, (top, mem, ref) in d["cases"].items():
@@ -492,6 +589,8 @@ def main():
             assert st == "ran" and mm and "TIMEOUT" not in log and "WARNING" not in log.upper(), (d["name"], kind, st, log[-500:])
             logs[kind] = (log, mm)
         assert logs["clean"][1][0] == 0 and "SIMULATION PASSED" in logs["clean"][0], d["name"]
+        for kind in ("design", "tb") if V4 else ():  # the extra decoy changes nothing: the logs equal the twin check's
+            assert logs[kind][0] == open(f"{C.WORK}/{d['name']}/try{d['pick']}/{kind}/sim.log").read(), (d["name"], kind)
         shapes = {k: C.shape(logs[k][0], len(d["outs"])) for k in ("design", "tb")}
         stats["pairs_same_shape"] += shapes["design"] == shapes["tb"]
         stats["pairs_same_mismatch_count"] += logs["design"][1] == logs["tb"][1]
@@ -508,6 +607,9 @@ def main():
                         n_modules=len(d["modules"]), design_lines=d["clean_top"].count("\n"), outputs=len(d["outs"]), inputs=len(d["ins"]),
                         modules=";".join(d["modules"]), expected_x_digits=sum(mem.count(ch) for ch in "xX"),
                         mismatches=logs[side][1][0], samples=logs[side][1][1], **shapes[side])
+            if V4:  # the shared decoys, and the testbench-side case's extra decoy in the fault's block (or none)
+                name_of = lambda o: f"{blocks[o['block']]['name']} {o['form']}"
+                meta.update(decoys="; ".join(name_of(o) for o in d["decoyed"]), extra_decoy=name_of(d["extra"]) if d["extra"] else "")
             json.dump(meta, open(f"{OUT}/{cid}/meta.json", "w"), indent=2)
             rows.append(dict(case_id=cid, **meta))
         put(f"{OUT}/designs/{d['name']}", {"TopModule.sv": d["clean_top"], "ref.sv": d["clean_ref"], "spec.txt": d["spec"]})
