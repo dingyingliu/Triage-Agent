@@ -1,10 +1,11 @@
 """Score shortcut rules on a set of cases (prereg_composed.md, check before the judge run).
 
-python score_rules.py <rules folder> <cases folder> [<cases folder> ...]
+python score_rules.py <rules folder> <cases folder> [<cases folder> ...] [--exclude-faults-of <real cases folder>]
 Each rule is a Python file defining rule(case_dir) -> "design" or "tb". A rule gets a folder holding only the four
 files the judge sees (spec.txt, sim.log, TopModule.sv, tb.sv). The true side and the fault operator come from each
 case's meta.json. Prints, per rule and cases folder, the share right overall, on changed constants (CON) and on the
-other operators, and the share reweighted to the real set's mix (12 CON against 8 others, Cowork R8.2).
+other operators, and the share reweighted to the real set's mix (12 CON against 8 others in version 3, Cowork R8.2, or
+the mix of the real set given with --exclude-faults-of).
 """
 import glob, importlib.util, json, os, random, shutil, sys
 
@@ -12,12 +13,22 @@ VISIBLE = ("spec.txt", "sim.log", "TopModule.sv", "tb.sv")
 REAL_CON_SHARE = 12 / 20
 
 
-def mirror(cases):
+def fault_of(case_dir):
+    """(problem, original line, changed line). Both cases of a pair carry the same fault."""
+    m = json.load(open(f"{case_dir}/meta.json"))
+    return m["problem"], m["original_line"], m["mutated_line"]
+
+
+def faults(cases):
+    return {fault_of(d) for d in glob.glob(f"{cases}/D*_design")}
+
+
+def mirror(cases, skip=frozenset()):
     """A copy with only the judge-visible files, so a rule cannot read the hidden ones. Folders get anonymous names in
     a shuffled order, so neither a folder's name nor its neighbours give the side away (version 3 code review)."""
     out = f"work/mirror_{os.path.basename(os.path.normpath(cases))}"
     shutil.rmtree(out, ignore_errors=True)
-    dirs = sorted(glob.glob(f"{cases}/D*_*"))
+    dirs = [d for d in sorted(glob.glob(f"{cases}/D*_*")) if fault_of(d) not in skip]  # pairs sharing a real-set fault
     random.Random(7).shuffle(dirs)
     labels = {}
     for k, d in enumerate(dirs):
@@ -31,7 +42,16 @@ def mirror(cases):
 
 
 def main():
-    rules_dir, sets = sys.argv[1], sys.argv[2:]
+    args = sys.argv[1:]
+    skip = set()
+    if "--exclude-faults-of" in args:
+        global REAL_CON_SHARE
+        k = args.index("--exclude-faults-of")
+        skip = faults(args[k + 1])
+        ops = [json.load(open(f))["operator"] for f in glob.glob(f"{args[k + 1]}/D*_design/meta.json")]
+        REAL_CON_SHARE = ops.count("CON") / len(ops)  # reweight to that real set's mix
+        args = args[:k] + args[k + 2:]
+    rules_dir, sets = args[0], args[1:]
     rules = {}
     for f in sorted(glob.glob(f"{rules_dir}/*.py")):
         spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
@@ -40,7 +60,7 @@ def main():
         rules[os.path.basename(f)[:-3]] = mod.rule
     results = {}
     for cases in sets:
-        out, labels = mirror(cases)
+        out, labels = mirror(cases, skip)
         for name, rule in rules.items():
             hit = {"CON": [0, 0], "other": [0, 0]}
             by_side = {"design": [0, 0], "tb": [0, 0]}

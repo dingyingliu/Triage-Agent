@@ -3,7 +3,9 @@ Yosys proves leaves the module's behaviour unchanged, so clean designs are not s
 
 Forms. Swap two signal operands of a commutative operator or a comparison, and write a sized constant in another
 base. Both are common in the canonical references and the two rewrite pools (work/decoy_form_counts.txt). A negated
-ternary condition and a constant on the left of a comparison are rare there, so they are not used (R10.5).
+ternary condition and a constant on the left of a comparison are rare there, so they are not used (R10.5). Nor are a
+named constant moved to the left of a comparison (SL == cur) or a one-bit constant in another base (1'd0), which read
+as unusual.
 """
 import os, re, subprocess
 from build_cases import wsl_path
@@ -29,7 +31,7 @@ def rebase(width, base, digits):
     v = int(digits.replace("_", ""), {"b": 2, "d": 10, "h": 16}[base.lower()])
     out = []
     for b in ("b", "h", "d"):
-        if b != base.lower() and (b != "h" or int(width) % 4 == 0):
+        if int(width) > 1 and b != base.lower() and (b != "h" or int(width) % 4 == 0):
             s = format(v, {"b": "b", "h": "x", "d": "d"}[b])
             if b == "b":
                 s = s.zfill(int(width))
@@ -42,12 +44,15 @@ def rebase(width, base, digits):
 def variants(text):
     """(new text, form, line number) for every one-line decoy edit of a module text, before any proof."""
     lines, out = text.split("\n"), []
+    named = {n for m in re.finditer(r"\b(?:localparam|parameter)\b(.*?);", text, re.S) for n in re.findall(r"(\w+)\s*=", m.group(1))}
     for i, line in enumerate(lines):
         if not logic_line(line):
             continue
         new = set()
         for m in SWAP.finditer(line):
             a, op, b = m.groups()
+            if op in ("==", "!=", "<", ">", "<=", ">=") and (b.strip() in named or re.fullmatch(r"[A-Z][A-Z0-9_]*", b.strip())):
+                continue
             if a.strip() != b.strip():
                 new.add((line[:m.start()] + f"{b} {MIRROR.get(op, op)} {a}" + line[m.end():], "operand order"))
         for m in SIZED.finditer(line):

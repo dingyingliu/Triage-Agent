@@ -23,12 +23,19 @@ What version 4 adds, and the shortcut each step closes.
   to spec_5) answer the same on both cases of its pair and code_1 finds the same marks in the same blocks. If they
   differ, one decoy in the fault's block is tried on the testbench-side case, and the fault is dropped if none makes
   them agree. Closes every code mark those rules know.
-- At most one fault per module where possible, and never more than two (Cowork R11.2). Closes one module deciding a
-  side's score.
+- One fault per module (Cowork R11.2). The real set is the first 20 designs, in build order, with a usable fault in a
+  module no earlier design used. 52 designs were needed. In each held-out set no module holds more than a tenth of
+  the faults. Closes one module deciding a side's score.
 
 The population this gives (Cowork R11.1). Faults that nine surface detectors cannot see, mostly changed entries in
-state tables and lookup tables and other changed constants. The results speak to that kind of fault, not to typical
-bugs.
+state tables and lookup tables and other changed constants. In the real set 15 of the 20 faults change a constant,
+3 an index, 1 is a negation and 1 a logic operator, each in a different module. The results speak to that kind of
+fault, not to typical bugs.
+
+Literal and behavioural tags, fixed before any hunt or judge call (cases folder, literal_tags.csv). Literal means the
+spec states outright the value or rule the changed line encodes (a table row, a listed code, a stated index,
+boundary, reset value or gate). Behavioural means the spec gives a function, a formula or prose rules, and finding
+the change needs working out what they imply for that line. 12 faults are literal and 8 behavioural.
 
 Check before the judge run (Cowork R10.1, R10.4).
 - New hunters, not those of version 3, write rules on the 20 version 4 pairs and hand them in as code. They may read
@@ -66,6 +73,7 @@ Reported splits, not used for the reading. Each side by changed constants agains
 design size, by module (Cowork R11.2), and, under route A, by literal against behavioural.
 
 Caveats stated in advance. The build uses the version 3 rules, so their 50% on these cases is by construction and
-says nothing. Only the new hunt measures what is left. With 20 pairs, one answer moves a side by 5 points, and a
-literal or behavioural half by about 10. Grok 4.7 screened the modules for spec problems and is also judged. Each
+says nothing. Only the new hunt measures what is left. With 20 pairs, one answer moves a side by 5 points, the
+literal half (12 pairs) by about 8 and the behavioural half (8 pairs) by about 12. The tags were made by Claude Code,
+whose maker also made the module rewriter, and they were not checked by a second reader. Grok 4.7 screened the modules for spec problems and is also judged. Each
 module's spec is a verbatim VerilogEval prompt that models may know.
