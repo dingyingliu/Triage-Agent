@@ -1,0 +1,15 @@
+item,count
+BLOCK_compile_error,3
+BLOCK_no_mismatch,243
+BLOCK_ok,554
+HOOK_compile_error,1
+HOOK_no_mismatch,261
+HOOK_ok,852
+WIRE_no_mismatch,106
+WIRE_ok,486
+alone_all_outputs_stuck,1
+design_tried,320
+pool,56
+pool_local,97
+rerun_differs,0
+spec_check_flagged,39

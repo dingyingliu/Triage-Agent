@@ -1,0 +1,20 @@
+Mismatch at time 90. Inputs reset=0, block1_in=fa, block3_load=0, block3_data_hi=39961773d18bb4a39799a82fd9d292b3afd8565f22290d447bf8fdf7e59b36cbf3091ae62d28db5a14cfc129f682e2eded536cdab29fb665da8ae2b5efbe94df, block4_b_hi=1, block5_p1b=0, block5_p1c=0, block5_p2a=0, block5_p2b=1, block7_bump_left=0, block8_b=0, block9_in_hi=4d5ebc9a. Got block6_out=0, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=3479bd9a. Expected block6_out=1, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=3479bd9a.
+Mismatch at time 95. Inputs reset=0, block1_in=c3, block3_load=0, block3_data_hi=2779e94eb3d976678531340a5b6fb9b69c0e8a383cd18779dc2bc4b84a74bf9449c65d93823f2c04acb7ca596dcb69dba6fcde4d6cb0b7d9b6a4266dbb45e276, block4_b_hi=2, block5_p1b=0, block5_p1c=1, block5_p2a=0, block5_p2b=0, block7_bump_left=1, block8_b=1, block9_in_hi=5a6ebab4. Got block6_out=0, block7_walk_left=1, block8_out_and=0, block8_out_or=1, block8_out_nand=1, block8_out_nor=0, block8_out_xnor=0, block8_out_anotb=0, block9_out=6975ddb4. Expected block6_out=1, block7_walk_left=1, block8_out_and=0, block8_out_or=1, block8_out_nand=1, block8_out_nor=0, block8_out_xnor=0, block8_out_anotb=0, block9_out=6975ddb4.
+Mismatch at time 130. Inputs reset=0, block1_in=0e, block3_load=0, block3_data_hi=4fd6c09f152fb52a155a1d2ac6b5f48d4f75ff9e9c6de638bccfa8796464e3c8652345ca09ff411335a0c96be3b7aec75b0bddb65d059dba6216abc45c8295b9, block4_b_hi=2, block5_p1b=0, block5_p1c=1, block5_p2a=0, block5_p2b=0, block7_bump_left=0, block8_b=0, block9_in_hi=5ece5ebd. Got block6_out=0, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=7abd9cbd. Expected block6_out=1, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=7abd9cbd.
+Mismatch at time 135. Inputs reset=0, block1_in=e4, block3_load=0, block3_data_hi=54a879a9d095a8a14765a98efd8b6afb85e51e0bf78290ef64c83dc91b60e536bab14875c7e8568f35cdbf6b4465e788d73fb4ae4df3819b493e45921444df28, block4_b_hi=1, block5_p1b=1, block5_p1c=0, block5_p2a=0, block5_p2b=1, block7_bump_left=0, block8_b=0, block9_in_hi=68ae1bd1. Got block6_out=0, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=a2375cd1. Expected block6_out=1, block7_walk_left=1, block8_out_and=0, block8_out_or=0, block8_out_nand=1, block8_out_nor=1, block8_out_xnor=1, block8_out_anotb=0, block9_out=a2375cd1.
+Mismatch at time 240. Inputs reset=0, block1_in=b9, block3_load=1, block3_data_hi=09c8351332dc416528c62751db983ab7cc9810999d12083ab8ea3a71317c0762f2356ae41513dd2abeda447d2cee5f5972c3a3e576de6bede4a800c9a0aecc41, block4_b_hi=3, block5_p1b=1, block5_p1c=1, block5_p2a=0, block5_p2b=0, block7_bump_left=0, block8_b=1, block9_in_hi=3555de6a. Got block6_out=0, block7_walk_left=0, block8_out_and=1, block8_out_or=1, block8_out_nand=0, block8_out_nor=0, block8_out_xnor=1, block8_out_anotb=0, block9_out=d4bcab6a. Expected block6_out=1, block7_walk_left=0, block8_out_and=1, block8_out_or=1, block8_out_nand=0, block8_out_nor=0, block8_out_xnor=1, block8_out_anotb=0, block9_out=d4bcab6a.
+tb.sv:103: $finish called at 30042 (1ps)
+Hint: Output 'block6_out' has 312 mismatches. First mismatch occurred at time 90.
+Hint: Output 'block7_walk_left' has no mismatches.
+Hint: Output 'block8_out_and' has no mismatches.
+Hint: Output 'block8_out_or' has no mismatches.
+Hint: Output 'block8_out_nand' has no mismatches.
+Hint: Output 'block8_out_nor' has no mismatches.
+Hint: Output 'block8_out_xnor' has no mismatches.
+Hint: Output 'block8_out_anotb' has no mismatches.
+Hint: Output 'block9_out' has no mismatches.
+Hint: Total mismatched samples is 312 out of 6008 samples
+
+SIMULATION FAILED - 312 MISMATCHES DETECTED, FIRST AT TIME 90
+Simulation finished at 30042 ps
+Mismatches: 312 in 6008 samples

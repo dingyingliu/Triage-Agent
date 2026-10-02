@@ -1,0 +1,22 @@
+{
+  "design": "D02",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "SWAP",
+  "block": "block1",
+  "problem": "Prob097_mux9to1v",
+  "instance": "",
+  "line_number": 203,
+  "original_line": ".e(block1_e),",
+  "mutated_line": ".e(block1_c),",
+  "n_modules": 7,
+  "design_lines": 256,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 84,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.014,
+  "first": 0.0796,
+  "hit_rate": 0.0052
+}

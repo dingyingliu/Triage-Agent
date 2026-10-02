@@ -1,0 +1,22 @@
+{
+  "design": "D13",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "NEG",
+  "block": "block10",
+  "problem": "Prob155_lemmings4",
+  "instance": "",
+  "line_number": 217,
+  "original_line": "else if (bump_left) next = WR;",
+  "mutated_line": "else if (!(bump_left)) next = WR;",
+  "n_modules": 11,
+  "design_lines": 393,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 2005,
+  "samples": 6008,
+  "out_share": 0.6667,
+  "sample_share": 0.3337,
+  "first": 0.007,
+  "hit_rate": 0.1835
+}

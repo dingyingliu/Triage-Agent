@@ -1,0 +1,22 @@
+{
+  "design": "D01",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "NEG",
+  "block": "block2",
+  "problem": "Prob127_lemmings1",
+  "instance": "",
+  "line_number": 34,
+  "original_line": "WL: next = bump_left ? WR : WL;",
+  "mutated_line": "WL: next = bump_left ? WL : WR;",
+  "n_modules": 6,
+  "design_lines": 193,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 1779,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.2961,
+  "first": 0.0027,
+  "hit_rate": 0.2961
+}

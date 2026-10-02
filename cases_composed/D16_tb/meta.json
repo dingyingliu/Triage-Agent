@@ -1,0 +1,22 @@
+{
+  "design": "D16",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 32,
+  "original_line": ".block2_in_hi(block2_in_hi),",
+  "mutated_line": ".block2_in_hi(~block2_in_hi),",
+  "n_modules": 7,
+  "design_lines": 210,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 224,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.0373,
+  "first": 0.0248,
+  "hit_rate": 0.0373
+}

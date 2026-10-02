@@ -1,0 +1,152 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block2_bump_left
+ - input  block3_in_hi (7 bits)
+ - input  block4_in_hi (29 bits)
+ - input  block5_train_history_hi (29 bits)
+ - output block6_cout
+ - output block6_sum
+
+TopModule is built from 6 submodules, block1 to block6, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block1, block2, block5.
+ - reset drives the reset input of block2, block5, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input bump_left of block2 is driven by the top-level input block2_bump_left.
+ - Input bump_right of block2 is driven by output out_always_ff of block1.
+ - Input in of block3 is driven by the top-level input block3_in_hi as the upper bits and output out_always_comb of block1 as the lower bits.
+ - Input in of block4 is driven by the top-level input block4_in_hi as the upper bits and output pos of block3 as the lower bits.
+ - Input predict_valid of block5 is driven by output out_assign of block1.
+ - Input predict_taken of block5 is driven by output walk_right of block2.
+ - Input train_mispredicted of block5 is driven by output walk_left of block2.
+ - Input train_taken of block5 is driven by bit 0 of output out of block4.
+ - Input train_history of block5 is driven by the top-level input block5_train_history_hi as the upper bits and output pos of block3 as the lower bits.
+ - Input a of block6 is driven by bit 0 of output predict_history of block5.
+ - Input b of block6 is driven by output out_assign of block1.
+ - Input cin of block6 is driven by output out_always_comb of block1.
+ - Output cout of block6 drives the top-level output block6_cout.
+ - Output sum of block6 drives the top-level output block6_sum.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - output walk_left
+ - output walk_right
+
+The module should implement a simple game called Lemmings which involves
+critters with fairly simple brains. So simple that we are going to model
+it using a finite state machine. In the Lemmings' 2D world, Lemmings can
+be in one of two states: walking left (walk_left is 1) or walking right
+(walk_right is 1). It will switch directions if it hits an obstacle. In
+particular, if a Lemming is bumped on the left (by receiving a 1 on
+bump_left), it will walk right. If it's bumped on the right (by receiving
+a 1 on bump_right), it will walk left. If it's bumped on both sides at
+the same time, it will still switch directions.
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output (internal to the module) that models this
+behaviour. areset is positive edge triggered asynchronous resetting the
+Lemming machine to walk left. Assume all sequential logic is triggered on
+the positive edge of the clock.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output pos (3 bits)
+
+The module should implement a priority encoder for an 8-bit input. Given
+an 8-bit vector, the output should report the first (least significant)
+bit in the vector that is 1. Report zero if the input vector has no bits
+that are high. For example, the input 8'b10010000 should output 3'd4,
+because bit[4] is first bit that is high.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (32 bits)
+ - output out (32 bits)
+
+The module should reverse the byte order of a 32-bit vector.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  predict_valid
+ - input  predict_taken
+ - input  train_mispredicted
+ - input  train_taken
+ - input  train_history   (32 bits)
+ - output predict_history (32 bits)
+
+The module should implement a 32-bit global history shift register,
+including support for rolling back state in response to a pipeline flush
+caused by a branch misprediction. When a branch prediction is made
+(predict_valid = 1), shift in predict_taken from the LSB side to update
+the branch history for the predicted branch. (predict_history[0] is the
+direction of the youngest branch.) When a branch misprediction occurs
+(train_mispredicted = 1), load the branch history register with the
+history after the completion of the mispredicted branch. This is the
+history before the mispredicted branch (train_history) concatenated with
+the actual result of the branch (train_taken). If both a prediction and
+misprediction occur at the same time, the misprediction takes precedence,
+because the pipeline flush will also flush out the branch that is
+currently making a prediction. predict_history is the value of the branch
+history register. areset is a positive edge triggered asynchronous reset
+that resets the history counter to zero. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  cin
+ - output cout
+ - output sum
+
+The module should impement a full adder. A full adder adds three bits
+(including carry-in) and produces a sum and carry-out.

@@ -1,0 +1,22 @@
+{
+  "design": "D07",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "LOG",
+  "block": "block2",
+  "problem": "Prob052_gates100",
+  "instance": "",
+  "line_number": 27,
+  "original_line": "assign out_xor = ^in;",
+  "mutated_line": "assign out_xor = ~^in;",
+  "n_modules": 12,
+  "design_lines": 382,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 511,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.0851,
+  "first": 0.014,
+  "hit_rate": 0.0645
+}

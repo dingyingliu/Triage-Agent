@@ -1,0 +1,226 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block1_c
+ - input  block1_d
+ - input  block1_e
+ - input  block2_data (100 bits)
+ - input  block4_fan_on
+ - input  block5_in_hi (2 bits)
+ - input  block6_in_hi (3 bits)
+ - input  block7_d_hi (6 bits)
+ - input  block8_p1c
+ - input  block8_p2a
+ - input  block9_A_hi
+ - input  block9_B (2 bits)
+ - output block8_p2y
+ - output block9_z
+
+TopModule is built from 9 submodules, block1 to block9, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block2, block3, block7.
+ - reset drives the reset input of block3, block7, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input d of block1 is driven by the top-level input block1_d.
+ - Input e of block1 is driven by the top-level input block1_e.
+ - Input load of block2 is driven by bit 0 of output out of block1.
+ - Input ena of block2 is driven by bits [1:0] of output out of block1.
+ - Input data of block2 is driven by the top-level input block2_data.
+ - Input mode of block4 is driven by bit 0 of output q of block2.
+ - Input too_cold of block4 is driven by bit 0 of output q of block3.
+ - Input too_hot of block4 is driven by bit 0 of output out of block1.
+ - Input fan_on of block4 is driven by the top-level input block4_fan_on.
+ - Input in of block5 is driven by the top-level input block5_in_hi as the upper bits and output aircon of block4 as the lower bits.
+ - Input in of block6 is driven by the top-level input block6_in_hi as the upper bits and output fan of block4 as the lower bits.
+ - Input d of block7 is driven by the top-level input block7_d_hi as the upper bits and output out of block5 as the lower bits.
+ - Input p1a of block8 is driven by bit 0 of output pos of block6.
+ - Input p1b of block8 is driven by bit 0 of output q of block7.
+ - Input p1c of block8 is driven by the top-level input block8_p1c.
+ - Input p1d of block8 is driven by output heater of block4.
+ - Input p1e of block8 is driven by bit 0 of output out of block1.
+ - Input p1f of block8 is driven by bit 0 of output q of block7.
+ - Input p2a of block8 is driven by the top-level input block8_p2a.
+ - Input p2b of block8 is driven by bit 0 of output q of block2.
+ - Input p2c of block8 is driven by output aircon of block4.
+ - Input p2d of block8 is driven by output aircon of block4.
+ - Output p2y of block8 drives the top-level output block8_p2y.
+ - Input A of block9 is driven by the top-level input block9_A_hi as the upper bits and output p1y of block8 as the lower bits.
+ - Input B of block9 is driven by the top-level input block9_B.
+ - Output z of block9 drives the top-level output block9_z.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - input  e
+ - output out (25 bits)
+
+Implement a module that given five 1-bit signals (a, b, c, d, and e),
+compute all 25 pairwise one-bit comparisons in the 25-bit output vector.
+The output should be 1 if the two bits being compared are equal. Example:
+out[24] = ~a ^ a; out[23] = ~a ^ b; out[22] = ~a ^ c; ...
+out[ 1] = ~e ^ d; out[ 0] = ~e ^ e.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  ena  (  2 bits)
+ - input  data (100 bits)
+ - output q    (100 bits)
+
+The module should implement a 100-bit left/right rotator, with
+synchronous load and left/right enable. A rotator shifts-in the
+shifted-out bit from the other end of the register, unlike a shifter that
+discards the shifted-out bit and shifts in a zero. If enabled, a rotator
+rotates the bits around and does not modify/discard them.
+
+  (1) load: Loads shift register with data[99:0] instead of rotating.
+      Synchronous active high.
+
+  (2) ena[1:0]: Synchronous. Chooses whether and which direction to
+      rotate:
+      (a) 2'b01 rotates right by one bit,
+      (b) 2'b10 rotates left by one bit,
+      (c) 2'b00 and 2'b11 do not rotate.
+
+  (3) q: The contents of the rotator.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (4 bits)
+
+The module should implement a 4-bit binary counter that counts from 0
+through 15, inclusive, with a period of 16. Assume all sequential logic
+is triggered on the positive edge of the clock. The reset input is active
+high synchronous, and should reset the counter to 0.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  mode
+ - input  too_cold
+ - input  too_hot
+ - input  fan_on
+ - output heater
+ - output aircon
+ - output fan
+
+The module should implement a heating/cooling thermostat controller which
+controls both a heater (during winter) and an air conditioner (during
+summer). The module should on and off the heater, air conditioning, and
+blower fan as appropriate. The thermostat can be in one of two modes:
+heating (mode = 1) and cooling (mode = 0). In heating mode, turn the
+heater on when it is too cold (too_cold = 1) but do not use the air
+conditioner. In cooling mode, turn the air conditioner on when it is too
+hot (too_hot = 1), but do not turn on the heater. When the heater or air
+conditioner are on, also turn on the fan to circulate the air. In
+addition, the user can also request the fan to turn on (fan_on = 1), even
+if the heater and air conditioner are off.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (4 bits)
+ - output pos (2 bits)
+
+The module should implement a priority encoder. A priority encoder is a
+combinational circuit that, when given an input bit vector, outputs the
+position of the first 1 bit in the vector. For example, a 8-bit priority
+encoder given the input 8'b10010000 would output 3'd4, because bit[4] is
+first bit that is high. Build a 4-bit priority encoder. For this problem,
+if none of the input bits are high (i.e., input is zero), output zero.
+Note that a 4-bit number has 16 possible combinations.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+The module should include 8 D flip-flops with active high synchronous
+reset setting the output to zero. All DFFs should be triggered by the
+positive edge of clk.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  p1a
+ - input  p1b
+ - input  p1c
+ - input  p1d
+ - input  p1e
+ - input  p1f
+ - input  p2a
+ - input  p2b
+ - input  p2c
+ - input  p2d
+ - output p1y
+ - output p2y
+
+The 7458 is a chip with four AND gates and two OR gates. Implement a
+module with the same functionality as the 7458 chip. It has 10 inputs and
+2 outputs. You may choose to use an `assign` statement to drive each of
+the output wires, or you may choose to declare (four) wires for use as
+intermediate signals, where each internal wire is driven by the output of
+one of the AND gates.
+
+In this circuit, p1y should be the OR of two 3-input AND gates: one that
+ANDs p1a, p1b, and p1c, and the second that ANDs p1d, p1e, and p1f. The
+output p2y is the OR of two 2-input AND gates: one that ANDs p2a and p2b,
+and the second that ANDs p2c and p2d.
+
+Submodule block9
+
+Submodule block9 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  A (2 bits)
+ - input  B (2 bits)
+ - output z
+
+The module should implement a circuit that has two 2-bit inputs A[1:0]
+and B[1:0], and produces an output z. The value of z should be 1 if A =
+B, otherwise z should be 0.

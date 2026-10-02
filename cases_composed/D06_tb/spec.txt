@@ -1,0 +1,321 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_in
+ - input  block2_sel_hi (2 bits)
+ - input  block2_data0 (4 bits)
+ - input  block2_data1_hi (3 bits)
+ - input  block2_data2 (4 bits)
+ - input  block2_data3_hi (3 bits)
+ - input  block2_data4_hi (3 bits)
+ - input  block2_data5_hi (3 bits)
+ - input  block3_a
+ - input  block3_b
+ - input  block3_c
+ - input  block4_data (512 bits)
+ - input  block7_a_hi (7 bits)
+ - input  block7_b_hi (7 bits)
+ - input  block8_state_hi
+ - input  block9_in_hi (6 bits)
+ - input  block10_a
+ - output block6_out_anotb
+ - output block7_s (8 bits)
+ - output block11_out
+
+TopModule is built from 11 submodules, block1 to block11, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block1, block4.
+ - reset drives the reset input of block1, inverted for a submodule whose reset input is active low.
+ - Input in of block1 is driven by the top-level input block1_in.
+ - Input sel of block2 is driven by the top-level input block2_sel_hi as the upper bits and output out of block1 as the lower bits.
+ - Input data0 of block2 is driven by the top-level input block2_data0.
+ - Input data1 of block2 is driven by the top-level input block2_data1_hi as the upper bits and output out of block1 as the lower bits.
+ - Input data2 of block2 is driven by the top-level input block2_data2.
+ - Input data3 of block2 is driven by the top-level input block2_data3_hi as the upper bits and output out of block1 as the lower bits.
+ - Input data4 of block2 is driven by the top-level input block2_data4_hi as the upper bits and output out of block1 as the lower bits.
+ - Input data5 of block2 is driven by the top-level input block2_data5_hi as the upper bits and output out of block1 as the lower bits.
+ - Input a of block3 is driven by the top-level input block3_a.
+ - Input b of block3 is driven by the top-level input block3_b.
+ - Input c of block3 is driven by the top-level input block3_c.
+ - Input d of block3 is driven by bit 0 of output out of block2.
+ - Input load of block4 is driven by output q of block3.
+ - Input data of block4 is driven by the top-level input block4_data.
+ - Input a of block5 is driven by bits [2:0] of output q of block4.
+ - Input a of block6 is driven by bit 0 of output q of block5.
+ - Input b of block6 is driven by output q of block3.
+ - Output out_anotb of block6 drives the top-level output block6_out_anotb.
+ - Input a of block7 is driven by the top-level input block7_a_hi as the upper bits and output out_nor of block6 as the lower bits.
+ - Input b of block7 is driven by the top-level input block7_b_hi as the upper bits and output out_or of block6 as the lower bits.
+ - Output s of block7 drives the top-level output block7_s.
+ - Input in of block8 is driven by output out_xor of block6.
+ - Input state of block8 is driven by the top-level input block8_state_hi as the upper bits and output out_nand of block6 as the lower bits.
+ - Input in of block9 is driven by the top-level input block9_in_hi as the upper bits and output next_state of block8 as the lower bits.
+ - Input a of block10 is driven by the top-level input block10_a.
+ - Input b of block10 is driven by output out_xnor of block6.
+ - Input c of block10 is driven by output out of block8.
+ - Input d of block10 is driven by output out_and of block6.
+ - Input in1 of block11 is driven by output out of block10.
+ - Input in2 of block11 is driven by bit 0 of output out of block9.
+ - Input in3 of block11 is driven by output overflow of block7.
+ - Output out of block11 drives the top-level output block11_out.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Include a synchronous active high reset that resets the FSM to state A.
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  sel   (3 bits)
+ - input  data0 (4 bits)
+ - input  data1 (4 bits)
+ - input  data2 (4 bits)
+ - input  data3 (4 bits)
+ - input  data4 (4 bits)
+ - input  data5 (4 bits)
+ - output out   (4 bits)
+);
+
+The module should implement a 6-to-1 multiplexer. When sel is between 0
+and 5, choose the corresponding data input. Otherwise, output 0. The data
+inputs and outputs are all 4 bits wide.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  1
+  5ns   0  0  0  0  1
+  10ns  0  0  0  0  1
+  15ns  0  0  0  0  1
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  1
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  0
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  0
+  75ns  1  1  0  0  1
+  80ns  1  1  0  1  0
+  85ns  1  1  1  0  0
+  90ns  1  1  1  1  1
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk,
+ - input  load,
+ - input  data (512 bits)
+ - output q    (512 bits)
+
+The module should implement Rule 90, a one-dimensional cellular automaton
+with interesting properties. The rules are simple. There is a
+one-dimensional array of cells (on or off). At each time step, the next
+state of each cell is the XOR of the cell's two current neighbours:
+
+  Left | Center | Right | Center's next state
+  1    | 1      | 1     | 0
+  1    | 1      | 0     | 1
+  1    | 0      | 1     | 0
+  1    | 0      | 0     | 1
+  0    | 1      | 1     | 1
+  0    | 1      | 0     | 0
+  0    | 0      | 1     | 1
+  0    | 0      | 0     | 0
+
+In this circuit, create a 512-cell system (q[511:0]), and advance by one
+time step each clock cycle. The load input indicates the state of the
+system should be loaded with data[511:0]. Assume the boundaries (q[-1]
+and q[512]) are both zero (off). Assume all sequential logic is triggered
+on the positive edge of the clock.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a ( 3 bits)
+ - output q (16 bits)
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a     q
+  0ns   x     x
+  5ns   x     x
+  10ns  x     x
+  15ns  0  1232
+  20ns  1  aee0
+  25ns  2  27d4
+  30ns  3  5a0e
+  35ns  4  2066
+  40ns  5  64ce
+  45ns  6  c526
+  50ns  7  2f19
+  55ns  0  1232
+  60ns  1  aee0
+  65ns  2  27d4
+  70ns  4  2066
+  75ns  1  aee0
+  80ns  1  aee0
+  85ns  3  5a0e
+  90ns  5  64ce
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_and
+ - output out_or
+ - output out_xor
+ - output out_nand
+ - output out_nor
+ - output out_xnor
+ - output out_anotb
+
+The module should implement a combinational circuit with two inputs, a
+and b. There are 7 outputs, each with a logic gate driving it:
+
+  (1) out_and: a and b
+  (2) out_or: a or b
+  (3) out_xor: a xor b
+  (4) out_nand: a nand b
+  (5) out_nor: a nor b
+  (6) out_xnor: a xnor b
+  (7) out_anotb: a and-not b
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a (8 bits)
+ - input  b (8 bits)
+ - output s (8 bits)
+ - output overflow
+
+Assume that you have two 8-bit 2's complement numbers, a[7:0] and b[7:0].
+The module should add these numbers to produce s[7:0]. Also compute
+whether a (signed) overflow has occurred.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in
+ - input  state (2 bits)
+ - output next_state (2 bits)
+ - output out
+
+The module should implement the following is the state transition table
+for a Moore state machine with one input, one output, and four states.
+Use the following state encoding: A=2'b00, B=2'b01, C=2'b10,
+D=2'b11.Implement only the state transition logic and output logic (the
+combinational logic portion) for this state machine. Given the current
+state (state), compute the next_state and output (out) based on the state
+transition table.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block9
+
+Submodule block9 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8  bits)
+ - output out (32 bits)
+
+One common place to see a replication operator is when sign-extending a
+smaller number to a larger one, while preserving its signed value. This
+is done by replicating the sign bit (the most significant bit) of the
+smaller number to the left. For example, sign-extending 4'b0101 (5) to 8
+bits results in 8'b00000101 (5), while sign-extending 4'b1101 (-3) to 8
+bits results in 8'b11111101 (-3). Implement a module that sign-extends an
+8-bit number to 32 bits. This requires a concatenation of 24 copies of
+the sign bit (i.e., replicate bit[7] 24 times) followed by the 8-bit
+number itself.
+
+Submodule block10
+
+Submodule block10 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+              ab
+   cd   00  01  11  10
+   00 | 1 | 1 | 0 | 1 |
+   01 | 1 | 0 | 0 | 1 |
+   11 | 0 | 1 | 1 | 1 |
+   10 | 1 | 1 | 0 | 0 |
+
+Submodule block11
+
+Submodule block11 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.

@@ -1,0 +1,22 @@
+{
+  "design": "D16",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "INV",
+  "block": "block2",
+  "problem": "Prob021_mux256to1v",
+  "instance": "",
+  "line_number": 175,
+  "original_line": ".in({block2_in_hi, block1_f}),",
+  "mutated_line": ".in(~{block2_in_hi, block1_f}),",
+  "n_modules": 7,
+  "design_lines": 210,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 224,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.0373,
+  "first": 0.0248,
+  "hit_rate": 0.0373
+}

@@ -1,0 +1,22 @@
+{
+  "design": "D10",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "SWAP",
+  "block": "block8",
+  "problem": "Prob103_circuit2",
+  "instance": "",
+  "line_number": 243,
+  "original_line": ".c(block8_c),",
+  "mutated_line": ".c(block3_p2c),",
+  "n_modules": 8,
+  "design_lines": 248,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 2910,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.4844,
+  "first": 0.0018,
+  "hit_rate": 0.4844
+}

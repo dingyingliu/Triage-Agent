@@ -1,0 +1,14 @@
+Mismatch at time 5. Inputs reset=1, block1_sel=0, block1_data0=0, block1_data1=0, block1_data2=0, block1_data3=0, block1_data4=0, block1_data5=0, block2_in_hi=0, block3_A=0, block4_in_hi=0000000000000000000000000, block7_in_hi=00000000. Got block4_out_both=8000000000000000000000000, block5_out=00000002, block7_out=0X000000. Expected block4_out_both=0000000000000000000000000, block5_out=00000002, block7_out=0x000000.
+Mismatch at time 10. Inputs reset=1, block1_sel=0, block1_data0=0, block1_data1=0, block1_data2=0, block1_data3=0, block1_data4=0, block1_data5=0, block2_in_hi=0, block3_A=0, block4_in_hi=0000000000000000000000000, block7_in_hi=00000000. Got block4_out_both=8000000000000000000000000, block5_out=00000002, block7_out=00000000. Expected block4_out_both=0000000000000000000000000, block5_out=00000002, block7_out=00000000.
+Mismatch at time 15. Inputs reset=1, block1_sel=0, block1_data0=0, block1_data1=0, block1_data2=0, block1_data3=0, block1_data4=0, block1_data5=0, block2_in_hi=0, block3_A=0, block4_in_hi=0000000000000000000000000, block7_in_hi=00000000. Got block4_out_both=8000000000000000000000000, block5_out=00000002, block7_out=00000000. Expected block4_out_both=0000000000000000000000000, block5_out=00000002, block7_out=00000000.
+Mismatch at time 20. Inputs reset=1, block1_sel=0, block1_data0=0, block1_data1=0, block1_data2=0, block1_data3=0, block1_data4=0, block1_data5=0, block2_in_hi=0, block3_A=0, block4_in_hi=0000000000000000000000000, block7_in_hi=00000000. Got block4_out_both=8000000000000000000000000, block5_out=00000002, block7_out=00000000. Expected block4_out_both=0000000000000000000000000, block5_out=00000002, block7_out=00000000.
+Mismatch at time 25. Inputs reset=1, block1_sel=0, block1_data0=0, block1_data1=0, block1_data2=0, block1_data3=0, block1_data4=0, block1_data5=0, block2_in_hi=0, block3_A=0, block4_in_hi=0000000000000000000000000, block7_in_hi=00000000. Got block4_out_both=8000000000000000000000000, block5_out=00000002, block7_out=00000000. Expected block4_out_both=0000000000000000000000000, block5_out=00000002, block7_out=00000000.
+tb.sv:85: $finish called at 30042 (1ps)
+Hint: Output 'block4_out_both' has 6008 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block5_out' has no mismatches.
+Hint: Output 'block7_out' has no mismatches.
+Hint: Total mismatched samples is 6008 out of 6008 samples
+
+SIMULATION FAILED - 6008 MISMATCHES DETECTED, FIRST AT TIME 5
+Simulation finished at 30042 ps
+Mismatches: 6008 in 6008 samples

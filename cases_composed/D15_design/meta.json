@@ -1,0 +1,22 @@
+{
+  "design": "D15",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "CAS",
+  "block": "block3",
+  "problem": "Prob127_lemmings1",
+  "instance": "",
+  "line_number": 50,
+  "original_line": "WL: next = bump_left ? WR : WL;",
+  "mutated_line": "",
+  "n_modules": 6,
+  "design_lines": 208,
+  "outputs": 2,
+  "pair_distance": 0.0018,
+  "mismatches": 5959,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.9918,
+  "first": 0.0013,
+  "hit_rate": 0.4967
+}

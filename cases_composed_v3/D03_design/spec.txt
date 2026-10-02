@@ -1,0 +1,191 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_in1
+ - input  block1_in2
+ - input  block1_in3
+ - input  block2_in_hi (2 bits)
+ - input  block3_d_hi (6 bits)
+ - input  block6_mode
+ - input  block6_too_cold
+ - input  block6_too_hot
+ - input  block7_A_hi
+ - input  block7_B_hi
+ - input  block8_c
+ - output block5_out_always_comb
+ - output block8_q
+
+TopModule is built from 8 submodules, block1 to block8, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block3, block4, block5.
+ - reset drives the reset input of block3, block4, inverted for a submodule whose reset input is active low.
+ - Input in1 of block1 is driven by the top-level input block1_in1.
+ - Input in2 of block1 is driven by the top-level input block1_in2.
+ - Input in3 of block1 is driven by the top-level input block1_in3.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output out of block1 as the lower bits.
+ - Input d of block3 is driven by the top-level input block3_d_hi as the upper bits and output out of block2 as the lower bits.
+ - Input d of block4 is driven by output q of block3.
+ - Input a of block5 is driven by bit 0 of output q of block4.
+ - Input b of block5 is driven by bit 0 of output out of block2.
+ - Output out_always_comb of block5 drives the top-level output block5_out_always_comb.
+ - Input mode of block6 is driven by the top-level input block6_mode.
+ - Input too_cold of block6 is driven by the top-level input block6_too_cold.
+ - Input too_hot of block6 is driven by the top-level input block6_too_hot.
+ - Input fan_on of block6 is driven by output out_assign of block5.
+ - Input A of block7 is driven by the top-level input block7_A_hi as the upper bits and output out_always_ff of block5 as the lower bits.
+ - Input B of block7 is driven by the top-level input block7_B_hi as the upper bits and output heater of block6 as the lower bits.
+ - Input a of block8 is driven by output aircon of block6.
+ - Input b of block8 is driven by output z of block7.
+ - Input c of block8 is driven by the top-level input block8_c.
+ - Input d of block8 is driven by output fan of block6.
+ - Output q of block8 drives the top-level output block8_q.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+Implement a module that includes 8 D flip-flops with active high
+synchronous reset. The flip-flops must be reset to 0x34 rather than zero.
+All DFFs should be triggered by the negative edge of clk.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+The module should include 8 D flip-flops with active high synchronous
+reset setting the output to zero. All DFFs should be triggered by the
+positive edge of clk.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  mode
+ - input  too_cold
+ - input  too_hot
+ - input  fan_on
+ - output heater
+ - output aircon
+ - output fan
+
+The module should implement a heating/cooling thermostat controller which
+controls both a heater (during winter) and an air conditioner (during
+summer). The module should on and off the heater, air conditioning, and
+blower fan as appropriate. The thermostat can be in one of two modes:
+heating (mode = 1) and cooling (mode = 0). In heating mode, turn the
+heater on when it is too cold (too_cold = 1) but do not use the air
+conditioner. In cooling mode, turn the air conditioner on when it is too
+hot (too_hot = 1), but do not turn on the heater. When the heater or air
+conditioner are on, also turn on the fan to circulate the air. In
+addition, the user can also request the fan to turn on (fan_on = 1), even
+if the heater and air conditioner are off.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  A (2 bits)
+ - input  B (2 bits)
+ - output z
+
+The module should implement a circuit that has two 2-bit inputs A[1:0]
+and B[1:0], and produces an output z. The value of z should be 1 if A =
+B, otherwise z should be 0.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  1
+  5ns   0  0  0  0  1
+  10ns  0  0  0  0  1
+  15ns  0  0  0  0  1
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  1
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  0
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  0
+  75ns  1  1  0  0  1
+  80ns  1  1  0  1  0
+  85ns  1  1  1  0  0
+  90ns  1  1  1  1  1

@@ -1,0 +1,22 @@
+{
+  "design": "D05",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "ARI",
+  "block": "block7",
+  "problem": "Prob023_vector100r",
+  "instance": "",
+  "line_number": 127,
+  "original_line": "out[i] = in[$bits(out)-i-1];",
+  "mutated_line": "out[i] = in[$bits(out)+i-1];",
+  "n_modules": 10,
+  "design_lines": 287,
+  "outputs": 8,
+  "pair_distance": 0.0,
+  "mismatches": 6008,
+  "samples": 6008,
+  "out_share": 0.125,
+  "sample_share": 1.0,
+  "first": 0.0002,
+  "hit_rate": 1.0
+}

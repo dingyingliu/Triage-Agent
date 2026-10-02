@@ -1,0 +1,159 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_x3
+ - input  block1_x2
+ - input  block1_x1
+ - input  block2_in_hi (1023 bits)
+ - input  block2_sel (8 bits)
+ - input  block3_code_hi (4 bits)
+ - input  block4_in_hi (4 bits)
+ - input  block5_in_hi (2 bits)
+ - input  block6_in_hi (98 bits)
+ - input  block7_in_hi (5 bits)
+ - output block6_out_xor
+ - output block7_done
+
+TopModule is built from 7 submodules, block1 to block7, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block7.
+ - reset drives the reset input of block7, inverted for a submodule whose reset input is active low.
+ - Input x3 of block1 is driven by the top-level input block1_x3.
+ - Input x2 of block1 is driven by the top-level input block1_x2.
+ - Input x1 of block1 is driven by the top-level input block1_x1.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output f of block1 as the lower bits.
+ - Input sel of block2 is driven by the top-level input block2_sel.
+ - Input code of block3 is driven by the top-level input block3_code_hi as the upper bits and output out of block2 as the lower bits.
+ - Input in of block4 is driven by the top-level input block4_in_hi as the upper bits and output out of block3 as the lower bits.
+ - Input in of block5 is driven by the top-level input block5_in_hi as the upper bits and output valid of block3 as the lower bits.
+ - Input in of block6 is driven by the top-level input block6_in_hi as the upper bits and output out of block5 as the lower bits.
+ - Output out_and of block6 is not used.
+ - Output out_or of block6 is not used.
+ - Output out_xor of block6 drives the top-level output block6_out_xor.
+ - Input in of block7 is driven by the top-level input block7_in_hi as the upper bits and output pos of block4 as the lower bits.
+ - Output done of block7 drives the top-level output block7_done.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  x3
+ - input  x2
+ - input  x1
+ - output f
+
+The module should implement a combinational circuit for the following
+truth table:
+
+  x3 | x2 | x1 | f
+  0  | 0  | 0  | 0
+  0  | 0  | 1  | 0
+  0  | 1  | 0  | 1
+  0  | 1  | 1  | 1
+  1  | 0  | 0  | 0
+  1  | 0  | 1  | 1
+  1  | 1  | 0  | 0
+  1  | 1  | 1  | 1
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (1024 bits)
+ - input  sel (   8 bits)
+ - output out (   4 bits)
+
+The module should implement a 4-bit wide, 256-to-1 multiplexer. The 256
+4-bit inputs are all packed into a single 1024-bit input vector. sel=0
+should select bits in[3:0], sel=1 selects bits in[7:4], sel=2 selects
+bits in[11:8], etc.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  code (8 bits)
+ - output out  (4 bits)
+ - output valid
+
+The module should recognize 8-bit keyboard scancodes for keys 0 through
+9. It should indicate whether one of the 10 cases were recognized
+(valid), and if so, which key was detected. If the 8-bit input is 8'h45,
+8'h16, 8'h1e, 8'h26, 8'h25, 8'h2e, 8'h36, 8'h3d, 8'h3e, or 8'h46, the
+4-bit output will be set to 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9 respectively,
+the 1-bit valid would be set to 1. If the input does not match any of the
+cases, both output signals would be set to 0.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output pos (3 bits)
+
+The module should implement a priority encoder for an 8-bit input. Given
+an 8-bit vector, the output should report the first (least significant)
+bit in the vector that is 1. Report zero if the input vector has no bits
+that are high. For example, the input 8'b10010000 should output 3'd4,
+because bit[4] is first bit that is high.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in (100 bits)
+ - output out_and
+ - output out_or
+ - output out_xor
+
+The module should implement a combinational circuit with 100 inputs,
+in[99:0]. There are 3 outputs:
+
+  (1) out_and : output of a 100-input AND gate
+  (2) out_or  : output of a 100-input OR  gate
+  (3) out_xor : output of a 100-input XOR gate
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in (8 bits)
+ - output done
+
+The PS/2 mouse protocol sends messages that are three bytes long.
+However, within a continuous byte stream, it's not obvious where messages
+start and end. The only indication is that the first byte of each three
+byte message always has in[3]=1 (but in[3] of the other two bytes may be
+1 or 0 depending on data).
+
+The module should implement a finite state machine that will search for
+message boundaries when given an input byte stream. The algorithm we'll
+use is to discard bytes until we see one with in[3]=1. We then assume
+that this is byte 1 of a message, and signal the receipt of a message
+once all 3 bytes have been received (done). The FSM should signal done in
+the cycle immediately after the third byte of each message was
+successfully received. Reset should be active high synchronous. Assume
+all sequential logic is triggered on the positive edge of the clock.

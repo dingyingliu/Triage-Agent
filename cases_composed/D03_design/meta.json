@@ -1,0 +1,22 @@
+{
+  "design": "D03",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "REL",
+  "block": "block6",
+  "problem": "Prob155_lemmings4",
+  "instance": "",
+  "line_number": 149,
+  "original_line": "assign walk_left = (state==WL);",
+  "mutated_line": "assign walk_left = (state!=WL);",
+  "n_modules": 8,
+  "design_lines": 299,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 5991,
+  "samples": 6008,
+  "out_share": 0.3333,
+  "sample_share": 0.9972,
+  "first": 0.003,
+  "hit_rate": 0.9972
+}

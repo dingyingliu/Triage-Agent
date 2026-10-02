@@ -1,0 +1,22 @@
+{
+  "design": "D17",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "CAS",
+  "block": "block4",
+  "problem": "Prob097_mux9to1v",
+  "instance": "",
+  "line_number": 74,
+  "original_line": "4'h6: out = g;",
+  "mutated_line": "",
+  "n_modules": 8,
+  "design_lines": 282,
+  "outputs": 8,
+  "pair_distance": 0.0,
+  "mismatches": 53,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.0088,
+  "first": 0.1167,
+  "hit_rate": 0.0054
+}

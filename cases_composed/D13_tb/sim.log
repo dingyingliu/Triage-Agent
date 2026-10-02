@@ -1,0 +1,8 @@
+tb.sv:94: $finish called at 30040 (1ps)
+Hint: Output 'block10_walk_left' has 1187 mismatches. First mismatch occurred at time 210.
+Hint: Output 'block10_digging' has no mismatches.
+Hint: Output 'block11_q' has 1018 mismatches. First mismatch occurred at time 220.
+Hint: Total mismatched samples is 2005 out of 6008 samples
+
+Simulation finished at 30040 ps
+Mismatches: 2005 in 6008 samples

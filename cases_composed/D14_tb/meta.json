@@ -1,0 +1,22 @@
+{
+  "design": "D14",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 68,
+  "original_line": ".block1_train_taken(block1_train_taken),",
+  "mutated_line": ".block1_train_taken(~block1_train_taken),",
+  "n_modules": 12,
+  "design_lines": 375,
+  "outputs": 5,
+  "pair_distance": 0.0,
+  "mismatches": 4135,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.6882,
+  "first": 0.0028,
+  "hit_rate": 0.1619
+}

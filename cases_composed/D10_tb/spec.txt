@@ -1,0 +1,235 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block1_c
+ - input  block3_p1b
+ - input  block3_p1f
+ - input  block3_p2a
+ - input  block3_p2c
+ - input  block5_c
+ - input  block6_in_hi (2 bits)
+ - input  block7_b
+ - input  block8_a
+ - input  block8_c
+ - output block5_out
+ - output block8_q
+
+TopModule is built from 8 submodules, block1 to block8, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input in1 of block2 is driven by output out of block1.
+ - Input in2 of block2 is driven by output out of block1.
+ - Input in3 of block2 is driven by output out of block1.
+ - Input p1a of block3 is driven by output out of block2.
+ - Input p1b of block3 is driven by the top-level input block3_p1b.
+ - Input p1c of block3 is driven by output out of block2.
+ - Input p1d of block3 is driven by output out of block1.
+ - Input p1e of block3 is driven by output out of block2.
+ - Input p1f of block3 is driven by the top-level input block3_p1f.
+ - Input p2a of block3 is driven by the top-level input block3_p2a.
+ - Input p2b of block3 is driven by output out of block2.
+ - Input p2c of block3 is driven by the top-level input block3_p2c.
+ - Input p2d of block3 is driven by output out of block2.
+ - Input a of block4 is driven by output p2y of block3.
+ - Input b of block4 is driven by output p1y of block3.
+ - Input a of block5 is driven by output out_and of block4.
+ - Input b of block5 is driven by output out_xnor of block4.
+ - Input c of block5 is driven by the top-level input block5_c.
+ - Input d of block5 is driven by output out_nand of block4.
+ - Output out of block5 drives the top-level output block5_out.
+ - Input in of block6 is driven by the top-level input block6_in_hi as the upper bits and output out_nor of block4 as the lower bits.
+ - Input a of block7 is driven by output out_xor of block4.
+ - Input b of block7 is driven by the top-level input block7_b.
+ - Input c of block7 is driven by output out_anotb of block4.
+ - Input d of block7 is driven by output out_or of block4.
+ - Input a of block8 is driven by the top-level input block8_a.
+ - Input b of block8 is driven by output out of block7.
+ - Input c of block8 is driven by the top-level input block8_c.
+ - Input d of block8 is driven by bit 0 of output out of block6.
+ - Output q of block8 drives the top-level output block8_q.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+          a
+   bc   0   1
+   00 | 0 | 1 |
+   01 | 1 | 1 |
+   11 | 1 | 1 |
+   10 | 1 | 1 |
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  p1a
+ - input  p1b
+ - input  p1c
+ - input  p1d
+ - input  p1e
+ - input  p1f
+ - input  p2a
+ - input  p2b
+ - input  p2c
+ - input  p2d
+ - output p1y
+ - output p2y
+
+The 7458 is a chip with four AND gates and two OR gates. Implement a
+module with the same functionality as the 7458 chip. It has 10 inputs and
+2 outputs. You may choose to use an `assign` statement to drive each of
+the output wires, or you may choose to declare (four) wires for use as
+intermediate signals, where each internal wire is driven by the output of
+one of the AND gates.
+
+In this circuit, p1y should be the OR of two 3-input AND gates: one that
+ANDs p1a, p1b, and p1c, and the second that ANDs p1d, p1e, and p1f. The
+output p2y is the OR of two 2-input AND gates: one that ANDs p2a and p2b,
+and the second that ANDs p2c and p2d.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_and
+ - output out_or
+ - output out_xor
+ - output out_nand
+ - output out_nor
+ - output out_xnor
+ - output out_anotb
+
+The module should implement a combinational circuit with two inputs, a
+and b. There are 7 outputs, each with a logic gate driving it:
+
+  (1) out_and: a and b
+  (2) out_or: a or b
+  (3) out_xor: a xor b
+  (4) out_nand: a nand b
+  (5) out_nor: a nor b
+  (6) out_xnor: a xnor b
+  (7) out_anotb: a and-not b
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+              ab
+   cd   00  01  11  10
+   00 | 1 | 1 | 0 | 1 |
+   01 | 1 | 0 | 0 | 1 |
+   11 | 0 | 1 | 1 | 1 |
+   10 | 1 | 1 | 0 | 0 |
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the Karnaugh map below.
+
+             ab
+  cd   00  01  11  10
+  00 | 0 | 1 | 0 | 1 |
+  01 | 1 | 0 | 1 | 0 |
+  11 | 0 | 1 | 0 | 1 |
+  10 | 1 | 0 | 1 | 0 |
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  1
+  5ns   0  0  0  0  1
+  10ns  0  0  0  0  1
+  15ns  0  0  0  0  1
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  1
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  0
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  0
+  75ns  1  1  0  0  1
+  80ns  1  1  0  1  0
+  85ns  1  1  1  0  0
+  90ns  1  1  1  1  1

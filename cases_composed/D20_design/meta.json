@@ -1,0 +1,22 @@
+{
+  "design": "D20",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "INV",
+  "block": "block9",
+  "problem": "Prob043_vector5",
+  "instance": "",
+  "line_number": 281,
+  "original_line": ".a(block9_a),",
+  "mutated_line": ".a(~block9_a),",
+  "n_modules": 11,
+  "design_lines": 301,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 6008,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 1.0,
+  "first": 0.0002,
+  "hit_rate": 1.0
+}

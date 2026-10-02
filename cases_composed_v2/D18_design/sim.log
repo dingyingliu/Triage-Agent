@@ -1,0 +1,15 @@
+Mismatch at time 450. Inputs reset=0, block1_in=c144cc82, block2_b=0, block2_d=1, block3_a_hi=3, block4_d=0, block5_too_hot=1, block6_in_hi=4d, block8_ground=1, block9_in_hi=0e3aeb1c4c18c798f67088ec9541d62ab2d14a651b92053781fa3603ff729efe. Got block8_walk_left=1, block8_walk_right=0, block8_digging=0, block9_out=7e. Expected block8_walk_left=0, block8_walk_right=1, block8_digging=0, block9_out=7e.
+Mismatch at time 455. Inputs reset=0, block1_in=9f7a0e3e, block2_b=0, block2_d=0, block3_a_hi=0, block4_d=0, block5_too_hot=0, block6_in_hi=68, block8_ground=1, block9_in_hi=3f202efe1b0f0d36799f09f37dddabfbb58d7c6b0bcbbf1787d0360f8a47b614. Got block8_walk_left=1, block8_walk_right=0, block8_digging=0, block9_out=8f. Expected block8_walk_left=0, block8_walk_right=1, block8_digging=0, block9_out=8f.
+Mismatch at time 480. Inputs reset=0, block1_in=8778d20e, block2_b=0, block2_d=0, block3_a_hi=0, block4_d=0, block5_too_hot=1, block6_in_hi=78, block8_ground=1, block9_in_hi=29c01f534c588f982fef3d5fc3be9287fd5f5afa1699d12db8760270b5b4e86b. Got block8_walk_left=1, block8_walk_right=0, block8_digging=0, block9_out=89. Expected block8_walk_left=0, block8_walk_right=1, block8_digging=0, block9_out=89.
+Mismatch at time 485. Inputs reset=0, block1_in=892fc012, block2_b=0, block2_d=1, block3_a_hi=1, block4_d=0, block5_too_hot=0, block6_in_hi=54, block8_ground=0, block9_in_hi=098d1513e1e386c3f695deedee4ee6dcbc78107813d40d27afed265f11c05b23. Got block8_walk_left=1, block8_walk_right=0, block8_digging=0, block9_out=83. Expected block8_walk_left=0, block8_walk_right=1, block8_digging=0, block9_out=83.
+Mismatch at time 520. Inputs reset=0, block1_in=fddf82fb, block2_b=1, block2_d=0, block3_a_hi=0, block4_d=1, block5_too_hot=0, block6_in_hi=61, block8_ground=1, block9_in_hi=2af17355178b972f85ce500bef1deadee9d22cd31445b12874dc69e92c577958. Got block8_walk_left=1, block8_walk_right=0, block8_digging=0, block9_out=84. Expected block8_walk_left=0, block8_walk_right=1, block8_digging=0, block9_out=84.
+tb.sv:80: $finish called at 30042 (1ps)
+Hint: Output 'block8_walk_left' has 617 mismatches. First mismatch occurred at time 450.
+Hint: Output 'block8_walk_right' has 617 mismatches. First mismatch occurred at time 450.
+Hint: Output 'block8_digging' has no mismatches.
+Hint: Output 'block9_out' has no mismatches.
+Hint: Total mismatched samples is 617 out of 6008 samples
+
+SIMULATION FAILED - 617 MISMATCHES DETECTED, FIRST AT TIME 450
+Simulation finished at 30042 ps
+Mismatches: 617 in 6008 samples

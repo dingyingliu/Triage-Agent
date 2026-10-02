@@ -1,0 +1,22 @@
+{
+  "design": "D17",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "SWAP",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 57,
+  "original_line": ".block1_d(block1_d),",
+  "mutated_line": ".block1_d(block1_e),",
+  "n_modules": 8,
+  "design_lines": 282,
+  "outputs": 8,
+  "pair_distance": 0.0,
+  "mismatches": 53,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.0088,
+  "first": 0.1167,
+  "hit_rate": 0.0054
+}

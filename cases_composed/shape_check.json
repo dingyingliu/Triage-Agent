@@ -1,0 +1,107 @@
+{
+ "chosen_pairs": {
+  "design": {
+   "out_share": {
+    "median": 0.5,
+    "low": 0.125,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.4844,
+    "low": 0.0088,
+    "high": 1.0
+   },
+   "first": {
+    "median": 0.0028,
+    "low": 0.0002,
+    "high": 0.1167
+   },
+   "hit_rate": {
+    "median": 0.2567,
+    "low": 0.0052,
+    "high": 1.0
+   }
+  },
+  "tb": {
+   "out_share": {
+    "median": 0.5,
+    "low": 0.125,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.4844,
+    "low": 0.0088,
+    "high": 1.0
+   },
+   "first": {
+    "median": 0.0028,
+    "low": 0.0002,
+    "high": 0.1167
+   },
+   "hit_rate": {
+    "median": 0.2567,
+    "low": 0.0052,
+    "high": 1.0
+   }
+  },
+  "separation": {
+   "out_share": 0.5,
+   "sample_share": 0.525,
+   "first": 0.525,
+   "hit_rate": 0.525
+  },
+  "chance_95th_percentile": 0.7
+ },
+ "all_valid_candidates": {
+  "design": {
+   "out_share": {
+    "median": 0.6667,
+    "low": 0.125,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.1629,
+    "low": 0.0003,
+    "high": 1.0
+   },
+   "first": {
+    "median": 0.0032,
+    "low": 0.0002,
+    "high": 0.9134
+   },
+   "hit_rate": {
+    "median": 0.1045,
+    "low": 0.0003,
+    "high": 1.0
+   }
+  },
+  "tb": {
+   "out_share": {
+    "median": 0.875,
+    "low": 0.125,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.1646,
+    "low": 0.0025,
+    "high": 1.0
+   },
+   "first": {
+    "median": 0.0033,
+    "low": 0.0002,
+    "high": 0.3361
+   },
+   "hit_rate": {
+    "median": 0.0964,
+    "low": 0.0017,
+    "high": 1.0
+   }
+  },
+  "separation": {
+   "out_share": 0.576,
+   "sample_share": 0.548,
+   "first": 0.549,
+   "hit_rate": 0.548
+  }
+ }
+}

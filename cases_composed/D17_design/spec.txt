@@ -1,0 +1,235 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block1_c
+ - input  block1_d
+ - input  block1_e
+ - input  block2_a
+ - input  block3_d_hi (7 bits)
+ - input  block4_a_hi (15 bits)
+ - input  block4_b_hi (15 bits)
+ - input  block4_c (16 bits)
+ - input  block4_d_hi (8 bits)
+ - input  block4_e (16 bits)
+ - input  block4_f_hi (15 bits)
+ - input  block4_h (16 bits)
+ - input  block4_i_hi (15 bits)
+ - input  block4_sel (4 bits)
+ - input  block5_load
+ - input  block5_data_hi (99 bits)
+ - input  block6_b_hi (7 bits)
+ - input  block6_c_hi (7 bits)
+ - input  block6_d (8 bits)
+ - input  block7_cin
+ - input  block8_a
+ - output block7_cout
+ - output block8_out_and
+ - output block8_out_or
+ - output block8_out_xor
+ - output block8_out_nand
+ - output block8_out_nor
+ - output block8_out_xnor
+ - output block8_out_anotb
+
+TopModule is built from 8 submodules, block1 to block8, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block2, block3, block5.
+ - reset drives the reset input of block3, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input d of block1 is driven by the top-level input block1_d.
+ - Input e of block1 is driven by the top-level input block1_e.
+ - Input a of block2 is driven by the top-level input block2_a.
+ - Input b of block2 is driven by bit 0 of output out of block1.
+ - Input d of block3 is driven by the top-level input block3_d_hi as the upper bits and output out_assign of block2 as the lower bits.
+ - Input a of block4 is driven by the top-level input block4_a_hi as the upper bits and output out_always_ff of block2 as the lower bits.
+ - Input b of block4 is driven by the top-level input block4_b_hi as the upper bits and output out_always_comb of block2 as the lower bits.
+ - Input c of block4 is driven by the top-level input block4_c.
+ - Input d of block4 is driven by the top-level input block4_d_hi as the upper bits and output q of block3 as the lower bits.
+ - Input e of block4 is driven by the top-level input block4_e.
+ - Input f of block4 is driven by the top-level input block4_f_hi as the upper bits and output out_always_ff of block2 as the lower bits.
+ - Input g of block4 is driven by bits [15:0] of output out of block1.
+ - Input h of block4 is driven by the top-level input block4_h.
+ - Input i of block4 is driven by the top-level input block4_i_hi as the upper bits and output out_always_ff of block2 as the lower bits.
+ - Input sel of block4 is driven by the top-level input block4_sel.
+ - Input load of block5 is driven by the top-level input block5_load.
+ - Input ena of block5 is driven by bits [1:0] of output out of block4.
+ - Input data of block5 is driven by the top-level input block5_data_hi as the upper bits and output out_assign of block2 as the lower bits.
+ - Input a of block6 is driven by bits [7:0] of output q of block5.
+ - Input b of block6 is driven by the top-level input block6_b_hi as the upper bits and output out_always_ff of block2 as the lower bits.
+ - Input c of block6 is driven by the top-level input block6_c_hi as the upper bits and output out_always_comb of block2 as the lower bits.
+ - Input d of block6 is driven by the top-level input block6_d.
+ - Input a of block7 is driven by bit 0 of output min of block6.
+ - Input b of block7 is driven by output out_assign of block2.
+ - Input cin of block7 is driven by the top-level input block7_cin.
+ - Output cout of block7 drives the top-level output block7_cout.
+ - Input a of block8 is driven by the top-level input block8_a.
+ - Input b of block8 is driven by output sum of block7.
+ - Output out_and of block8 drives the top-level output block8_out_and.
+ - Output out_or of block8 drives the top-level output block8_out_or.
+ - Output out_xor of block8 drives the top-level output block8_out_xor.
+ - Output out_nand of block8 drives the top-level output block8_out_nand.
+ - Output out_nor of block8 drives the top-level output block8_out_nor.
+ - Output out_xnor of block8 drives the top-level output block8_out_xnor.
+ - Output out_anotb of block8 drives the top-level output block8_out_anotb.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - input  e
+ - output out (25 bits)
+
+Implement a module that given five 1-bit signals (a, b, c, d, and e),
+compute all 25 pairwise one-bit comparisons in the 25-bit output vector.
+The output should be 1 if the two bits being compared are equal. Example:
+out[24] = ~a ^ a; out[23] = ~a ^ b; out[22] = ~a ^ c; ...
+out[ 1] = ~e ^ d; out[ 0] = ~e ^ e.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  d      (8 bits)
+ - output q      (8 bits)
+
+The module should include 8 D flip-flops with active high asynchronous
+reset. The output should be reset to 0. All DFFs should be triggered by
+the positive edge of clk.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (16 bits)
+ - input  b   (16 bits)
+ - input  c   (16 bits)
+ - input  d   (16 bits)
+ - input  e   (16 bits)
+ - input  f   (16 bits)
+ - input  g   (16 bits)
+ - input  h   (16 bits)
+ - input  i   (16 bits)
+ - input  sel ( 4 bits)
+ - output out (16 bits)
+
+The module should implement a 16-bit wide, 9-to-1 multiplexer. sel=0
+chooses a, sel=1 chooses b, etc. For the unused cases (sel=9 to 15), set
+all output bits to '1'.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  ena  (  2 bits)
+ - input  data (100 bits)
+ - output q    (100 bits)
+
+The module should implement a 100-bit left/right rotator, with
+synchronous load and left/right enable. A rotator shifts-in the
+shifted-out bit from the other end of the register, unlike a shifter that
+discards the shifted-out bit and shifts in a zero. If enabled, a rotator
+rotates the bits around and does not modify/discard them.
+
+  (1) load: Loads shift register with data[99:0] instead of rotating.
+      Synchronous active high.
+
+  (2) ena[1:0]: Synchronous. Chooses whether and which direction to
+      rotate:
+      (a) 2'b01 rotates right by one bit,
+      (b) 2'b10 rotates left by one bit,
+      (c) 2'b00 and 2'b11 do not rotate.
+
+  (3) q: The contents of the rotator.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (8 bits)
+ - input  b   (8 bits)
+ - input  c   (8 bits)
+ - input  d   (8 bits)
+ - output min (8 bits)
+
+The module should find the minimum of the four input values. Unsigned
+numbers can be compared with standard comparison operators (a < b).
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  cin
+ - output cout
+ - output sum
+
+The module should impement a full adder. A full adder adds three bits
+(including carry-in) and produces a sum and carry-out.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_and
+ - output out_or
+ - output out_xor
+ - output out_nand
+ - output out_nor
+ - output out_xnor
+ - output out_anotb
+
+The module should implement a combinational circuit with two inputs, a
+and b. There are 7 outputs, each with a logic gate driving it:
+
+  (1) out_and: a and b
+  (2) out_or: a or b
+  (3) out_xor: a xor b
+  (4) out_nand: a nand b
+  (5) out_nor: a nor b
+  (6) out_xnor: a xnor b
+  (7) out_anotb: a and-not b

@@ -1,0 +1,22 @@
+{
+  "design": "D03",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 34,
+  "original_line": ".block8_data_hi(block8_data_hi),",
+  "mutated_line": ".block8_data_hi(~block8_data_hi),",
+  "n_modules": 8,
+  "design_lines": 299,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 5991,
+  "samples": 6008,
+  "out_share": 0.3333,
+  "sample_share": 0.9972,
+  "first": 0.003,
+  "hit_rate": 0.9972
+}

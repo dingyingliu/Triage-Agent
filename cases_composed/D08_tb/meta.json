@@ -1,0 +1,22 @@
+{
+  "design": "D08",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "SWAP",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 48,
+  "original_line": ".block5_a(block5_a),",
+  "mutated_line": ".block5_a(block1_dig),",
+  "n_modules": 6,
+  "design_lines": 234,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 887,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.1476,
+  "first": 0.0023,
+  "hit_rate": 0.0868
+}

@@ -1,0 +1,8 @@
+tb.sv:129: $finish called at 30040 (1ps)
+Hint: Output 'block6_out_anotb' has 778 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block7_s' has 8 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block11_out' has 3841 mismatches. First mismatch occurred at time 10.
+Hint: Total mismatched samples is 4589 out of 6008 samples
+
+Simulation finished at 30040 ps
+Mismatches: 4589 in 6008 samples

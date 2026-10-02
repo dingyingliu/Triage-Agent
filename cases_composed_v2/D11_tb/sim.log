@@ -1,0 +1,17 @@
+Mismatch at time 20. Inputs reset=1, block1_a=0, block1_b=0, block3_in_hi=00, block4_x_hi=0, block5_in_hi=0, block6_a_hi=0, block6_b_hi=0, block7_in_hi=0, block9_d_hi=00. Got block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=0, block9_q=00. Expected block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=1, block9_q=00.
+Mismatch at time 25. Inputs reset=1, block1_a=0, block1_b=0, block3_in_hi=00, block4_x_hi=0, block5_in_hi=0, block6_a_hi=0, block6_b_hi=0, block7_in_hi=0, block9_d_hi=00. Got block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=0, block9_q=00. Expected block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=1, block9_q=00.
+Mismatch at time 30. Inputs reset=1, block1_a=0, block1_b=0, block3_in_hi=00, block4_x_hi=0, block5_in_hi=0, block6_a_hi=0, block6_b_hi=0, block7_in_hi=0, block9_d_hi=00. Got block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=0, block9_q=00. Expected block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=1, block9_q=00.
+Mismatch at time 35. Inputs reset=0, block1_a=0, block1_b=0, block3_in_hi=00, block4_x_hi=0, block5_in_hi=0, block6_a_hi=0, block6_b_hi=0, block7_in_hi=0, block9_d_hi=00. Got block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=0, block9_q=00. Expected block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=1, block9_q=00.
+Mismatch at time 40. Inputs reset=0, block1_a=0, block1_b=0, block3_in_hi=00, block4_x_hi=0, block5_in_hi=0, block6_a_hi=0, block6_b_hi=0, block7_in_hi=0, block9_d_hi=00. Got block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=0, block9_q=01. Expected block6_out_or_logical=1, block7_out_and=0, block8_out_assign=0, block8_out_always_comb=0, block8_out_always_ff=1, block9_q=01.
+tb.sv:86: $finish called at 30042 (1ps)
+Hint: Output 'block6_out_or_logical' has no mismatches.
+Hint: Output 'block7_out_and' has no mismatches.
+Hint: Output 'block8_out_assign' has no mismatches.
+Hint: Output 'block8_out_always_comb' has no mismatches.
+Hint: Output 'block8_out_always_ff' has 6005 mismatches. First mismatch occurred at time 20.
+Hint: Output 'block9_q' has no mismatches.
+Hint: Total mismatched samples is 6005 out of 6008 samples
+
+SIMULATION FAILED - 6005 MISMATCHES DETECTED, FIRST AT TIME 20
+Simulation finished at 30042 ps
+Mismatches: 6005 in 6008 samples

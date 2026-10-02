@@ -19,6 +19,7 @@ stop = threading.Event()
 vendor_sem = {}
 reasoning_choice = {}  # slot -> the reasoning setting that was accepted
 build_messages = judge_prompt.messages
+CASES_DIR = "cases"
 
 
 def first_json_object(content):
@@ -51,7 +52,7 @@ def parse(content):
 
 
 def call(model, case_id, budget):
-    case = f"cases/{case_id}"
+    case = f"{CASES_DIR}/{case_id}"
     msgs = build_messages(*(open(f"{case}/{f}", encoding="utf-8").read()
                                    for f in ("spec.txt", "sim.log", "TopModule.sv", "tb.sv")))
     base = {"model": model["id"], "messages": msgs, "max_tokens": CFG["max_tokens"]}
@@ -124,17 +125,23 @@ def call(model, case_id, budget):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["smoke", "full", "retry", "wording_tb"])
+    ap.add_argument("kind", choices=["smoke", "full", "retry", "wording_tb", "composed"])
     ap.add_argument("cases", nargs="+", help="case ids, 'all', or for retry a JSON file of [slot, case_id] pairs")
     ap.add_argument("--slots", default="")
     ap.add_argument("--budget", type=float, default=None)
+    ap.add_argument("--cases-dir", default="cases")
+    ap.add_argument("--max-tokens", type=int, default=None)
     a = ap.parse_args()
+    global CASES_DIR, build_messages
+    CASES_DIR = a.cases_dir
+    if a.max_tokens or a.kind == "composed":
+        CFG["max_tokens"] = a.max_tokens or 6000  # composed: the answer limit in prereg_composed.md
     models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]
-    cases = [r["case_id"] for r in csv.DictReader(open("cases/index.csv"))] if a.cases == ["all"] else a.cases
+    cases = [r["case_id"] for r in csv.DictReader(open(f"{CASES_DIR}/index.csv"))] if a.cases == ["all"] else a.cases
     budget = a.budget or CFG["budget_usd"]["testing" if a.kind == "smoke" else "full_run"]
-    if a.kind == "wording_tb":  # exploratory wording check: variant prompt, settings pinned to the main run
-        global build_messages
-        build_messages = judge_prompt.messages_tb_wording
+    if a.kind in ("wording_tb", "composed"):  # settings pinned to the main run; wording_tb also uses the variant prompt
+        if a.kind == "wording_tb":
+            build_messages = judge_prompt.messages_tb_wording
         for f in glob.glob("results/full_*/*.jsonl"):
             for l in open(f, encoding="utf-8"):
                 r = json.loads(l)

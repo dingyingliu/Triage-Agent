@@ -1,0 +1,22 @@
+{
+  "design": "D13",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 37,
+  "original_line": ".block10_bump_left(block10_bump_left),",
+  "mutated_line": ".block10_bump_left(~block10_bump_left),",
+  "n_modules": 11,
+  "design_lines": 393,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 2005,
+  "samples": 6008,
+  "out_share": 0.6667,
+  "sample_share": 0.3337,
+  "first": 0.007,
+  "hit_rate": 0.1835
+}

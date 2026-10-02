@@ -1,0 +1,22 @@
+{
+  "design": "D15",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "RST",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 43,
+  "original_line": ".reset(reset),",
+  "mutated_line": ".reset(1'b0),",
+  "n_modules": 6,
+  "design_lines": 208,
+  "outputs": 2,
+  "pair_distance": 0.0018,
+  "mismatches": 6008,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 1.0,
+  "first": 0.0002,
+  "hit_rate": 0.5021
+}

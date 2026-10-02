@@ -1,0 +1,9 @@
+item,count
+kept_version1_fault,16
+max_designs_per_module,4
+modules_used,56
+pairs_same_mismatch_count,20
+pairs_same_shape,20
+rerun_differs,0
+twins_differ,12
+twins_ok,20

@@ -1,0 +1,132 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block1_c
+ - input  block1_d
+ - input  block1_e
+ - input  block2_data1 (4 bits)
+ - input  block2_data2 (4 bits)
+ - input  block3_d_hi (4 bits)
+ - input  block4_in_hi (24 bits)
+ - output block5_out
+ - output block6_q (4 bits)
+
+TopModule is built from 6 submodules, block1 to block6, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block3, block6.
+ - reset drives the reset input of block3, block6, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input d of block1 is driven by the top-level input block1_d.
+ - Input e of block1 is driven by the top-level input block1_e.
+ - Input sel of block2 is driven by bits [2:0] of output out of block1.
+ - Input data0 of block2 is driven by bits [3:0] of output out of block1.
+ - Input data1 of block2 is driven by the top-level input block2_data1.
+ - Input data2 of block2 is driven by the top-level input block2_data2.
+ - Input data3 of block2 is driven by bits [3:0] of output out of block1.
+ - Input data4 of block2 is driven by bits [3:0] of output out of block1.
+ - Input data5 of block2 is driven by bits [3:0] of output out of block1.
+ - Input d of block3 is driven by the top-level input block3_d_hi as the upper bits and output out of block2 as the lower bits.
+ - Input in of block4 is driven by the top-level input block4_in_hi as the upper bits and output q of block3 as the lower bits.
+ - Input in1 of block5 is driven by bit 0 of output out of block4.
+ - Input in2 of block5 is driven by bit 0 of output out of block2.
+ - Input in3 of block5 is driven by bit 0 of output out of block4.
+ - Output out of block5 drives the top-level output block5_out.
+ - Output q of block6 drives the top-level output block6_q.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - input  e
+ - output out (25 bits)
+
+Implement a module that given five 1-bit signals (a, b, c, d, and e),
+compute all 25 pairwise one-bit comparisons in the 25-bit output vector.
+The output should be 1 if the two bits being compared are equal. Example:
+out[24] = ~a ^ a; out[23] = ~a ^ b; out[22] = ~a ^ c; ...
+out[ 1] = ~e ^ d; out[ 0] = ~e ^ e.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  sel   (3 bits)
+ - input  data0 (4 bits)
+ - input  data1 (4 bits)
+ - input  data2 (4 bits)
+ - input  data3 (4 bits)
+ - input  data4 (4 bits)
+ - input  data5 (4 bits)
+ - output out   (4 bits)
+);
+
+The module should implement a 6-to-1 multiplexer. When sel is between 0
+and 5, choose the corresponding data input. Otherwise, output 0. The data
+inputs and outputs are all 4 bits wide.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+Implement a module that includes 8 D flip-flops with active high
+synchronous reset. The flip-flops must be reset to 0x34 rather than zero.
+All DFFs should be triggered by the negative edge of clk.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (32 bits)
+ - output out (32 bits)
+
+The module should reverse the byte order of a 32-bit vector.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (4 bits)
+
+The module should implement a 4-bit binary counter that counts from 0
+through 15, inclusive, with a period of 16. Assume all sequential logic
+is triggered on the positive edge of the clock. The reset input is active
+high synchronous, and should reset the counter to 0.

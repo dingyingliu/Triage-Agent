@@ -1,0 +1,14 @@
+Mismatch at time 10100. Inputs reset=0, block1_d=7f, block2_b=35, block3_in_hi=5a0a5a6c7a31d84101bb82de93aabd63efb3c7e2e96ec5fba066f709d44913, block5_a=0, block7_in_hi=26. Got block5_out_assign=0, block6_out=0, block7_out=0000004c. Expected block5_out_assign=1, block6_out=0, block7_out=0000004d.
+Mismatch at time 10105. Inputs reset=0, block1_d=d0, block2_b=c1, block3_in_hi=5583ba9657822c571cb9aeee99a4dd82377204881c2c1096e5622ddd7f52ba, block5_a=0, block7_in_hi=25. Got block5_out_assign=0, block6_out=0, block7_out=0000004a. Expected block5_out_assign=1, block6_out=0, block7_out=0000004b.
+Mismatch at time 10120. Inputs reset=0, block1_d=01, block2_b=b2, block3_in_hi=275e21b2a85865f46b42e86da727db7030a1e0ede7fadb4470fd888602400c, block5_a=0, block7_in_hi=1b. Got block5_out_assign=1, block6_out=0, block7_out=00000037. Expected block5_out_assign=1, block6_out=1, block7_out=00000037.
+Mismatch at time 10125. Inputs reset=0, block1_d=17, block2_b=3b, block3_in_hi=258d13ad7ebe5a1ad82d35a4081848db0554b6fb58bef6850e940addda1abb, block5_a=0, block7_in_hi=62. Got block5_out_assign=1, block6_out=0, block7_out=ffffffc5. Expected block5_out_assign=1, block6_out=1, block7_out=ffffffc5.
+Mismatch at time 10140. Inputs reset=0, block1_d=e1, block2_b=e3, block3_in_hi=3a0aaba252e84419eea9338a2d7214659dcfcb3084ed6185506e0a44c63d89, block5_a=0, block7_in_hi=08. Got block5_out_assign=0, block6_out=0, block7_out=00000010. Expected block5_out_assign=0, block6_out=1, block7_out=00000010.
+tb.sv:61: $finish called at 30042 (1ps)
+Hint: Output 'block5_out_assign' has 18 mismatches. First mismatch occurred at time 10100.
+Hint: Output 'block6_out' has 12 mismatches. First mismatch occurred at time 10120.
+Hint: Output 'block7_out' has 18 mismatches. First mismatch occurred at time 10100.
+Hint: Total mismatched samples is 30 out of 6008 samples
+
+SIMULATION FAILED - 30 MISMATCHES DETECTED, FIRST AT TIME 10100
+Simulation finished at 30042 ps
+Mismatches: 30 in 6008 samples

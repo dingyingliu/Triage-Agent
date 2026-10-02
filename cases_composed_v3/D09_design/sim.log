@@ -1,0 +1,13 @@
+Mismatch at time 80. Inputs reset=0, block1_in=8e2ca4ec52e58495cde8e28bd, block5_in_hi=2d, block7_A_hi=1, block7_B=3. Got block6_walk_left=1, block7_z=0. Expected block6_walk_left=0, block7_z=1.
+Mismatch at time 85. Inputs reset=0, block1_in=010642120557845aacecccc9d, block5_in_hi=16, block7_A_hi=1, block7_B=1. Got block6_walk_left=1, block7_z=0. Expected block6_walk_left=0, block7_z=0.
+Mismatch at time 90. Inputs reset=0, block1_in=010642120557845aacecccc9d, block5_in_hi=16, block7_A_hi=1, block7_B=1. Got block6_walk_left=0, block7_z=0. Expected block6_walk_left=1, block7_z=0.
+Mismatch at time 95. Inputs reset=0, block1_in=beaa62ad581174a02d7563eae, block5_in_hi=1d, block7_A_hi=1, block7_B=3. Got block6_walk_left=0, block7_z=1. Expected block6_walk_left=1, block7_z=0.
+Mismatch at time 100. Inputs reset=0, block1_in=beaa62ad581174a02d7563eae, block5_in_hi=1d, block7_A_hi=1, block7_B=3. Got block6_walk_left=1, block7_z=0. Expected block6_walk_left=0, block7_z=1.
+tb.sv:54: $finish called at 30042 (1ps)
+Hint: Output 'block6_walk_left' has 2700 mismatches. First mismatch occurred at time 80.
+Hint: Output 'block7_z' has 1325 mismatches. First mismatch occurred at time 80.
+Hint: Total mismatched samples is 2700 out of 6008 samples
+
+SIMULATION FAILED - 2700 MISMATCHES DETECTED, FIRST AT TIME 80
+Simulation finished at 30042 ps
+Mismatches: 2700 in 6008 samples

@@ -1,0 +1,22 @@
+{
+  "design": "D07",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 57,
+  "original_line": ".block2_in_hi(block2_in_hi),",
+  "mutated_line": ".block2_in_hi(~block2_in_hi),",
+  "n_modules": 12,
+  "design_lines": 382,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 511,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.0851,
+  "first": 0.014,
+  "hit_rate": 0.0645
+}

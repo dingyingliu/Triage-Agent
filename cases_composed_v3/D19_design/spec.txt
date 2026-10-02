@@ -1,0 +1,330 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_A (2 bits)
+ - input  block1_B (2 bits)
+ - input  block2_a (16 bits)
+ - input  block2_b_hi (15 bits)
+ - input  block2_c (16 bits)
+ - input  block2_d_hi (15 bits)
+ - input  block2_e_hi (15 bits)
+ - input  block2_f_hi (15 bits)
+ - input  block2_g (16 bits)
+ - input  block2_h_hi (15 bits)
+ - input  block2_i (16 bits)
+ - input  block2_sel_hi (3 bits)
+ - input  block3_too_hot
+ - input  block3_fan_on
+ - input  block4_in_hi (7 bits)
+ - input  block5_p1a
+ - input  block5_p1c
+ - input  block6_in2
+ - input  block7_predict_valid
+ - input  block7_train_mispredicted
+ - input  block7_train_taken
+ - input  block7_train_history_hi (31 bits)
+ - input  block8_b
+ - input  block8_cin
+ - input  block9_dig
+ - input  block10_in_hi (99 bits)
+ - output block9_walk_left
+ - output block9_walk_right
+ - output block9_aaah
+ - output block10_out_xor
+
+TopModule is built from 10 submodules, block1 to block10, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block7, block9.
+ - reset drives the reset input of block7, block9, inverted for a submodule whose reset input is active low.
+ - Input A of block1 is driven by the top-level input block1_A.
+ - Input B of block1 is driven by the top-level input block1_B.
+ - Input a of block2 is driven by the top-level input block2_a.
+ - Input b of block2 is driven by the top-level input block2_b_hi as the upper bits and output z of block1 as the lower bits.
+ - Input c of block2 is driven by the top-level input block2_c.
+ - Input d of block2 is driven by the top-level input block2_d_hi as the upper bits and output z of block1 as the lower bits.
+ - Input e of block2 is driven by the top-level input block2_e_hi as the upper bits and output z of block1 as the lower bits.
+ - Input f of block2 is driven by the top-level input block2_f_hi as the upper bits and output z of block1 as the lower bits.
+ - Input g of block2 is driven by the top-level input block2_g.
+ - Input h of block2 is driven by the top-level input block2_h_hi as the upper bits and output z of block1 as the lower bits.
+ - Input i of block2 is driven by the top-level input block2_i.
+ - Input sel of block2 is driven by the top-level input block2_sel_hi as the upper bits and output z of block1 as the lower bits.
+ - Input mode of block3 is driven by bit 0 of output out of block2.
+ - Input too_cold of block3 is driven by bit 0 of output out of block2.
+ - Input too_hot of block3 is driven by the top-level input block3_too_hot.
+ - Input fan_on of block3 is driven by the top-level input block3_fan_on.
+ - Input in of block4 is driven by the top-level input block4_in_hi as the upper bits and output fan of block3 as the lower bits.
+ - Input p1a of block5 is driven by the top-level input block5_p1a.
+ - Input p1b of block5 is driven by bit 0 of output out of block4.
+ - Input p1c of block5 is driven by the top-level input block5_p1c.
+ - Input p1d of block5 is driven by output heater of block3.
+ - Input p1e of block5 is driven by output aircon of block3.
+ - Input p1f of block5 is driven by output z of block1.
+ - Input p2a of block5 is driven by output z of block1.
+ - Input p2b of block5 is driven by output fan of block3.
+ - Input p2c of block5 is driven by output fan of block3.
+ - Input p2d of block5 is driven by output heater of block3.
+ - Input in1 of block6 is driven by output p2y of block5.
+ - Input in2 of block6 is driven by the top-level input block6_in2.
+ - Input in3 of block6 is driven by output p1y of block5.
+ - Input predict_valid of block7 is driven by the top-level input block7_predict_valid.
+ - Input predict_taken of block7 is driven by output out of block6.
+ - Input train_mispredicted of block7 is driven by the top-level input block7_train_mispredicted.
+ - Input train_taken of block7 is driven by the top-level input block7_train_taken.
+ - Input train_history of block7 is driven by the top-level input block7_train_history_hi as the upper bits and output fan of block3 as the lower bits.
+ - Input a of block8 is driven by bit 0 of output predict_history of block7.
+ - Input b of block8 is driven by the top-level input block8_b.
+ - Input cin of block8 is driven by the top-level input block8_cin.
+ - Input bump_left of block9 is driven by output cout of block8.
+ - Input bump_right of block9 is driven by output sum of block8.
+ - Input ground of block9 is driven by output p1y of block5.
+ - Input dig of block9 is driven by the top-level input block9_dig.
+ - Output walk_left of block9 drives the top-level output block9_walk_left.
+ - Output walk_right of block9 drives the top-level output block9_walk_right.
+ - Output aaah of block9 drives the top-level output block9_aaah.
+ - Input in of block10 is driven by the top-level input block10_in_hi as the upper bits and output digging of block9 as the lower bits.
+ - Output out_and of block10 is not used.
+ - Output out_or of block10 is not used.
+ - Output out_xor of block10 drives the top-level output block10_out_xor.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  A (2 bits)
+ - input  B (2 bits)
+ - output z
+
+The module should implement a circuit that has two 2-bit inputs A[1:0]
+and B[1:0], and produces an output z. The value of z should be 1 if A =
+B, otherwise z should be 0.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (16 bits)
+ - input  b   (16 bits)
+ - input  c   (16 bits)
+ - input  d   (16 bits)
+ - input  e   (16 bits)
+ - input  f   (16 bits)
+ - input  g   (16 bits)
+ - input  h   (16 bits)
+ - input  i   (16 bits)
+ - input  sel ( 4 bits)
+ - output out (16 bits)
+
+The module should implement a 16-bit wide, 9-to-1 multiplexer. sel=0
+chooses a, sel=1 chooses b, etc. For the unused cases (sel=9 to 15), set
+all output bits to '1'.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  mode
+ - input  too_cold
+ - input  too_hot
+ - input  fan_on
+ - output heater
+ - output aircon
+ - output fan
+
+The module should implement a heating/cooling thermostat controller which
+controls both a heater (during winter) and an air conditioner (during
+summer). The module should on and off the heater, air conditioning, and
+blower fan as appropriate. The thermostat can be in one of two modes:
+heating (mode = 1) and cooling (mode = 0). In heating mode, turn the
+heater on when it is too cold (too_cold = 1) but do not use the air
+conditioner. In cooling mode, turn the air conditioner on when it is too
+hot (too_hot = 1), but do not turn on the heater. When the heater or air
+conditioner are on, also turn on the fan to circulate the air. In
+addition, the user can also request the fan to turn on (fan_on = 1), even
+if the heater and air conditioner are off.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output out (8 bits)
+
+The module should reverse the bit ordering of the input port and write
+the result to the output port.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  p1a
+ - input  p1b
+ - input  p1c
+ - input  p1d
+ - input  p1e
+ - input  p1f
+ - input  p2a
+ - input  p2b
+ - input  p2c
+ - input  p2d
+ - output p1y
+ - output p2y
+
+The 7458 is a chip with four AND gates and two OR gates. Implement a
+module with the same functionality as the 7458 chip. It has 10 inputs and
+2 outputs. You may choose to use an `assign` statement to drive each of
+the output wires, or you may choose to declare (four) wires for use as
+intermediate signals, where each internal wire is driven by the output of
+one of the AND gates.
+
+In this circuit, p1y should be the OR of two 3-input AND gates: one that
+ANDs p1a, p1b, and p1c, and the second that ANDs p1d, p1e, and p1f. The
+output p2y is the OR of two 2-input AND gates: one that ANDs p2a and p2b,
+and the second that ANDs p2c and p2d.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  predict_valid
+ - input  predict_taken
+ - input  train_mispredicted
+ - input  train_taken
+ - input  train_history   (32 bits)
+ - output predict_history (32 bits)
+
+The module should implement a 32-bit global history shift register,
+including support for rolling back state in response to a pipeline flush
+caused by a branch misprediction. When a branch prediction is made
+(predict_valid = 1), shift in predict_taken from the LSB side to update
+the branch history for the predicted branch. (predict_history[0] is the
+direction of the youngest branch.) When a branch misprediction occurs
+(train_mispredicted = 1), load the branch history register with the
+history after the completion of the mispredicted branch. This is the
+history before the mispredicted branch (train_history) concatenated with
+the actual result of the branch (train_taken). If both a prediction and
+misprediction occur at the same time, the misprediction takes precedence,
+because the pipeline flush will also flush out the branch that is
+currently making a prediction. predict_history is the value of the branch
+history register. areset is a positive edge triggered asynchronous reset
+that resets the history counter to zero. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  cin
+ - output cout
+ - output sum
+
+The module should impement a full adder. A full adder adds three bits
+(including carry-in) and produces a sum and carry-out.
+
+Submodule block9
+
+Submodule block9 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - input  dig
+ - output walk_left
+ - output walk_right
+ - output aaah
+ - output digging
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say ""aaah!"". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+In addition to walking and falling, Lemmings can sometimes be told to do
+useful things, like dig (it starts digging when dig=1). A Lemming can dig
+if it is currently walking on ground (ground=1 and not falling), and will
+continue digging until it reaches the other side (ground=0). At that
+point, since there is no ground, it will fall (aaah!), then continue
+walking in its original direction once it hits ground again. As with
+falling, being bumped while digging has no effect, and being told to dig
+when falling or when there is no ground is ignored. (In other words, a
+walking Lemming can fall, dig, or switch directions. If more than one of
+these conditions are satisfied, fall has higher precedence than dig,
+which has higher precedence than switching directions.)
+
+Although Lemmings can walk, fall, and dig, Lemmings aren't invulnerable.
+If a Lemming falls for too long then hits the ground, it can splatter. In
+particular, if a Lemming falls for more than 20 clock cycles then hits
+the ground, it will splatter and cease walking, falling, or digging (all
+4 outputs become 0), forever (Or until the FSM gets reset). There is no
+upper limit on how far a Lemming can fall before hitting the ground.
+Lemmings only splatter when hitting the ground; they do not splatter in
+mid-air.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left.
+
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+Submodule block10
+
+Submodule block10 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in (100 bits)
+ - output out_and
+ - output out_or
+ - output out_xor
+
+The module should implement a combinational circuit with 100 inputs,
+in[99:0]. There are 3 outputs:
+
+  (1) out_and : output of a 100-input AND gate
+  (2) out_or  : output of a 100-input OR  gate
+  (3) out_xor : output of a 100-input XOR gate

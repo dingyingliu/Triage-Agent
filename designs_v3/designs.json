@@ -1,0 +1,4448 @@
+[
+ {
+  "design": "D01",
+  "modules": [
+   "Prob076_always_case",
+   "Prob074_ece241_2014_q4",
+   "Prob023_vector100r",
+   "Prob051_gates4",
+   "Prob102_circuit3",
+   "Prob100_fsm3comb"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block1_sel",
+     "data0": "block1_data0",
+     "data1": "block1_data1",
+     "data2": "block1_data2",
+     "data3": "block1_data3",
+     "data4": "block1_data4",
+     "data5": "block1_data5",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block1_out[0]",
+     "z": "block2_z"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block3_in_hi, block2_z}",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "block3_out[3:0]",
+     "out_and": "block4_out_and",
+     "out_or": "block4_out_or",
+     "out_xor": "block4_out_xor"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block4_out_or",
+     "b": "block4_out_xor",
+     "c": "block4_out_and",
+     "d": "block5_d",
+     "q": "block5_q"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block5_q",
+     "state": "{block6_state_hi, block4_out_xor}",
+     "next_state": "block6_next_state",
+     "out": "block6_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_sel",
+    3
+   ],
+   [
+    "block1_data0",
+    4
+   ],
+   [
+    "block1_data1",
+    4
+   ],
+   [
+    "block1_data2",
+    4
+   ],
+   [
+    "block1_data3",
+    4
+   ],
+   [
+    "block1_data4",
+    4
+   ],
+   [
+    "block1_data5",
+    4
+   ],
+   [
+    "block3_in_hi",
+    99
+   ],
+   [
+    "block5_d",
+    1
+   ],
+   [
+    "block6_state_hi",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_next_state",
+    2
+   ],
+   [
+    "block6_out",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    4
+   ],
+   [
+    "block2_z",
+    1
+   ],
+   [
+    "block3_out",
+    100
+   ],
+   [
+    "block4_out_and",
+    1
+   ],
+   [
+    "block4_out_or",
+    1
+   ],
+   [
+    "block4_out_xor",
+    1
+   ],
+   [
+    "block5_q",
+    1
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D02",
+  "modules": [
+   "Prob097_mux9to1v",
+   "Prob142_lemmings2",
+   "Prob010_mt2015_q4a",
+   "Prob118_history_shift",
+   "Prob077_wire_decl",
+   "Prob030_popcount255",
+   "Prob147_circuit10"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "c": "block1_c",
+     "d": "block1_d",
+     "e": "block1_e",
+     "f": "block1_f",
+     "g": "block1_g",
+     "h": "block1_h",
+     "i": "block1_i",
+     "sel": "block1_sel",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block1_out[0]",
+     "bump_right": "block1_out[0]",
+     "ground": "block2_ground",
+     "walk_left": "block2_walk_left",
+     "walk_right": "block2_walk_right",
+     "aaah": "block2_aaah"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block3_x",
+     "y": "block2_aaah",
+     "z": "block3_z"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block2_walk_right",
+     "predict_taken": "block2_walk_left",
+     "train_mispredicted": "block3_z",
+     "train_taken": "block2_walk_right",
+     "train_history": "{block4_train_history_hi, block2_walk_left}",
+     "predict_history": "block4_predict_history"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block4_predict_history[0]",
+     "b": "block2_walk_left",
+     "c": "block5_c",
+     "d": "block1_out[0]",
+     "out": "block5_out",
+     "out_n": "block5_out_n"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block6_in_hi, block5_out}",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block7_a",
+     "b": "block6_out[0]",
+     "q": "block7_q",
+     "state": "block7_state"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    16
+   ],
+   [
+    "block1_b",
+    16
+   ],
+   [
+    "block1_c",
+    16
+   ],
+   [
+    "block1_d",
+    16
+   ],
+   [
+    "block1_e",
+    16
+   ],
+   [
+    "block1_f",
+    16
+   ],
+   [
+    "block1_g",
+    16
+   ],
+   [
+    "block1_h",
+    16
+   ],
+   [
+    "block1_i",
+    16
+   ],
+   [
+    "block1_sel",
+    4
+   ],
+   [
+    "block2_ground",
+    1
+   ],
+   [
+    "block3_x",
+    1
+   ],
+   [
+    "block4_train_history_hi",
+    31
+   ],
+   [
+    "block5_c",
+    1
+   ],
+   [
+    "block6_in_hi",
+    254
+   ],
+   [
+    "block7_a",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block5_out_n",
+    1
+   ],
+   [
+    "block7_q",
+    1
+   ],
+   [
+    "block7_state",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    16
+   ],
+   [
+    "block2_walk_left",
+    1
+   ],
+   [
+    "block2_walk_right",
+    1
+   ],
+   [
+    "block2_aaah",
+    1
+   ],
+   [
+    "block3_z",
+    1
+   ],
+   [
+    "block4_predict_history",
+    32
+   ],
+   [
+    "block5_out",
+    1
+   ],
+   [
+    "block6_out",
+    8
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D03",
+  "modules": [
+   "Prob029_m2014_q4g",
+   "Prob009_popcount3",
+   "Prob046_dff8p",
+   "Prob041_dff8r",
+   "Prob058_alwaysblock2",
+   "Prob072_thermostat",
+   "Prob020_mt2015_eq2",
+   "Prob103_circuit2"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block1_in1",
+     "in2": "block1_in2",
+     "in3": "block1_in3",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block2_in_hi, block1_out}",
+     "out": "block2_out"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block3_d_hi, block2_out}",
+     "q": "block3_q"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "block3_q",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block4_q[0]",
+     "b": "block2_out[0]",
+     "out_assign": "block5_out_assign",
+     "out_always_comb": "block5_out_always_comb",
+     "out_always_ff": "block5_out_always_ff"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block6_mode",
+     "too_cold": "block6_too_cold",
+     "too_hot": "block6_too_hot",
+     "fan_on": "block5_out_assign",
+     "heater": "block6_heater",
+     "aircon": "block6_aircon",
+     "fan": "block6_fan"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block7_A_hi, block5_out_always_ff}",
+     "B": "{block7_B_hi, block6_heater}",
+     "z": "block7_z"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block6_aircon",
+     "b": "block7_z",
+     "c": "block8_c",
+     "d": "block6_fan",
+     "q": "block8_q"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in1",
+    1
+   ],
+   [
+    "block1_in2",
+    1
+   ],
+   [
+    "block1_in3",
+    1
+   ],
+   [
+    "block2_in_hi",
+    2
+   ],
+   [
+    "block3_d_hi",
+    6
+   ],
+   [
+    "block6_mode",
+    1
+   ],
+   [
+    "block6_too_cold",
+    1
+   ],
+   [
+    "block6_too_hot",
+    1
+   ],
+   [
+    "block7_A_hi",
+    1
+   ],
+   [
+    "block7_B_hi",
+    1
+   ],
+   [
+    "block8_c",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block5_out_always_comb",
+    1
+   ],
+   [
+    "block8_q",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    1
+   ],
+   [
+    "block2_out",
+    2
+   ],
+   [
+    "block3_q",
+    8
+   ],
+   [
+    "block4_q",
+    8
+   ],
+   [
+    "block5_out_assign",
+    1
+   ],
+   [
+    "block5_out_always_ff",
+    1
+   ],
+   [
+    "block6_heater",
+    1
+   ],
+   [
+    "block6_aircon",
+    1
+   ],
+   [
+    "block6_fan",
+    1
+   ],
+   [
+    "block7_z",
+    1
+   ]
+  ],
+  "seed_try": 2
+ },
+ {
+  "design": "D04",
+  "modules": [
+   "Prob071_always_casez",
+   "Prob026_alwaysblock1",
+   "Prob108_rule90",
+   "Prob044_vectorgates",
+   "Prob081_7458",
+   "Prob120_fsm3s",
+   "Prob127_lemmings1",
+   "Prob087_gates",
+   "Prob004_vector2"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "block1_in",
+     "pos": "block1_pos"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block1_pos[0]",
+     "b": "block1_pos[0]",
+     "out_assign": "block2_out_assign",
+     "out_alwaysblock": "block2_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block3_load",
+     "data": "{block3_data_hi, block2_out_assign}",
+     "q": "block3_q"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block3_q[2:0]",
+     "b": "{block4_b_hi, block2_out_alwaysblock}",
+     "out_or_bitwise": "block4_out_or_bitwise",
+     "out_or_logical": "block4_out_or_logical",
+     "out_not": "block4_out_not"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block4_out_not[0]",
+     "p1b": "block5_p1b",
+     "p1c": "block5_p1c",
+     "p1d": "block4_out_or_bitwise[0]",
+     "p1e": "block4_out_or_logical",
+     "p1f": "block2_out_alwaysblock",
+     "p2a": "block5_p2a",
+     "p2b": "block5_p2b",
+     "p2c": "block2_out_alwaysblock",
+     "p2d": "block4_out_or_logical",
+     "p1y": "block5_p1y",
+     "p2y": "block5_p2y"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block5_p1y",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block7_bump_left",
+     "bump_right": "block5_p2y",
+     "walk_left": "block7_walk_left",
+     "walk_right": "block7_walk_right"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block7_walk_right",
+     "b": "block8_b",
+     "out_and": "block8_out_and",
+     "out_or": "block8_out_or",
+     "out_xor": "block8_out_xor",
+     "out_nand": "block8_out_nand",
+     "out_nor": "block8_out_nor",
+     "out_xnor": "block8_out_xnor",
+     "out_anotb": "block8_out_anotb"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block9_in_hi, block8_out_xor}",
+     "out": "block9_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    8
+   ],
+   [
+    "block3_load",
+    1
+   ],
+   [
+    "block3_data_hi",
+    511
+   ],
+   [
+    "block4_b_hi",
+    2
+   ],
+   [
+    "block5_p1b",
+    1
+   ],
+   [
+    "block5_p1c",
+    1
+   ],
+   [
+    "block5_p2a",
+    1
+   ],
+   [
+    "block5_p2b",
+    1
+   ],
+   [
+    "block7_bump_left",
+    1
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block9_in_hi",
+    31
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_out",
+    1
+   ],
+   [
+    "block7_walk_left",
+    1
+   ],
+   [
+    "block8_out_and",
+    1
+   ],
+   [
+    "block8_out_or",
+    1
+   ],
+   [
+    "block8_out_nand",
+    1
+   ],
+   [
+    "block8_out_nor",
+    1
+   ],
+   [
+    "block8_out_xnor",
+    1
+   ],
+   [
+    "block8_out_anotb",
+    1
+   ],
+   [
+    "block9_out",
+    32
+   ]
+  ],
+  "wires": [
+   [
+    "block1_pos",
+    3
+   ],
+   [
+    "block2_out_assign",
+    1
+   ],
+   [
+    "block2_out_alwaysblock",
+    1
+   ],
+   [
+    "block3_q",
+    512
+   ],
+   [
+    "block4_out_or_bitwise",
+    3
+   ],
+   [
+    "block4_out_or_logical",
+    1
+   ],
+   [
+    "block4_out_not",
+    6
+   ],
+   [
+    "block5_p1y",
+    1
+   ],
+   [
+    "block5_p2y",
+    1
+   ],
+   [
+    "block7_walk_right",
+    1
+   ],
+   [
+    "block8_out_xor",
+    1
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D05",
+  "modules": [
+   "Prob119_fsm3",
+   "Prob038_count15",
+   "Prob114_bugs_case",
+   "Prob052_gates100",
+   "Prob113_2012_q1g",
+   "Prob128_fsm_ps2",
+   "Prob033_ece241_2014_q1c",
+   "Prob122_kmap4",
+   "Prob056_ece241_2013_q7",
+   "Prob152_lemmings3"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block1_in",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block2_q"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block3_code_hi, block2_q}",
+     "out": "block3_out",
+     "valid": "block3_valid"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block4_in_hi, block3_valid}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block4_out_xor"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block5_x_hi, block4_out_xor}",
+     "f": "block5_f"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block6_in_hi, block3_out}",
+     "done": "block6_done"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block7_a",
+     "b": "{block7_b_hi, block6_done}",
+     "s": "block7_s",
+     "overflow": "block7_overflow"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block8_a",
+     "b": "block7_overflow",
+     "c": "block8_c",
+     "d": "block8_d",
+     "out": "block8_out"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block9_j",
+     "k": "block8_out",
+     "Q": "block9_Q"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block7_s[0]",
+     "bump_right": "block10_bump_right",
+     "ground": "block5_f",
+     "dig": "block1_out",
+     "walk_left": "block10_walk_left",
+     "walk_right": "block10_walk_right",
+     "aaah": "block10_aaah",
+     "digging": "block10_digging"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    1
+   ],
+   [
+    "block3_code_hi",
+    4
+   ],
+   [
+    "block4_in_hi",
+    99
+   ],
+   [
+    "block5_x_hi",
+    3
+   ],
+   [
+    "block6_in_hi",
+    4
+   ],
+   [
+    "block7_a",
+    8
+   ],
+   [
+    "block7_b_hi",
+    7
+   ],
+   [
+    "block8_a",
+    1
+   ],
+   [
+    "block8_c",
+    1
+   ],
+   [
+    "block8_d",
+    1
+   ],
+   [
+    "block9_j",
+    1
+   ],
+   [
+    "block10_bump_right",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block9_Q",
+    1
+   ],
+   [
+    "block10_walk_left",
+    1
+   ],
+   [
+    "block10_walk_right",
+    1
+   ],
+   [
+    "block10_aaah",
+    1
+   ],
+   [
+    "block10_digging",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    1
+   ],
+   [
+    "block2_q",
+    4
+   ],
+   [
+    "block3_out",
+    4
+   ],
+   [
+    "block3_valid",
+    1
+   ],
+   [
+    "block4_out_xor",
+    1
+   ],
+   [
+    "block5_f",
+    1
+   ],
+   [
+    "block6_done",
+    1
+   ],
+   [
+    "block7_s",
+    8
+   ],
+   [
+    "block7_overflow",
+    1
+   ],
+   [
+    "block8_out",
+    1
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D06",
+  "modules": [
+   "Prob042_vector4",
+   "Prob027_fadd",
+   "Prob124_rule110",
+   "Prob043_vector5",
+   "Prob006_vectorr",
+   "Prob155_lemmings4",
+   "Prob047_dff8ar",
+   "Prob021_mux256to1v",
+   "Prob092_gatesv100",
+   "Prob057_kmap2",
+   "Prob055_conditional"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "block1_in",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block1_out[0]",
+     "b": "block1_out[0]",
+     "cin": "block1_out[0]",
+     "cout": "block2_cout",
+     "sum": "block2_sum"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block3_load",
+     "data": "{block3_data_hi, block2_cout}",
+     "q": "block3_q"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block2_sum",
+     "b": "block4_b",
+     "c": "block4_c",
+     "d": "block3_q[0]",
+     "e": "block4_e",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "block4_out[7:0]",
+     "out": "block5_out"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block5_out[0]",
+     "bump_right": "block6_bump_right",
+     "ground": "block2_sum",
+     "dig": "block6_dig",
+     "walk_left": "block6_walk_left",
+     "walk_right": "block6_walk_right",
+     "aaah": "block6_aaah",
+     "digging": "block6_digging"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block7_d_hi, block6_walk_right}",
+     "q": "block7_q"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "block8_in",
+     "sel": "block7_q",
+     "out": "block8_out"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block9_in_hi, block6_aaah}",
+     "out_both": "block9_out_both",
+     "out_any": "block9_out_any",
+     "out_different": "block9_out_different"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block10_a",
+     "b": "block10_b",
+     "c": "block10_c",
+     "d": "block9_out_both[0]",
+     "out": "block10_out"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block9_out_any[7:0]",
+     "b": "{block11_b_hi, block6_digging}",
+     "c": "block9_out_different[7:0]",
+     "d": "block11_d",
+     "min": "block11_min"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    8
+   ],
+   [
+    "block3_load",
+    1
+   ],
+   [
+    "block3_data_hi",
+    511
+   ],
+   [
+    "block4_b",
+    1
+   ],
+   [
+    "block4_c",
+    1
+   ],
+   [
+    "block4_e",
+    1
+   ],
+   [
+    "block6_bump_right",
+    1
+   ],
+   [
+    "block6_dig",
+    1
+   ],
+   [
+    "block7_d_hi",
+    7
+   ],
+   [
+    "block8_in",
+    1024
+   ],
+   [
+    "block9_in_hi",
+    99
+   ],
+   [
+    "block10_a",
+    1
+   ],
+   [
+    "block10_b",
+    1
+   ],
+   [
+    "block10_c",
+    1
+   ],
+   [
+    "block11_b_hi",
+    7
+   ],
+   [
+    "block11_d",
+    8
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_walk_left",
+    1
+   ],
+   [
+    "block8_out",
+    4
+   ],
+   [
+    "block10_out",
+    1
+   ],
+   [
+    "block11_min",
+    8
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    32
+   ],
+   [
+    "block2_cout",
+    1
+   ],
+   [
+    "block2_sum",
+    1
+   ],
+   [
+    "block3_q",
+    512
+   ],
+   [
+    "block4_out",
+    25
+   ],
+   [
+    "block5_out",
+    8
+   ],
+   [
+    "block6_walk_right",
+    1
+   ],
+   [
+    "block6_aaah",
+    1
+   ],
+   [
+    "block6_digging",
+    1
+   ],
+   [
+    "block7_q",
+    8
+   ],
+   [
+    "block9_out_both",
+    100
+   ],
+   [
+    "block9_out_any",
+    100
+   ],
+   [
+    "block9_out_different",
+    100
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D07",
+  "modules": [
+   "Prob087_gates",
+   "Prob072_thermostat",
+   "Prob071_always_casez",
+   "Prob128_fsm_ps2",
+   "Prob112_always_case2",
+   "Prob057_kmap2",
+   "Prob041_dff8r",
+   "Prob058_alwaysblock2",
+   "Prob069_truthtable1",
+   "Prob027_fadd",
+   "Prob050_kmap1",
+   "Prob126_circuit6"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "out_and": "block1_out_and",
+     "out_or": "block1_out_or",
+     "out_xor": "block1_out_xor",
+     "out_nand": "block1_out_nand",
+     "out_nor": "block1_out_nor",
+     "out_xnor": "block1_out_xnor",
+     "out_anotb": "block1_out_anotb"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block1_out_xnor",
+     "too_cold": "block1_out_and",
+     "too_hot": "block2_too_hot",
+     "fan_on": "block1_out_xor",
+     "heater": "block2_heater",
+     "aircon": "block2_aircon",
+     "fan": "block2_fan"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block3_in_hi, block1_out_anotb}",
+     "pos": "block3_pos"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block4_in_hi, block2_aircon}",
+     "done": "block4_done"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block5_in_hi, block2_fan}",
+     "pos": "block5_pos"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block1_out_or",
+     "b": "block3_pos[0]",
+     "c": "block6_c",
+     "d": "block6_d",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block7_d_hi, block2_heater}",
+     "q": "block7_q"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block1_out_nand",
+     "b": "block8_b",
+     "out_assign": "block8_out_assign",
+     "out_always_comb": "block8_out_always_comb",
+     "out_always_ff": "block8_out_always_ff"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block4_done",
+     "x2": "block1_out_nor",
+     "x1": "block6_out",
+     "f": "block9_f"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block10_a",
+     "b": "block7_q[0]",
+     "cin": "block8_out_assign",
+     "cout": "block10_cout",
+     "sum": "block10_sum"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block8_out_always_comb",
+     "b": "block9_f",
+     "c": "block11_c",
+     "out": "block11_out"
+    }
+   },
+   {
+    "name": "block12",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block12_a_hi, block10_cout}",
+     "q": "block12_q"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    1
+   ],
+   [
+    "block1_b",
+    1
+   ],
+   [
+    "block2_too_hot",
+    1
+   ],
+   [
+    "block3_in_hi",
+    7
+   ],
+   [
+    "block4_in_hi",
+    7
+   ],
+   [
+    "block5_in_hi",
+    3
+   ],
+   [
+    "block6_c",
+    1
+   ],
+   [
+    "block6_d",
+    1
+   ],
+   [
+    "block7_d_hi",
+    7
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block10_a",
+    1
+   ],
+   [
+    "block11_c",
+    1
+   ],
+   [
+    "block12_a_hi",
+    2
+   ]
+  ],
+  "outputs": [
+   [
+    "block5_pos",
+    2
+   ],
+   [
+    "block8_out_always_ff",
+    1
+   ],
+   [
+    "block10_sum",
+    1
+   ],
+   [
+    "block11_out",
+    1
+   ],
+   [
+    "block12_q",
+    16
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out_and",
+    1
+   ],
+   [
+    "block1_out_or",
+    1
+   ],
+   [
+    "block1_out_xor",
+    1
+   ],
+   [
+    "block1_out_nand",
+    1
+   ],
+   [
+    "block1_out_nor",
+    1
+   ],
+   [
+    "block1_out_xnor",
+    1
+   ],
+   [
+    "block1_out_anotb",
+    1
+   ],
+   [
+    "block2_heater",
+    1
+   ],
+   [
+    "block2_aircon",
+    1
+   ],
+   [
+    "block2_fan",
+    1
+   ],
+   [
+    "block3_pos",
+    3
+   ],
+   [
+    "block4_done",
+    1
+   ],
+   [
+    "block6_out",
+    1
+   ],
+   [
+    "block7_q",
+    8
+   ],
+   [
+    "block8_out_assign",
+    1
+   ],
+   [
+    "block8_out_always_comb",
+    1
+   ],
+   [
+    "block9_f",
+    1
+   ],
+   [
+    "block10_cout",
+    1
+   ]
+  ],
+  "seed_try": 0
+ },
+ {
+  "design": "D08",
+  "modules": [
+   "Prob043_vector5",
+   "Prob076_always_case",
+   "Prob046_dff8p",
+   "Prob004_vector2",
+   "Prob029_m2014_q4g",
+   "Prob038_count15"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "c": "block1_c",
+     "d": "block1_d",
+     "e": "block1_e",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block1_out[2:0]",
+     "data0": "block1_out[3:0]",
+     "data1": "block2_data1",
+     "data2": "block2_data2",
+     "data3": "block1_out[3:0]",
+     "data4": "block1_out[3:0]",
+     "data5": "block1_out[3:0]",
+     "out": "block2_out"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block3_d_hi, block2_out}",
+     "q": "block3_q"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block4_in_hi, block3_q}",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block4_out[0]",
+     "in2": "block2_out[0]",
+     "in3": "block4_out[0]",
+     "out": "block5_out"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block6_q"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    1
+   ],
+   [
+    "block1_b",
+    1
+   ],
+   [
+    "block1_c",
+    1
+   ],
+   [
+    "block1_d",
+    1
+   ],
+   [
+    "block1_e",
+    1
+   ],
+   [
+    "block2_data1",
+    4
+   ],
+   [
+    "block2_data2",
+    4
+   ],
+   [
+    "block3_d_hi",
+    4
+   ],
+   [
+    "block4_in_hi",
+    24
+   ]
+  ],
+  "outputs": [
+   [
+    "block5_out",
+    1
+   ],
+   [
+    "block6_q",
+    4
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    25
+   ],
+   [
+    "block2_out",
+    4
+   ],
+   [
+    "block3_q",
+    8
+   ],
+   [
+    "block4_out",
+    32
+   ]
+  ],
+  "seed_try": 4
+ },
+ {
+  "design": "D09",
+  "modules": [
+   "Prob092_gatesv100",
+   "Prob119_fsm3",
+   "Prob006_vectorr",
+   "Prob122_kmap4",
+   "Prob042_vector4",
+   "Prob127_lemmings1",
+   "Prob020_mt2015_eq2"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "block1_in",
+     "out_both": "block1_out_both",
+     "out_any": "block1_out_any",
+     "out_different": "block1_out_different"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block1_out_both[0]",
+     "out": "block2_out"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "block1_out_any[7:0]",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block2_out",
+     "b": "block3_out[0]",
+     "c": "block1_out_different[0]",
+     "d": "block3_out[0]",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block5_in_hi, block4_out}",
+     "out": "block5_out"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block5_out[0]",
+     "bump_right": "block4_out",
+     "walk_left": "block6_walk_left",
+     "walk_right": "block6_walk_right"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block7_A_hi, block6_walk_right}",
+     "B": "block7_B",
+     "z": "block7_z"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    100
+   ],
+   [
+    "block5_in_hi",
+    7
+   ],
+   [
+    "block7_A_hi",
+    1
+   ],
+   [
+    "block7_B",
+    2
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_walk_left",
+    1
+   ],
+   [
+    "block7_z",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out_both",
+    100
+   ],
+   [
+    "block1_out_any",
+    100
+   ],
+   [
+    "block1_out_different",
+    100
+   ],
+   [
+    "block2_out",
+    1
+   ],
+   [
+    "block3_out",
+    8
+   ],
+   [
+    "block4_out",
+    1
+   ],
+   [
+    "block5_out",
+    32
+   ],
+   [
+    "block6_walk_right",
+    1
+   ]
+  ],
+  "seed_try": 0
+ },
+ {
+  "design": "D10",
+  "modules": [
+   "Prob120_fsm3s",
+   "Prob103_circuit2",
+   "Prob081_7458",
+   "Prob056_ece241_2013_q7",
+   "Prob124_rule110",
+   "Prob009_popcount3",
+   "Prob050_kmap1",
+   "Prob100_fsm3comb"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block1_in",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block2_a",
+     "b": "block1_out",
+     "c": "block1_out",
+     "d": "block1_out",
+     "q": "block2_q"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block2_q",
+     "p1b": "block2_q",
+     "p1c": "block3_p1c",
+     "p1d": "block2_q",
+     "p1e": "block1_out",
+     "p1f": "block2_q",
+     "p2a": "block3_p2a",
+     "p2b": "block3_p2b",
+     "p2c": "block2_q",
+     "p2d": "block3_p2d",
+     "p1y": "block3_p1y",
+     "p2y": "block3_p2y"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block3_p2y",
+     "k": "block3_p1y",
+     "Q": "block4_Q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block4_Q",
+     "data": "{block5_data_hi, block1_out}",
+     "q": "block5_q"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "block5_q[2:0]",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block6_out[0]",
+     "b": "block2_q",
+     "c": "block7_c",
+     "out": "block7_out"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block7_out",
+     "state": "{block8_state_hi, block1_out}",
+     "next_state": "block8_next_state",
+     "out": "block8_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    1
+   ],
+   [
+    "block2_a",
+    1
+   ],
+   [
+    "block3_p1c",
+    1
+   ],
+   [
+    "block3_p2a",
+    1
+   ],
+   [
+    "block3_p2b",
+    1
+   ],
+   [
+    "block3_p2d",
+    1
+   ],
+   [
+    "block5_data_hi",
+    511
+   ],
+   [
+    "block7_c",
+    1
+   ],
+   [
+    "block8_state_hi",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block8_next_state",
+    2
+   ],
+   [
+    "block8_out",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    1
+   ],
+   [
+    "block2_q",
+    1
+   ],
+   [
+    "block3_p1y",
+    1
+   ],
+   [
+    "block3_p2y",
+    1
+   ],
+   [
+    "block4_Q",
+    1
+   ],
+   [
+    "block5_q",
+    512
+   ],
+   [
+    "block6_out",
+    2
+   ],
+   [
+    "block7_out",
+    1
+   ]
+  ],
+  "seed_try": 2
+ },
+ {
+  "design": "D11",
+  "modules": [
+   "Prob102_circuit3",
+   "Prob052_gates100",
+   "Prob097_mux9to1v",
+   "Prob021_mux256to1v",
+   "Prob069_truthtable1",
+   "Prob077_wire_decl",
+   "Prob114_bugs_case",
+   "Prob033_ece241_2014_q1c",
+   "Prob051_gates4"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "c": "block1_c",
+     "d": "block1_d",
+     "q": "block1_q"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block2_in_hi, block1_q}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block2_out_xor"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "{block3_a_hi, block2_out_xor}",
+     "b": "{block3_b_hi, block2_out_xor}",
+     "c": "{block3_c_hi, block1_q}",
+     "d": "block3_d",
+     "e": "{block3_e_hi, block1_q}",
+     "f": "block3_f",
+     "g": "{block3_g_hi, block2_out_xor}",
+     "h": "{block3_h_hi, block2_out_xor}",
+     "i": "{block3_i_hi, block2_out_xor}",
+     "sel": "{block3_sel_hi, block2_out_xor}",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block4_in_hi, block3_out}",
+     "sel": "block4_sel",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block4_out[0]",
+     "x2": "block1_q",
+     "x1": "block1_q",
+     "f": "block5_f"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block5_f",
+     "b": "block3_out[0]",
+     "c": "block6_c",
+     "d": "block6_d",
+     "out": "block6_out",
+     "out_n": "block6_out_n"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block7_code_hi, block6_out}",
+     "out": "block7_out",
+     "valid": "block7_valid"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "{block8_a_hi, block7_out}",
+     "b": "block8_b",
+     "s": "block8_s",
+     "overflow": "block8_overflow"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block9_in_hi, block7_valid}",
+     "out_and": "block9_out_and",
+     "out_or": "block9_out_or",
+     "out_xor": "block9_out_xor"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    1
+   ],
+   [
+    "block1_b",
+    1
+   ],
+   [
+    "block1_c",
+    1
+   ],
+   [
+    "block1_d",
+    1
+   ],
+   [
+    "block2_in_hi",
+    99
+   ],
+   [
+    "block3_a_hi",
+    15
+   ],
+   [
+    "block3_b_hi",
+    15
+   ],
+   [
+    "block3_c_hi",
+    15
+   ],
+   [
+    "block3_d",
+    16
+   ],
+   [
+    "block3_e_hi",
+    15
+   ],
+   [
+    "block3_f",
+    16
+   ],
+   [
+    "block3_g_hi",
+    15
+   ],
+   [
+    "block3_h_hi",
+    15
+   ],
+   [
+    "block3_i_hi",
+    15
+   ],
+   [
+    "block3_sel_hi",
+    3
+   ],
+   [
+    "block4_in_hi",
+    1008
+   ],
+   [
+    "block4_sel",
+    8
+   ],
+   [
+    "block6_c",
+    1
+   ],
+   [
+    "block6_d",
+    1
+   ],
+   [
+    "block7_code_hi",
+    7
+   ],
+   [
+    "block8_a_hi",
+    4
+   ],
+   [
+    "block8_b",
+    8
+   ],
+   [
+    "block9_in_hi",
+    3
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_out_n",
+    1
+   ],
+   [
+    "block8_s",
+    8
+   ],
+   [
+    "block8_overflow",
+    1
+   ],
+   [
+    "block9_out_and",
+    1
+   ],
+   [
+    "block9_out_or",
+    1
+   ],
+   [
+    "block9_out_xor",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_q",
+    1
+   ],
+   [
+    "block2_out_xor",
+    1
+   ],
+   [
+    "block3_out",
+    16
+   ],
+   [
+    "block4_out",
+    4
+   ],
+   [
+    "block5_f",
+    1
+   ],
+   [
+    "block6_out",
+    1
+   ],
+   [
+    "block7_out",
+    4
+   ],
+   [
+    "block7_valid",
+    1
+   ]
+  ],
+  "seed_try": 2
+ },
+ {
+  "design": "D12",
+  "modules": [
+   "Prob055_conditional",
+   "Prob030_popcount255",
+   "Prob023_vector100r",
+   "Prob118_history_shift",
+   "Prob112_always_case2",
+   "Prob155_lemmings4",
+   "Prob026_alwaysblock1",
+   "Prob010_mt2015_q4a",
+   "Prob044_vectorgates",
+   "Prob152_lemmings3"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "c": "block1_c",
+     "d": "block1_d",
+     "min": "block1_min"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block2_in_hi, block1_min}",
+     "out": "block2_out"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block3_in_hi, block2_out}",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block4_predict_valid",
+     "predict_taken": "block4_predict_taken",
+     "train_mispredicted": "block3_out[0]",
+     "train_taken": "block3_out[0]",
+     "train_history": "block3_out[31:0]",
+     "predict_history": "block4_predict_history"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "block4_predict_history[3:0]",
+     "pos": "block5_pos"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block6_bump_left",
+     "bump_right": "block5_pos[0]",
+     "ground": "block1_min[0]",
+     "dig": "block3_out[0]",
+     "walk_left": "block6_walk_left",
+     "walk_right": "block6_walk_right",
+     "aaah": "block6_aaah",
+     "digging": "block6_digging"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block6_walk_right",
+     "b": "block7_b",
+     "out_assign": "block7_out_assign",
+     "out_alwaysblock": "block7_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block8_x",
+     "y": "block6_digging",
+     "z": "block8_z"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "{block9_a_hi, block6_walk_left}",
+     "b": "{block9_b_hi, block7_out_alwaysblock}",
+     "out_or_bitwise": "block9_out_or_bitwise",
+     "out_or_logical": "block9_out_or_logical",
+     "out_not": "block9_out_not"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block7_out_assign",
+     "bump_right": "block10_bump_right",
+     "ground": "block8_z",
+     "dig": "block6_aaah",
+     "walk_left": "block10_walk_left",
+     "walk_right": "block10_walk_right",
+     "aaah": "block10_aaah",
+     "digging": "block10_digging"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    8
+   ],
+   [
+    "block1_b",
+    8
+   ],
+   [
+    "block1_c",
+    8
+   ],
+   [
+    "block1_d",
+    8
+   ],
+   [
+    "block2_in_hi",
+    247
+   ],
+   [
+    "block3_in_hi",
+    92
+   ],
+   [
+    "block4_predict_valid",
+    1
+   ],
+   [
+    "block4_predict_taken",
+    1
+   ],
+   [
+    "block6_bump_left",
+    1
+   ],
+   [
+    "block7_b",
+    1
+   ],
+   [
+    "block8_x",
+    1
+   ],
+   [
+    "block9_a_hi",
+    2
+   ],
+   [
+    "block9_b_hi",
+    2
+   ],
+   [
+    "block10_bump_right",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block9_out_or_bitwise",
+    3
+   ],
+   [
+    "block9_out_or_logical",
+    1
+   ],
+   [
+    "block9_out_not",
+    6
+   ],
+   [
+    "block10_walk_left",
+    1
+   ],
+   [
+    "block10_walk_right",
+    1
+   ],
+   [
+    "block10_aaah",
+    1
+   ],
+   [
+    "block10_digging",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_min",
+    8
+   ],
+   [
+    "block2_out",
+    8
+   ],
+   [
+    "block3_out",
+    100
+   ],
+   [
+    "block4_predict_history",
+    32
+   ],
+   [
+    "block5_pos",
+    2
+   ],
+   [
+    "block6_walk_left",
+    1
+   ],
+   [
+    "block6_walk_right",
+    1
+   ],
+   [
+    "block6_aaah",
+    1
+   ],
+   [
+    "block6_digging",
+    1
+   ],
+   [
+    "block7_out_assign",
+    1
+   ],
+   [
+    "block7_out_alwaysblock",
+    1
+   ],
+   [
+    "block8_z",
+    1
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D13",
+  "modules": [
+   "Prob126_circuit6",
+   "Prob112_always_case2",
+   "Prob142_lemmings2",
+   "Prob108_rule90",
+   "Prob128_fsm_ps2",
+   "Prob113_2012_q1g",
+   "Prob092_gatesv100",
+   "Prob047_dff8ar",
+   "Prob074_ece241_2014_q4",
+   "Prob147_circuit10",
+   "Prob152_lemmings3"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "block1_a",
+     "q": "block1_q"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "block1_q[3:0]",
+     "pos": "block2_pos"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block2_pos[0]",
+     "bump_right": "block3_bump_right",
+     "ground": "block2_pos[0]",
+     "walk_left": "block3_walk_left",
+     "walk_right": "block3_walk_right",
+     "aaah": "block3_aaah"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block3_walk_right",
+     "data": "{block4_data_hi, block3_walk_left}",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block5_in_hi, block3_aaah}",
+     "done": "block5_done"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block6_x_hi, block5_done}",
+     "f": "block6_f"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block7_in_hi, block6_f}",
+     "out_both": "block7_out_both",
+     "out_any": "block7_out_any",
+     "out_different": "block7_out_different"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "block7_out_both[7:0]",
+     "q": "block8_q"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block4_q[0]",
+     "z": "block9_z"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block9_z",
+     "b": "block10_b",
+     "q": "block10_q",
+     "state": "block10_state"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block11_bump_left",
+     "bump_right": "block7_out_any[0]",
+     "ground": "block7_out_different[0]",
+     "dig": "block10_q",
+     "walk_left": "block11_walk_left",
+     "walk_right": "block11_walk_right",
+     "aaah": "block11_aaah",
+     "digging": "block11_digging"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    3
+   ],
+   [
+    "block3_bump_right",
+    1
+   ],
+   [
+    "block4_data_hi",
+    511
+   ],
+   [
+    "block5_in_hi",
+    7
+   ],
+   [
+    "block6_x_hi",
+    3
+   ],
+   [
+    "block7_in_hi",
+    99
+   ],
+   [
+    "block10_b",
+    1
+   ],
+   [
+    "block11_bump_left",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block8_q",
+    8
+   ],
+   [
+    "block10_state",
+    1
+   ],
+   [
+    "block11_walk_left",
+    1
+   ],
+   [
+    "block11_walk_right",
+    1
+   ],
+   [
+    "block11_aaah",
+    1
+   ],
+   [
+    "block11_digging",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_q",
+    16
+   ],
+   [
+    "block2_pos",
+    2
+   ],
+   [
+    "block3_walk_left",
+    1
+   ],
+   [
+    "block3_walk_right",
+    1
+   ],
+   [
+    "block3_aaah",
+    1
+   ],
+   [
+    "block4_q",
+    512
+   ],
+   [
+    "block5_done",
+    1
+   ],
+   [
+    "block6_f",
+    1
+   ],
+   [
+    "block7_out_both",
+    100
+   ],
+   [
+    "block7_out_any",
+    100
+   ],
+   [
+    "block7_out_different",
+    100
+   ],
+   [
+    "block9_z",
+    1
+   ],
+   [
+    "block10_q",
+    1
+   ]
+  ],
+  "seed_try": 5
+ },
+ {
+  "design": "D14",
+  "modules": [
+   "Prob127_lemmings1",
+   "Prob041_dff8r",
+   "Prob119_fsm3",
+   "Prob050_kmap1",
+   "Prob026_alwaysblock1",
+   "Prob147_circuit10",
+   "Prob126_circuit6",
+   "Prob077_wire_decl",
+   "Prob114_bugs_case",
+   "Prob033_ece241_2014_q1c",
+   "Prob056_ece241_2013_q7",
+   "Prob051_gates4"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block1_bump_left",
+     "bump_right": "block1_bump_right",
+     "walk_left": "block1_walk_left",
+     "walk_right": "block1_walk_right"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block2_d_hi, block1_walk_right}",
+     "q": "block2_q"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block1_walk_left",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block4_a",
+     "b": "block3_out",
+     "c": "block4_c",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block5_a",
+     "b": "block2_q[0]",
+     "out_assign": "block5_out_assign",
+     "out_alwaysblock": "block5_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block5_out_assign",
+     "b": "block4_out",
+     "q": "block6_q",
+     "state": "block6_state"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block7_a_hi, block5_out_alwaysblock}",
+     "q": "block7_q"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block6_q",
+     "b": "block8_b",
+     "c": "block6_state",
+     "d": "block7_q[0]",
+     "out": "block8_out",
+     "out_n": "block8_out_n"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block9_code_hi, block8_out}",
+     "out": "block9_out",
+     "valid": "block9_valid"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "{block10_a_hi, block9_out}",
+     "b": "block10_b",
+     "s": "block10_s",
+     "overflow": "block10_overflow"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block8_out_n",
+     "k": "block10_s[0]",
+     "Q": "block11_Q"
+    }
+   },
+   {
+    "name": "block12",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block12_in_hi, block10_overflow}",
+     "out_and": "block12_out_and",
+     "out_or": "block12_out_or",
+     "out_xor": "block12_out_xor"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_bump_left",
+    1
+   ],
+   [
+    "block1_bump_right",
+    1
+   ],
+   [
+    "block2_d_hi",
+    7
+   ],
+   [
+    "block4_a",
+    1
+   ],
+   [
+    "block4_c",
+    1
+   ],
+   [
+    "block5_a",
+    1
+   ],
+   [
+    "block7_a_hi",
+    2
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block9_code_hi",
+    7
+   ],
+   [
+    "block10_a_hi",
+    4
+   ],
+   [
+    "block10_b",
+    8
+   ],
+   [
+    "block12_in_hi",
+    3
+   ]
+  ],
+  "outputs": [
+   [
+    "block9_valid",
+    1
+   ],
+   [
+    "block11_Q",
+    1
+   ],
+   [
+    "block12_out_and",
+    1
+   ],
+   [
+    "block12_out_or",
+    1
+   ],
+   [
+    "block12_out_xor",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_walk_left",
+    1
+   ],
+   [
+    "block1_walk_right",
+    1
+   ],
+   [
+    "block2_q",
+    8
+   ],
+   [
+    "block3_out",
+    1
+   ],
+   [
+    "block4_out",
+    1
+   ],
+   [
+    "block5_out_assign",
+    1
+   ],
+   [
+    "block5_out_alwaysblock",
+    1
+   ],
+   [
+    "block6_q",
+    1
+   ],
+   [
+    "block6_state",
+    1
+   ],
+   [
+    "block7_q",
+    16
+   ],
+   [
+    "block8_out",
+    1
+   ],
+   [
+    "block8_out_n",
+    1
+   ],
+   [
+    "block9_out",
+    4
+   ],
+   [
+    "block10_s",
+    8
+   ],
+   [
+    "block10_overflow",
+    1
+   ]
+  ],
+  "seed_try": 1
+ },
+ {
+  "design": "D15",
+  "modules": [
+   "Prob076_always_case",
+   "Prob038_count15",
+   "Prob057_kmap2",
+   "Prob069_truthtable1",
+   "Prob113_2012_q1g",
+   "Prob142_lemmings2"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block1_sel",
+     "data0": "block1_data0",
+     "data1": "block1_data1",
+     "data2": "block1_data2",
+     "data3": "block1_data3",
+     "data4": "block1_data4",
+     "data5": "block1_data5",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block2_q"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block1_out[0]",
+     "b": "block2_q[0]",
+     "c": "block2_q[0]",
+     "d": "block3_d",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block4_x3",
+     "x2": "block3_out",
+     "x1": "block4_x1",
+     "f": "block4_f"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block5_x_hi, block4_f}",
+     "f": "block5_f"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block6_bump_left",
+     "bump_right": "block6_bump_right",
+     "ground": "block5_f",
+     "walk_left": "block6_walk_left",
+     "walk_right": "block6_walk_right",
+     "aaah": "block6_aaah"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_sel",
+    3
+   ],
+   [
+    "block1_data0",
+    4
+   ],
+   [
+    "block1_data1",
+    4
+   ],
+   [
+    "block1_data2",
+    4
+   ],
+   [
+    "block1_data3",
+    4
+   ],
+   [
+    "block1_data4",
+    4
+   ],
+   [
+    "block1_data5",
+    4
+   ],
+   [
+    "block3_d",
+    1
+   ],
+   [
+    "block4_x3",
+    1
+   ],
+   [
+    "block4_x1",
+    1
+   ],
+   [
+    "block5_x_hi",
+    3
+   ],
+   [
+    "block6_bump_left",
+    1
+   ],
+   [
+    "block6_bump_right",
+    1
+   ]
+  ],
+  "outputs": [
+   [
+    "block6_walk_left",
+    1
+   ],
+   [
+    "block6_walk_right",
+    1
+   ],
+   [
+    "block6_aaah",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    4
+   ],
+   [
+    "block2_q",
+    4
+   ],
+   [
+    "block3_out",
+    1
+   ],
+   [
+    "block4_f",
+    1
+   ],
+   [
+    "block5_f",
+    1
+   ]
+  ],
+  "seed_try": 0
+ },
+ {
+  "design": "D16",
+  "modules": [
+   "Prob046_dff8p",
+   "Prob055_conditional",
+   "Prob030_popcount255",
+   "Prob047_dff8ar",
+   "Prob058_alwaysblock2",
+   "Prob120_fsm3s",
+   "Prob042_vector4"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "block1_d",
+     "q": "block1_q"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block1_q",
+     "b": "block2_b",
+     "c": "block1_q",
+     "d": "block1_q",
+     "min": "block2_min"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block3_in_hi, block2_min}",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "block3_out",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block5_a",
+     "b": "block4_q[0]",
+     "out_assign": "block5_out_assign",
+     "out_always_comb": "block5_out_always_comb",
+     "out_always_ff": "block5_out_always_ff"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block5_out_always_ff",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block7_in_hi, block5_out_always_comb}",
+     "out": "block7_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_d",
+    8
+   ],
+   [
+    "block2_b",
+    8
+   ],
+   [
+    "block3_in_hi",
+    247
+   ],
+   [
+    "block5_a",
+    1
+   ],
+   [
+    "block7_in_hi",
+    7
+   ]
+  ],
+  "outputs": [
+   [
+    "block5_out_assign",
+    1
+   ],
+   [
+    "block6_out",
+    1
+   ],
+   [
+    "block7_out",
+    32
+   ]
+  ],
+  "wires": [
+   [
+    "block1_q",
+    8
+   ],
+   [
+    "block2_min",
+    8
+   ],
+   [
+    "block3_out",
+    8
+   ],
+   [
+    "block4_q",
+    8
+   ],
+   [
+    "block5_out_always_comb",
+    1
+   ],
+   [
+    "block5_out_always_ff",
+    1
+   ]
+  ],
+  "seed_try": 2
+ },
+ {
+  "design": "D17",
+  "modules": [
+   "Prob010_mt2015_q4a",
+   "Prob118_history_shift",
+   "Prob004_vector2",
+   "Prob108_rule90",
+   "Prob071_always_casez",
+   "Prob009_popcount3",
+   "Prob021_mux256to1v",
+   "Prob100_fsm3comb"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block1_x",
+     "y": "block1_y",
+     "z": "block1_z"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block1_z",
+     "predict_taken": "block1_z",
+     "train_mispredicted": "block1_z",
+     "train_taken": "block1_z",
+     "train_history": "block2_train_history",
+     "predict_history": "block2_predict_history"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "block2_predict_history",
+     "out": "block3_out"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block4_load",
+     "data": "{block4_data_hi, block3_out}",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "block4_q[7:0]",
+     "pos": "block5_pos"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "block5_pos",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block7_in_hi, block6_out}",
+     "sel": "block3_out[7:0]",
+     "out": "block7_out"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block7_out[0]",
+     "state": "block4_q[1:0]",
+     "next_state": "block8_next_state",
+     "out": "block8_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_x",
+    1
+   ],
+   [
+    "block1_y",
+    1
+   ],
+   [
+    "block2_train_history",
+    32
+   ],
+   [
+    "block4_load",
+    1
+   ],
+   [
+    "block4_data_hi",
+    480
+   ],
+   [
+    "block7_in_hi",
+    1022
+   ]
+  ],
+  "outputs": [
+   [
+    "block8_next_state",
+    2
+   ],
+   [
+    "block8_out",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_z",
+    1
+   ],
+   [
+    "block2_predict_history",
+    32
+   ],
+   [
+    "block3_out",
+    32
+   ],
+   [
+    "block4_q",
+    512
+   ],
+   [
+    "block5_pos",
+    3
+   ],
+   [
+    "block6_out",
+    2
+   ],
+   [
+    "block7_out",
+    4
+   ]
+  ],
+  "seed_try": 7
+ },
+ {
+  "design": "D18",
+  "modules": [
+   "Prob122_kmap4",
+   "Prob102_circuit3",
+   "Prob087_gates",
+   "Prob103_circuit2",
+   "Prob044_vectorgates",
+   "Prob023_vector100r",
+   "Prob074_ece241_2014_q4",
+   "Prob043_vector5",
+   "Prob124_rule110"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block1_a",
+     "b": "block1_b",
+     "c": "block1_c",
+     "d": "block1_d",
+     "out": "block1_out"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block1_out",
+     "b": "block2_b",
+     "c": "block1_out",
+     "d": "block2_d",
+     "q": "block2_q"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block2_q",
+     "b": "block1_out",
+     "out_and": "block3_out_and",
+     "out_or": "block3_out_or",
+     "out_xor": "block3_out_xor",
+     "out_nand": "block3_out_nand",
+     "out_nor": "block3_out_nor",
+     "out_xnor": "block3_out_xnor",
+     "out_anotb": "block3_out_anotb"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block4_a",
+     "b": "block3_out_xor",
+     "c": "block3_out_nand",
+     "d": "block3_out_or",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block5_a",
+     "b": "{block5_b_hi, block3_out_anotb}",
+     "out_or_bitwise": "block5_out_or_bitwise",
+     "out_or_logical": "block5_out_or_logical",
+     "out_not": "block5_out_not"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block6_in_hi, block3_out_and}",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block3_out_xnor",
+     "z": "block7_z"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block8_a",
+     "b": "block8_b",
+     "c": "block8_c",
+     "d": "block8_d",
+     "e": "block5_out_or_bitwise[0]",
+     "out": "block8_out"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block5_out_or_logical",
+     "data": "{block9_data_hi, block4_q}",
+     "q": "block9_q"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_a",
+    1
+   ],
+   [
+    "block1_b",
+    1
+   ],
+   [
+    "block1_c",
+    1
+   ],
+   [
+    "block1_d",
+    1
+   ],
+   [
+    "block2_b",
+    1
+   ],
+   [
+    "block2_d",
+    1
+   ],
+   [
+    "block4_a",
+    1
+   ],
+   [
+    "block5_a",
+    3
+   ],
+   [
+    "block5_b_hi",
+    2
+   ],
+   [
+    "block6_in_hi",
+    99
+   ],
+   [
+    "block8_a",
+    1
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block8_c",
+    1
+   ],
+   [
+    "block8_d",
+    1
+   ],
+   [
+    "block9_data_hi",
+    511
+   ]
+  ],
+  "outputs": [
+   [
+    "block3_out_nor",
+    1
+   ],
+   [
+    "block5_out_not",
+    6
+   ],
+   [
+    "block6_out",
+    100
+   ],
+   [
+    "block7_z",
+    1
+   ],
+   [
+    "block8_out",
+    25
+   ],
+   [
+    "block9_q",
+    512
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out",
+    1
+   ],
+   [
+    "block2_q",
+    1
+   ],
+   [
+    "block3_out_and",
+    1
+   ],
+   [
+    "block3_out_or",
+    1
+   ],
+   [
+    "block3_out_xor",
+    1
+   ],
+   [
+    "block3_out_nand",
+    1
+   ],
+   [
+    "block3_out_xnor",
+    1
+   ],
+   [
+    "block3_out_anotb",
+    1
+   ],
+   [
+    "block4_q",
+    1
+   ],
+   [
+    "block5_out_or_bitwise",
+    3
+   ],
+   [
+    "block5_out_or_logical",
+    1
+   ]
+  ],
+  "seed_try": 2
+ },
+ {
+  "design": "D19",
+  "modules": [
+   "Prob020_mt2015_eq2",
+   "Prob097_mux9to1v",
+   "Prob072_thermostat",
+   "Prob006_vectorr",
+   "Prob081_7458",
+   "Prob029_m2014_q4g",
+   "Prob118_history_shift",
+   "Prob027_fadd",
+   "Prob155_lemmings4",
+   "Prob052_gates100"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "block1_A",
+     "B": "block1_B",
+     "z": "block1_z"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block2_a",
+     "b": "{block2_b_hi, block1_z}",
+     "c": "block2_c",
+     "d": "{block2_d_hi, block1_z}",
+     "e": "{block2_e_hi, block1_z}",
+     "f": "{block2_f_hi, block1_z}",
+     "g": "block2_g",
+     "h": "{block2_h_hi, block1_z}",
+     "i": "block2_i",
+     "sel": "{block2_sel_hi, block1_z}",
+     "out": "block2_out"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block2_out[0]",
+     "too_cold": "block2_out[0]",
+     "too_hot": "block3_too_hot",
+     "fan_on": "block3_fan_on",
+     "heater": "block3_heater",
+     "aircon": "block3_aircon",
+     "fan": "block3_fan"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block4_in_hi, block3_fan}",
+     "out": "block4_out"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block5_p1a",
+     "p1b": "block4_out[0]",
+     "p1c": "block5_p1c",
+     "p1d": "block3_heater",
+     "p1e": "block3_aircon",
+     "p1f": "block1_z",
+     "p2a": "block1_z",
+     "p2b": "block3_fan",
+     "p2c": "block3_fan",
+     "p2d": "block3_heater",
+     "p1y": "block5_p1y",
+     "p2y": "block5_p2y"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block5_p2y",
+     "in2": "block6_in2",
+     "in3": "block5_p1y",
+     "out": "block6_out"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block7_predict_valid",
+     "predict_taken": "block6_out",
+     "train_mispredicted": "block7_train_mispredicted",
+     "train_taken": "block7_train_taken",
+     "train_history": "{block7_train_history_hi, block3_fan}",
+     "predict_history": "block7_predict_history"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block7_predict_history[0]",
+     "b": "block8_b",
+     "cin": "block8_cin",
+     "cout": "block8_cout",
+     "sum": "block8_sum"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block8_cout",
+     "bump_right": "block8_sum",
+     "ground": "block5_p1y",
+     "dig": "block9_dig",
+     "walk_left": "block9_walk_left",
+     "walk_right": "block9_walk_right",
+     "aaah": "block9_aaah",
+     "digging": "block9_digging"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block10_in_hi, block9_digging}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block10_out_xor"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_A",
+    2
+   ],
+   [
+    "block1_B",
+    2
+   ],
+   [
+    "block2_a",
+    16
+   ],
+   [
+    "block2_b_hi",
+    15
+   ],
+   [
+    "block2_c",
+    16
+   ],
+   [
+    "block2_d_hi",
+    15
+   ],
+   [
+    "block2_e_hi",
+    15
+   ],
+   [
+    "block2_f_hi",
+    15
+   ],
+   [
+    "block2_g",
+    16
+   ],
+   [
+    "block2_h_hi",
+    15
+   ],
+   [
+    "block2_i",
+    16
+   ],
+   [
+    "block2_sel_hi",
+    3
+   ],
+   [
+    "block3_too_hot",
+    1
+   ],
+   [
+    "block3_fan_on",
+    1
+   ],
+   [
+    "block4_in_hi",
+    7
+   ],
+   [
+    "block5_p1a",
+    1
+   ],
+   [
+    "block5_p1c",
+    1
+   ],
+   [
+    "block6_in2",
+    1
+   ],
+   [
+    "block7_predict_valid",
+    1
+   ],
+   [
+    "block7_train_mispredicted",
+    1
+   ],
+   [
+    "block7_train_taken",
+    1
+   ],
+   [
+    "block7_train_history_hi",
+    31
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block8_cin",
+    1
+   ],
+   [
+    "block9_dig",
+    1
+   ],
+   [
+    "block10_in_hi",
+    99
+   ]
+  ],
+  "outputs": [
+   [
+    "block9_walk_left",
+    1
+   ],
+   [
+    "block9_walk_right",
+    1
+   ],
+   [
+    "block9_aaah",
+    1
+   ],
+   [
+    "block10_out_xor",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_z",
+    1
+   ],
+   [
+    "block2_out",
+    16
+   ],
+   [
+    "block3_heater",
+    1
+   ],
+   [
+    "block3_aircon",
+    1
+   ],
+   [
+    "block3_fan",
+    1
+   ],
+   [
+    "block4_out",
+    8
+   ],
+   [
+    "block5_p1y",
+    1
+   ],
+   [
+    "block5_p2y",
+    1
+   ],
+   [
+    "block6_out",
+    1
+   ],
+   [
+    "block7_predict_history",
+    32
+   ],
+   [
+    "block8_cout",
+    1
+   ],
+   [
+    "block8_sum",
+    1
+   ],
+   [
+    "block9_digging",
+    1
+   ]
+  ],
+  "seed_try": 0
+ },
+ {
+  "design": "D20",
+  "modules": [
+   "Prob074_ece241_2014_q4",
+   "Prob081_7458",
+   "Prob113_2012_q1g",
+   "Prob108_rule90",
+   "Prob047_dff8ar",
+   "Prob044_vectorgates",
+   "Prob026_alwaysblock1",
+   "Prob114_bugs_case",
+   "Prob069_truthtable1",
+   "Prob124_rule110",
+   "Prob021_mux256to1v"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block1_x",
+     "z": "block1_z"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block1_z",
+     "p1b": "block1_z",
+     "p1c": "block2_p1c",
+     "p1d": "block1_z",
+     "p1e": "block2_p1e",
+     "p1f": "block2_p1f",
+     "p2a": "block1_z",
+     "p2b": "block1_z",
+     "p2c": "block1_z",
+     "p2d": "block1_z",
+     "p1y": "block2_p1y",
+     "p2y": "block2_p2y"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block3_x_hi, block2_p1y}",
+     "f": "block3_f"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block2_p2y",
+     "data": "{block4_data_hi, block3_f}",
+     "q": "block4_q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "block4_q[7:0]",
+     "q": "block5_q"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block6_a",
+     "b": "block5_q[2:0]",
+     "out_or_bitwise": "block6_out_or_bitwise",
+     "out_or_logical": "block6_out_or_logical",
+     "out_not": "block6_out_not"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block7_a",
+     "b": "block6_out_or_logical",
+     "out_assign": "block7_out_assign",
+     "out_alwaysblock": "block7_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block8_code_hi, block6_out_or_bitwise}",
+     "out": "block8_out",
+     "valid": "block8_valid"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block8_out[0]",
+     "x2": "block8_valid",
+     "x1": "block7_out_assign",
+     "f": "block9_f"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block6_out_not[0]",
+     "data": "{block10_data_hi, block9_f}",
+     "q": "block10_q"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "block11_in",
+     "sel": "block10_q[7:0]",
+     "out": "block11_out"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_x",
+    1
+   ],
+   [
+    "block2_p1c",
+    1
+   ],
+   [
+    "block2_p1e",
+    1
+   ],
+   [
+    "block2_p1f",
+    1
+   ],
+   [
+    "block3_x_hi",
+    3
+   ],
+   [
+    "block4_data_hi",
+    511
+   ],
+   [
+    "block6_a",
+    3
+   ],
+   [
+    "block7_a",
+    1
+   ],
+   [
+    "block8_code_hi",
+    5
+   ],
+   [
+    "block10_data_hi",
+    511
+   ],
+   [
+    "block11_in",
+    1024
+   ]
+  ],
+  "outputs": [
+   [
+    "block7_out_alwaysblock",
+    1
+   ],
+   [
+    "block11_out",
+    4
+   ]
+  ],
+  "wires": [
+   [
+    "block1_z",
+    1
+   ],
+   [
+    "block2_p1y",
+    1
+   ],
+   [
+    "block2_p2y",
+    1
+   ],
+   [
+    "block3_f",
+    1
+   ],
+   [
+    "block4_q",
+    512
+   ],
+   [
+    "block5_q",
+    8
+   ],
+   [
+    "block6_out_or_bitwise",
+    3
+   ],
+   [
+    "block6_out_or_logical",
+    1
+   ],
+   [
+    "block6_out_not",
+    6
+   ],
+   [
+    "block7_out_assign",
+    1
+   ],
+   [
+    "block8_out",
+    4
+   ],
+   [
+    "block8_valid",
+    1
+   ],
+   [
+    "block9_f",
+    1
+   ],
+   [
+    "block10_q",
+    512
+   ]
+  ],
+  "seed_try": 6
+ }
+]

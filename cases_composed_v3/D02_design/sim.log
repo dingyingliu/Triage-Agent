@@ -1,0 +1,14 @@
+Mismatch at time 290. Inputs reset=0, block1_a=a640, block1_b=0325, block1_c=b60d, block1_d=1070, block1_e=f92d, block1_f=d829, block1_g=51bc, block1_h=0830, block1_i=2dc0, block1_sel=0, block2_ground=1, block3_x=1, block4_train_history_hi=7af32ef5, block5_c=1, block6_in_hi=2eeacc5dca481294b558a66a5e6065bcdc4308b8cf309c9efd7906fa23400b46, block7_a=1. Got block5_out_n=1, block7_q=1, block7_state=1. Expected block5_out_n=0, block7_q=0, block7_state=1.
+Mismatch at time 295. Inputs reset=0, block1_a=7455, block1_b=dbb7, block1_c=f145, block1_d=0a63, block1_e=e059, block1_f=ce26, block1_g=7668, block1_h=e41e, block1_i=f490, block1_sel=a, block2_ground=0, block3_x=1, block4_train_history_hi=55861fab, block5_c=0, block6_in_hi=37b9656f6c6a6dd8a2cc884546d6a78d45f3238b7e2491fc6e1e1fdcd27f0aa4, block7_a=1. Got block5_out_n=1, block7_q=0, block7_state=1. Expected block5_out_n=0, block7_q=1, block7_state=1.
+Mismatch at time 530. Inputs reset=0, block1_a=d8b8, block1_b=677d, block1_c=580a, block1_d=8a8d, block1_e=39c9, block1_f=d8f1, block1_g=deb4, block1_h=7fe5, block1_i=3934, block1_sel=3, block2_ground=1, block3_x=1, block4_train_history_hi=2f36c55e, block5_c=0, block6_in_hi=073a730e322cc164320a8b642416b948c544d88a4dfe879be6fbf4cdb5f8fa6b, block7_a=1. Got block5_out_n=1, block7_q=1, block7_state=1. Expected block5_out_n=0, block7_q=0, block7_state=1.
+Mismatch at time 820. Inputs reset=0, block1_a=5096, block1_b=a61a, block1_c=07ec, block1_d=7b64, block1_e=161e, block1_f=ac30, block1_g=f767, block1_h=3689, block1_i=24e9, block1_sel=6, block2_ground=1, block3_x=1, block4_train_history_hi=3e43e87c, block5_c=0, block6_in_hi=20849841dc61e2b854238da8b9617a72e004a0c03f274b7ed9d2fcb320437140, block7_a=0. Got block5_out_n=1, block7_q=1, block7_state=0. Expected block5_out_n=0, block7_q=0, block7_state=0.
+Mismatch at time 840. Inputs reset=0, block1_a=67c6, block1_b=3b40, block1_c=dba0, block1_d=1ddb, block1_e=6c27, block1_f=4fbb, block1_g=3404, block1_h=ed18, block1_i=4c87, block1_sel=c, block2_ground=1, block3_x=1, block4_train_history_hi=75a170eb, block5_c=0, block6_in_hi=0cf1d799bb213276ba340674c44f24885a3079b4264c1f4ca5eff84b06c1670d, block7_a=1. Got block5_out_n=1, block7_q=1, block7_state=1. Expected block5_out_n=0, block7_q=0, block7_state=1.
+tb.sv:105: $finish called at 30042 (1ps)
+Hint: Output 'block5_out_n' has 236 mismatches. First mismatch occurred at time 290.
+Hint: Output 'block7_q' has 450 mismatches. First mismatch occurred at time 290.
+Hint: Output 'block7_state' has 262 mismatches. First mismatch occurred at time 1910.
+Hint: Total mismatched samples is 474 out of 6008 samples
+
+SIMULATION FAILED - 474 MISMATCHES DETECTED, FIRST AT TIME 290
+Simulation finished at 30042 ps
+Mismatches: 474 in 6008 samples

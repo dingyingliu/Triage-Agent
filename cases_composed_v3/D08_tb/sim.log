@@ -1,0 +1,13 @@
+Mismatch at time 5. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block1_e=0, block2_data1=0, block2_data2=0, block3_d_hi=0, block4_in_hi=000000. Got block5_out=1, block6_q=x. Expected block5_out=0, block6_q=x.
+Mismatch at time 10. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block1_e=0, block2_data1=0, block2_data2=0, block3_d_hi=0, block4_in_hi=000000. Got block5_out=1, block6_q=0. Expected block5_out=0, block6_q=0.
+Mismatch at time 15. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block1_e=0, block2_data1=0, block2_data2=0, block3_d_hi=0, block4_in_hi=000000. Got block5_out=1, block6_q=0. Expected block5_out=0, block6_q=0.
+Mismatch at time 20. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block1_e=0, block2_data1=0, block2_data2=0, block3_d_hi=0, block4_in_hi=000000. Got block5_out=1, block6_q=0. Expected block5_out=0, block6_q=0.
+Mismatch at time 25. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block1_e=0, block2_data1=0, block2_data2=0, block3_d_hi=0, block4_in_hi=000000. Got block5_out=1, block6_q=0. Expected block5_out=0, block6_q=0.
+tb.sv:74: $finish called at 30042 (1ps)
+Hint: Output 'block5_out' has 1510 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block6_q' has no mismatches.
+Hint: Total mismatched samples is 1510 out of 6008 samples
+
+SIMULATION FAILED - 1510 MISMATCHES DETECTED, FIRST AT TIME 5
+Simulation finished at 30042 ps
+Mismatches: 1510 in 6008 samples

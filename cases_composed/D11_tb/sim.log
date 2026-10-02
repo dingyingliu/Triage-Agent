@@ -1,0 +1,11 @@
+tb.sv:101: $finish called at 30040 (1ps)
+Hint: Output 'block6_out_or_logical' has no mismatches.
+Hint: Output 'block7_out_and' has no mismatches.
+Hint: Output 'block8_out_assign' has no mismatches.
+Hint: Output 'block8_out_always_comb' has no mismatches.
+Hint: Output 'block8_out_always_ff' has no mismatches.
+Hint: Output 'block9_q' has 5981 mismatches. First mismatch occurred at time 40.
+Hint: Total mismatched samples is 5981 out of 6008 samples
+
+Simulation finished at 30040 ps
+Mismatches: 5981 in 6008 samples

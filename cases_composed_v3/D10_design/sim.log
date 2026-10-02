@@ -1,0 +1,13 @@
+Mismatch at time 490. Inputs reset=0, block1_in=1, block2_a=1, block3_p1c=1, block3_p2a=0, block3_p2b=0, block3_p2d=0, block5_data_hi=7887dff1472dfb8e4f234d9e742819e824839b498569fa0a2fb81b5fa8bfc851a4d9864992fd2825b64ae66cac509c58af5d6c5e97dde22fc1cf5a8313b75327, block7_c=0, block8_state_hi=0. Got block8_next_state=0, block8_out=0. Expected block8_next_state=1, block8_out=0.
+Mismatch at time 520. Inputs reset=0, block1_in=1, block2_a=1, block3_p1c=1, block3_p2a=0, block3_p2b=0, block3_p2d=1, block5_data_hi=0edc361dc9b64c931318032682b7860584a8e809b62d846cb5c5c06b5858bdb0fb9fb8f752a151a5abe8c0573b11f3762798e34f5a45bdb48ecaa21d43c11587, block7_c=0, block8_state_hi=0. Got block8_next_state=0, block8_out=0. Expected block8_next_state=1, block8_out=0.
+Mismatch at time 585. Inputs reset=0, block1_in=0, block2_a=1, block3_p1c=0, block3_p2a=1, block3_p2b=0, block3_p2d=1, block5_data_hi=69d576d38c71221856ce7fad7c99cff9646601c89295aa25a46c48487186abe3680a6fd04506218ab3aa3667b83318703058ef60273fbf4e67dd53cfb955b672, block7_c=0, block8_state_hi=0. Got block8_next_state=0, block8_out=0. Expected block8_next_state=1, block8_out=0.
+Mismatch at time 705. Inputs reset=0, block1_in=1, block2_a=1, block3_p1c=0, block3_p2a=1, block3_p2b=0, block3_p2d=1, block5_data_hi=78c1b2f1ba8bac75249f2f499524102a5118f5a2286cff50e5fdfacb0afcf9159bb03e37dcc714b9f9a6aef30d7b691a7679ffec0e36671c893494121cd73d39, block7_c=0, block8_state_hi=0. Got block8_next_state=0, block8_out=0. Expected block8_next_state=1, block8_out=0.
+Mismatch at time 730. Inputs reset=0, block1_in=1, block2_a=0, block3_p1c=0, block3_p2a=1, block3_p2b=0, block3_p2d=0, block5_data_hi=7254d3e4acfd4059a24f9a449e35b03c1a0509341d5c3f3a6e56b7dc77b723ef4aec3595300693605be7d7b733bc21671b1ea336e7191ace6f4b29de164beb2c, block7_c=0, block8_state_hi=0. Got block8_next_state=2, block8_out=0. Expected block8_next_state=1, block8_out=0.
+tb.sv:74: $finish called at 30042 (1ps)
+Hint: Output 'block8_next_state' has 86 mismatches. First mismatch occurred at time 490.
+Hint: Output 'block8_out' has no mismatches.
+Hint: Total mismatched samples is 86 out of 6008 samples
+
+SIMULATION FAILED - 86 MISMATCHES DETECTED, FIRST AT TIME 490
+Simulation finished at 30042 ps
+Mismatches: 86 in 6008 samples

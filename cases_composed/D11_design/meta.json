@@ -1,0 +1,22 @@
+{
+  "design": "D11",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "LOG",
+  "block": "block8",
+  "problem": "Prob058_alwaysblock2",
+  "instance": "",
+  "line_number": 175,
+  "original_line": "always @(posedge clk) out_always_ff <= a ^ b;",
+  "mutated_line": "always @(posedge clk) out_always_ff <= a ~^ b;",
+  "n_modules": 9,
+  "design_lines": 290,
+  "outputs": 6,
+  "pair_distance": 0.0009,
+  "mismatches": 6005,
+  "samples": 6008,
+  "out_share": 0.1667,
+  "sample_share": 0.9995,
+  "first": 0.0007,
+  "hit_rate": 0.9995
+}

@@ -1,0 +1,16 @@
+Mismatch at time 40. Inputs reset=0, block1_in=0, block3_code_hi=0, block4_in_hi=0000000000000000000000000, block5_x_hi=0, block6_in_hi=0, block7_a=00, block7_b_hi=00, block8_a=0, block8_c=0, block8_d=0, block9_j=0, block10_bump_right=0. Got block9_Q=x, block10_walk_left=0, block10_walk_right=0, block10_aaah=0, block10_digging=1. Expected block9_Q=x, block10_walk_left=1, block10_walk_right=0, block10_aaah=0, block10_digging=0.
+Mismatch at time 45. Inputs reset=0, block1_in=0, block3_code_hi=1, block4_in_hi=1b1f0566306b97b0d46df998d, block5_x_hi=5, block6_in_hi=2, block7_a=01, block7_b_hi=0d, block8_a=0, block8_c=1, block8_d=1, block9_j=0, block10_bump_right=1. Got block9_Q=x, block10_walk_left=0, block10_walk_right=0, block10_aaah=0, block10_digging=1. Expected block9_Q=x, block10_walk_left=1, block10_walk_right=0, block10_aaah=0, block10_digging=0.
+Mismatch at time 110. Inputs reset=0, block1_in=1, block3_code_hi=3, block4_in_hi=5bc1488782dda595b248b4b49, block5_x_hi=7, block6_in_hi=a, block7_a=58, block7_b_hi=06, block8_a=0, block8_c=0, block8_d=0, block9_j=0, block10_bump_right=1. Got block9_Q=0, block10_walk_left=0, block10_walk_right=0, block10_aaah=0, block10_digging=1. Expected block9_Q=0, block10_walk_left=1, block10_walk_right=0, block10_aaah=0, block10_digging=0.
+Mismatch at time 115. Inputs reset=0, block1_in=1, block3_code_hi=3, block4_in_hi=722290d447bf8fdf7e59b36cb, block5_x_hi=6, block6_in_hi=a, block7_a=29, block7_b_hi=6d, block8_a=0, block8_c=1, block8_d=1, block9_j=1, block10_bump_right=1. Got block9_Q=0, block10_walk_left=0, block10_walk_right=0, block10_aaah=0, block10_digging=1. Expected block9_Q=0, block10_walk_left=1, block10_walk_right=0, block10_aaah=0, block10_digging=0.
+Mismatch at time 280. Inputs reset=0, block1_in=1, block3_code_hi=3, block4_in_hi=558f93db122119f44ca9cbc95, block5_x_hi=0, block6_in_hi=d, block7_a=52, block7_b_hi=78, block8_a=1, block8_c=0, block8_d=0, block9_j=0, block10_bump_right=0. Got block9_Q=0, block10_walk_left=0, block10_walk_right=0, block10_aaah=0, block10_digging=1. Expected block9_Q=0, block10_walk_left=1, block10_walk_right=0, block10_aaah=0, block10_digging=0.
+tb.sv:95: $finish called at 30042 (1ps)
+Hint: Output 'block9_Q' has no mismatches.
+Hint: Output 'block10_walk_left' has 1408 mismatches. First mismatch occurred at time 40.
+Hint: Output 'block10_walk_right' has 1415 mismatches. First mismatch occurred at time 330.
+Hint: Output 'block10_aaah' has no mismatches.
+Hint: Output 'block10_digging' has 1323 mismatches. First mismatch occurred at time 40.
+Hint: Total mismatched samples is 2073 out of 6008 samples
+
+SIMULATION FAILED - 2073 MISMATCHES DETECTED, FIRST AT TIME 40
+Simulation finished at 30042 ps
+Mismatches: 2073 in 6008 samples

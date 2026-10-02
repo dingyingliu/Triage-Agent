@@ -1,0 +1,13 @@
+Mismatch at time 5. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block2_a=0, block2_b_hi=0, block3_in_hi=0, block4_B_hi=0, block5_x=0, block7_in_hi=0000000000000000000000000, block8_in_hi=0000000000000000000000000, block9_a=0, block9_e=0, block11_d_hi=00. Got block9_out=1ffffff, block11_q=00. Expected block9_out=107bdef, block11_q=00.
+Mismatch at time 10. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block2_a=0, block2_b_hi=0, block3_in_hi=0, block4_B_hi=0, block5_x=0, block7_in_hi=0000000000000000000000000, block8_in_hi=0000000000000000000000000, block9_a=0, block9_e=0, block11_d_hi=00. Got block9_out=1ffffff, block11_q=00. Expected block9_out=107bdef, block11_q=00.
+Mismatch at time 15. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block2_a=0, block2_b_hi=0, block3_in_hi=0, block4_B_hi=0, block5_x=0, block7_in_hi=0000000000000000000000000, block8_in_hi=0000000000000000000000000, block9_a=0, block9_e=0, block11_d_hi=00. Got block9_out=1ffffff, block11_q=00. Expected block9_out=107bdef, block11_q=00.
+Mismatch at time 20. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block2_a=0, block2_b_hi=0, block3_in_hi=0, block4_B_hi=0, block5_x=0, block7_in_hi=0000000000000000000000000, block8_in_hi=0000000000000000000000000, block9_a=0, block9_e=0, block11_d_hi=00. Got block9_out=1ffffff, block11_q=00. Expected block9_out=107bdef, block11_q=00.
+Mismatch at time 25. Inputs reset=1, block1_a=0, block1_b=0, block1_c=0, block1_d=0, block2_a=0, block2_b_hi=0, block3_in_hi=0, block4_B_hi=0, block5_x=0, block7_in_hi=0000000000000000000000000, block8_in_hi=0000000000000000000000000, block9_a=0, block9_e=0, block11_d_hi=00. Got block9_out=1ffffff, block11_q=00. Expected block9_out=107bdef, block11_q=00.
+tb.sv:94: $finish called at 30042 (1ps)
+Hint: Output 'block9_out' has 6008 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block11_q' has no mismatches.
+Hint: Total mismatched samples is 6008 out of 6008 samples
+
+SIMULATION FAILED - 6008 MISMATCHES DETECTED, FIRST AT TIME 5
+Simulation finished at 30042 ps
+Mismatches: 6008 in 6008 samples

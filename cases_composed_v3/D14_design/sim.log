@@ -1,0 +1,16 @@
+Mismatch at time 2610. Inputs reset=0, block1_bump_left=0, block1_bump_right=1, block2_d_hi=51, block4_a=0, block4_c=0, block5_a=1, block7_a_hi=2, block8_b=1, block9_code_hi=12, block10_a_hi=a, block10_b=89, block12_in_hi=5. Got block9_valid=0, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=1. Expected block9_valid=1, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=1.
+Mismatch at time 5305. Inputs reset=0, block1_bump_left=0, block1_bump_right=1, block2_d_hi=43, block4_a=1, block4_c=1, block5_a=1, block7_a_hi=3, block8_b=1, block9_code_hi=12, block10_a_hi=0, block10_b=af, block12_in_hi=4. Got block9_valid=0, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=1. Expected block9_valid=1, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=1.
+Mismatch at time 8960. Inputs reset=0, block1_bump_left=0, block1_bump_right=0, block2_d_hi=26, block4_a=0, block4_c=0, block5_a=0, block7_a_hi=1, block8_b=1, block9_code_hi=12, block10_a_hi=0, block10_b=fb, block12_in_hi=5. Got block9_valid=0, block11_Q=0, block12_out_and=0, block12_out_or=1, block12_out_xor=0. Expected block9_valid=1, block11_Q=0, block12_out_and=0, block12_out_or=1, block12_out_xor=0.
+Mismatch at time 12475. Inputs reset=0, block1_bump_left=1, block1_bump_right=0, block2_d_hi=4d, block4_a=0, block4_c=1, block5_a=1, block7_a_hi=3, block8_b=0, block9_code_hi=12, block10_a_hi=4, block10_b=d8, block12_in_hi=6. Got block9_valid=0, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=0. Expected block9_valid=1, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=0.
+Mismatch at time 12480. Inputs reset=0, block1_bump_left=1, block1_bump_right=0, block2_d_hi=4d, block4_a=0, block4_c=1, block5_a=1, block7_a_hi=3, block8_b=0, block9_code_hi=12, block10_a_hi=4, block10_b=d8, block12_in_hi=6. Got block9_valid=0, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=0. Expected block9_valid=1, block11_Q=1, block12_out_and=0, block12_out_or=1, block12_out_xor=0.
+tb.sv:95: $finish called at 30042 (1ps)
+Hint: Output 'block9_valid' has 9 mismatches. First mismatch occurred at time 2610.
+Hint: Output 'block11_Q' has no mismatches.
+Hint: Output 'block12_out_and' has no mismatches.
+Hint: Output 'block12_out_or' has no mismatches.
+Hint: Output 'block12_out_xor' has no mismatches.
+Hint: Total mismatched samples is 9 out of 6008 samples
+
+SIMULATION FAILED - 9 MISMATCHES DETECTED, FIRST AT TIME 2610
+Simulation finished at 30042 ps
+Mismatches: 9 in 6008 samples

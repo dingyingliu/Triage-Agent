@@ -1,0 +1,22 @@
+{
+  "design": "D02",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "SWAP",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 63,
+  "original_line": ".block1_e(block1_e),",
+  "mutated_line": ".block1_e(block1_c),",
+  "n_modules": 7,
+  "design_lines": 256,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 84,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.014,
+  "first": 0.0796,
+  "hit_rate": 0.0052
+}

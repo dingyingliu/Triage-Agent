@@ -1,0 +1,41 @@
+case_id,design,side,kind,operator,block,problem,instance,line_number,original_line,mutated_line,n_modules,design_lines,outputs,pair_distance,mismatches,samples,out_share,sample_share,first,hit_rate
+D01_design,D01,design,BLOCK,NEG,block2,Prob127_lemmings1,,34,WL: next = bump_left ? WR : WL;,WL: next = bump_left ? WL : WR;,6,193,2,0.0,1779,6008,0.5,0.2961,0.0027,0.2961
+D01_tb,D01,tb,HOOK,INV,,,dut,40,".block2_bump_left(block2_bump_left),",".block2_bump_left(~block2_bump_left),",6,193,2,0.0,1779,6008,0.5,0.2961,0.0027,0.2961
+D02_design,D02,design,WIRE,SWAP,block1,Prob097_mux9to1v,,203,".e(block1_e),",".e(block1_c),",7,256,3,0.0,84,6008,1.0,0.014,0.0796,0.0052
+D02_tb,D02,tb,HOOK,SWAP,,,dut,63,".block1_e(block1_e),",".block1_e(block1_c),",7,256,3,0.0,84,6008,1.0,0.014,0.0796,0.0052
+D03_design,D03,design,BLOCK,REL,block6,Prob155_lemmings4,,149,assign walk_left = (state==WL);,assign walk_left = (state!=WL);,8,299,3,0.0,5991,6008,0.3333,0.9972,0.003,0.9972
+D03_tb,D03,tb,HOOK,INV,,,ref,34,".block8_data_hi(block8_data_hi),",".block8_data_hi(~block8_data_hi),",8,299,3,0.0,5991,6008,0.3333,0.9972,0.003,0.9972
+D04_design,D04,design,WIRE,SWAP,block8,Prob081_7458,,249,".p1c(block8_p1c),",".p1c(block8_p2a),",9,267,2,0.0,58,6008,0.5,0.0097,0.0057,0.0097
+D04_tb,D04,tb,HOOK,SWAP,,,ref,43,".block8_p1c(block8_p1c),",".block8_p1c(block8_p2a),",9,267,2,0.0,58,6008,0.5,0.0097,0.0057,0.0097
+D05_design,D05,design,BLOCK,ARI,block7,Prob023_vector100r,,127,out[i] = in[$bits(out)-i-1];,out[i] = in[$bits(out)+i-1];,10,287,8,0.0,6008,6008,0.125,1.0,0.0002,1.0
+D05_tb,D05,tb,HOOK,INV,,,dut,82,".block7_in_hi(block7_in_hi),",".block7_in_hi(~block7_in_hi),",10,287,8,0.0,6008,6008,0.125,1.0,0.0002,1.0
+D06_design,D06,design,WIRE,INV,block3,Prob103_circuit2,,276,".b(block3_b),",".b(~block3_b),",11,340,3,0.0,4589,6008,1.0,0.7638,0.0002,0.2567
+D06_tb,D06,tb,HOOK,INV,,,dut,72,".block3_b(block3_b),",".block3_b(~block3_b),",11,340,3,0.0,4589,6008,1.0,0.7638,0.0002,0.2567
+D07_design,D07,design,BLOCK,LOG,block2,Prob052_gates100,,27,assign out_xor = ^in;,assign out_xor = ~^in;,12,382,2,0.0,511,6008,1.0,0.0851,0.014,0.0645
+D07_tb,D07,tb,HOOK,INV,,,dut,57,".block2_in_hi(block2_in_hi),",".block2_in_hi(~block2_in_hi),",12,382,2,0.0,511,6008,1.0,0.0851,0.014,0.0645
+D08_design,D08,design,WIRE,SWAP,block5,Prob077_wire_decl,,216,".a(block5_a),",".a(block1_dig),",6,234,3,0.0,887,6008,1.0,0.1476,0.0023,0.0868
+D08_tb,D08,tb,HOOK,SWAP,,,ref,48,".block5_a(block5_a),",".block5_a(block1_dig),",6,234,3,0.0,887,6008,1.0,0.1476,0.0023,0.0868
+D09_design,D09,design,BLOCK,CON,block4,Prob092_gatesv100,,59,"assign out_both = { 1'b0, (in[98:0] & in[99:1]) };","assign out_both = { 1'b1, (in[98:0] & in[99:1]) };",7,193,3,0.0,6008,6008,0.3333,1.0,0.0002,1.0
+D09_tb,D09,tb,HOOK,INV,,,dut,61,".block7_in_hi(block7_in_hi),",".block7_in_hi(~block7_in_hi),",7,193,3,0.0,6008,6008,0.3333,1.0,0.0002,1.0
+D10_design,D10,design,WIRE,SWAP,block8,Prob103_circuit2,,243,".c(block8_c),",".c(block3_p2c),",8,248,2,0.0,2910,6008,0.5,0.4844,0.0018,0.4844
+D10_tb,D10,tb,HOOK,SWAP,,,ref,42,".block8_c(block8_c),",".block8_c(block3_p2c),",8,248,2,0.0,2910,6008,0.5,0.4844,0.0018,0.4844
+D11_design,D11,design,BLOCK,LOG,block8,Prob058_alwaysblock2,,175,always @(posedge clk) out_always_ff <= a ^ b;,always @(posedge clk) out_always_ff <= a ~^ b;,9,290,6,0.0009,6005,6008,0.1667,0.9995,0.0007,0.9995
+D11_tb,D11,tb,HOOK,INV,,,dut,64,".block9_d_hi(block9_d_hi),",".block9_d_hi(~block9_d_hi),",9,290,6,0.0009,5981,6008,0.1667,0.9955,0.0013,0.9955
+D12_design,D12,design,WIRE,INV,block10,Prob047_dff8ar,,294,".d({block10_d_hi, block9_sum}),",".d(~{block10_d_hi, block9_sum}),",10,298,2,0.0012,5965,6008,0.5,0.9928,0.0013,0.9928
+D12_tb,D12,tb,HOOK,SWAP,,,ref,48,".block10_d_hi(block10_d_hi),",".block10_d_hi(block8_code_hi),",10,298,2,0.0012,5921,6008,0.5,0.9855,0.0017,0.9855
+D13_design,D13,design,BLOCK,NEG,block10,Prob155_lemmings4,,217,else if (bump_left) next = WR;,else if (!(bump_left)) next = WR;,11,393,3,0.0,2005,6008,0.6667,0.3337,0.007,0.1835
+D13_tb,D13,tb,HOOK,INV,,,ref,37,".block10_bump_left(block10_bump_left),",".block10_bump_left(~block10_bump_left),",11,393,3,0.0,2005,6008,0.6667,0.3337,0.007,0.1835
+D14_design,D14,design,WIRE,INV,block1,Prob118_history_shift,,291,".train_taken(block1_train_taken),",".train_taken(~block1_train_taken),",12,375,5,0.0,4135,6008,1.0,0.6882,0.0028,0.1619
+D14_tb,D14,tb,HOOK,INV,,,dut,68,".block1_train_taken(block1_train_taken),",".block1_train_taken(~block1_train_taken),",12,375,5,0.0,4135,6008,1.0,0.6882,0.0028,0.1619
+D15_design,D15,design,BLOCK,CAS,block3,Prob127_lemmings1,,50,WL: next = bump_left ? WR : WL;,,6,208,2,0.0018,5959,6008,1.0,0.9918,0.0013,0.4967
+D15_tb,D15,tb,HOOK,RST,,,dut,43,".reset(reset),",".reset(1'b0),",6,208,2,0.0018,6008,6008,1.0,1.0,0.0002,0.5021
+D16_design,D16,design,WIRE,INV,block2,Prob021_mux256to1v,,175,".in({block2_in_hi, block1_f}),",".in(~{block2_in_hi, block1_f}),",7,210,2,0.0,224,6008,0.5,0.0373,0.0248,0.0373
+D16_tb,D16,tb,HOOK,INV,,,ref,32,".block2_in_hi(block2_in_hi),",".block2_in_hi(~block2_in_hi),",7,210,2,0.0,224,6008,0.5,0.0373,0.0248,0.0373
+D17_design,D17,design,BLOCK,CAS,block4,Prob097_mux9to1v,,74,4'h6: out = g;,,8,282,8,0.0,53,6008,1.0,0.0088,0.1167,0.0054
+D17_tb,D17,tb,HOOK,SWAP,,,ref,57,".block1_d(block1_d),",".block1_d(block1_e),",8,282,8,0.0,53,6008,1.0,0.0088,0.1167,0.0054
+D18_design,D18,design,WIRE,SWAP,block5,Prob072_thermostat,,248,".too_hot(block5_too_hot),",".too_hot(block4_d),",9,285,4,0.0,617,6008,0.5,0.1027,0.015,0.1027
+D18_tb,D18,tb,HOOK,SWAP,,,dut,55,".block5_too_hot(block5_too_hot),",".block5_too_hot(block4_d),",9,285,4,0.0,617,6008,0.5,0.1027,0.015,0.1027
+D19_design,D19,design,BLOCK,CAS,block3,Prob119_fsm3,,50,C: next = in ? D : A;,,10,352,4,0.0,202,6008,0.75,0.0336,0.0047,0.0224
+D19_tb,D19,tb,HOOK,SWAP,,,ref,38,".block1_b(block1_b),",".block1_b(block1_a),",10,352,4,0.0,202,6008,0.75,0.0336,0.0047,0.0224
+D20_design,D20,design,WIRE,INV,block9,Prob043_vector5,,281,".a(block9_a),",".a(~block9_a),",11,301,2,0.0,6008,6008,0.5,1.0,0.0002,1.0
+D20_tb,D20,tb,HOOK,INV,,,dut,66,".block9_e(block9_e),",".block9_e(~block9_e),",11,301,2,0.0,6008,6008,0.5,1.0,0.0002,1.0

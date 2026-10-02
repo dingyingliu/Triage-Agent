@@ -1,0 +1,10 @@
+tb.sv:127: $finish called at 30040 (1ps)
+Hint: Output 'block8_out_xor' has 3994 mismatches. First mismatch occurred at time 440.
+Hint: Output 'block9_out' has 234 mismatches. First mismatch occurred at time 475.
+Hint: Output 'block11_s' has 395 mismatches. First mismatch occurred at time 85.
+Hint: Output 'block11_overflow' has 5 mismatches. First mismatch occurred at time 3035.
+Hint: Output 'block12_Q' has 234 mismatches. First mismatch occurred at time 650.
+Hint: Total mismatched samples is 4135 out of 6008 samples
+
+Simulation finished at 30040 ps
+Mismatches: 4135 in 6008 samples

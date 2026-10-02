@@ -1,0 +1,22 @@
+{
+  "design": "D06",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "INV",
+  "block": "block3",
+  "problem": "Prob103_circuit2",
+  "instance": "",
+  "line_number": 276,
+  "original_line": ".b(block3_b),",
+  "mutated_line": ".b(~block3_b),",
+  "n_modules": 11,
+  "design_lines": 340,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 4589,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.7638,
+  "first": 0.0002,
+  "hit_rate": 0.2567
+}

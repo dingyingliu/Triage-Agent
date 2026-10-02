@@ -1,0 +1,22 @@
+{
+  "design": "D14",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "INV",
+  "block": "block1",
+  "problem": "Prob118_history_shift",
+  "instance": "",
+  "line_number": 291,
+  "original_line": ".train_taken(block1_train_taken),",
+  "mutated_line": ".train_taken(~block1_train_taken),",
+  "n_modules": 12,
+  "design_lines": 375,
+  "outputs": 5,
+  "pair_distance": 0.0,
+  "mismatches": 4135,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.6882,
+  "first": 0.0028,
+  "hit_rate": 0.1619
+}

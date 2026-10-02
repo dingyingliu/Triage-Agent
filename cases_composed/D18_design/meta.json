@@ -1,0 +1,22 @@
+{
+  "design": "D18",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "SWAP",
+  "block": "block5",
+  "problem": "Prob072_thermostat",
+  "instance": "",
+  "line_number": 248,
+  "original_line": ".too_hot(block5_too_hot),",
+  "mutated_line": ".too_hot(block4_d),",
+  "n_modules": 9,
+  "design_lines": 285,
+  "outputs": 4,
+  "pair_distance": 0.0,
+  "mismatches": 617,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.1027,
+  "first": 0.015,
+  "hit_rate": 0.1027
+}

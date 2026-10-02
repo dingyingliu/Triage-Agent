@@ -1,0 +1,22 @@
+{
+  "design": "D12",
+  "side": "design",
+  "kind": "WIRE",
+  "operator": "INV",
+  "block": "block10",
+  "problem": "Prob047_dff8ar",
+  "instance": "",
+  "line_number": 294,
+  "original_line": ".d({block10_d_hi, block9_sum}),",
+  "mutated_line": ".d(~{block10_d_hi, block9_sum}),",
+  "n_modules": 10,
+  "design_lines": 298,
+  "outputs": 2,
+  "pair_distance": 0.0012,
+  "mismatches": 5965,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.9928,
+  "first": 0.0013,
+  "hit_rate": 0.9928
+}

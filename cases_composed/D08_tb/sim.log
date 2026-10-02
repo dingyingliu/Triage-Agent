@@ -1,0 +1,8 @@
+tb.sv:119: $finish called at 30040 (1ps)
+Hint: Output 'block6_heater' has 424 mismatches. First mismatch occurred at time 70.
+Hint: Output 'block6_aircon' has 887 mismatches. First mismatch occurred at time 70.
+Hint: Output 'block6_fan' has 254 mismatches. First mismatch occurred at time 95.
+Hint: Total mismatched samples is 887 out of 6008 samples
+
+Simulation finished at 30040 ps
+Mismatches: 887 in 6008 samples

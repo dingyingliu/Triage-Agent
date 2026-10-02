@@ -1,0 +1,22 @@
+{
+  "design": "D19",
+  "side": "design",
+  "kind": "BLOCK",
+  "operator": "CAS",
+  "block": "block3",
+  "problem": "Prob119_fsm3",
+  "instance": "",
+  "line_number": 50,
+  "original_line": "C: next = in ? D : A;",
+  "mutated_line": "",
+  "n_modules": 10,
+  "design_lines": 352,
+  "outputs": 4,
+  "pair_distance": 0.0,
+  "mismatches": 202,
+  "samples": 6008,
+  "out_share": 0.75,
+  "sample_share": 0.0336,
+  "first": 0.0047,
+  "hit_rate": 0.0224
+}

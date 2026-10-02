@@ -1,0 +1,55 @@
+{
+ "chosen_pairs": {
+  "design": {
+   "out_share": {
+    "median": 0.5,
+    "low": 0.1111,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.1367,
+    "low": 0.0015,
+    "high": 0.6483
+   },
+   "first": {
+    "median": 0.006,
+    "low": 0.0002,
+    "high": 0.3362
+   },
+   "hit_rate": {
+    "median": 0.1248,
+    "low": 0.0015,
+    "high": 0.4965
+   }
+  },
+  "tb": {
+   "out_share": {
+    "median": 0.5,
+    "low": 0.1111,
+    "high": 1.0
+   },
+   "sample_share": {
+    "median": 0.1367,
+    "low": 0.0015,
+    "high": 0.6483
+   },
+   "first": {
+    "median": 0.006,
+    "low": 0.0002,
+    "high": 0.3362
+   },
+   "hit_rate": {
+    "median": 0.1248,
+    "low": 0.0015,
+    "high": 0.4965
+   }
+  },
+  "separation": {
+   "out_share": 0.5,
+   "sample_share": 0.5,
+   "first": 0.5,
+   "hit_rate": 0.5
+  },
+  "chance_95th_percentile": 0.7
+ }
+}

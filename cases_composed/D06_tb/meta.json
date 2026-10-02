@@ -1,0 +1,22 @@
+{
+  "design": "D06",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 72,
+  "original_line": ".block3_b(block3_b),",
+  "mutated_line": ".block3_b(~block3_b),",
+  "n_modules": 11,
+  "design_lines": 340,
+  "outputs": 3,
+  "pair_distance": 0.0,
+  "mismatches": 4589,
+  "samples": 6008,
+  "out_share": 1.0,
+  "sample_share": 0.7638,
+  "first": 0.0002,
+  "hit_rate": 0.2567
+}

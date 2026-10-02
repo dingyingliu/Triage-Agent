@@ -1,0 +1,132 @@
+"""Analysis of the bigger-design run (prereg_composed.md).
+python analyze_composed.py results/composed_<ts> [results/composed_retry_<ts> ...]
+Folders whose name contains "retry" replace the matching records of the others (API errors only).
+Writes results/composed_summary.csv, results/composed_breakdown.csv, results/composed_errors.csv and REPORT_COMPOSED.md.
+"""
+import csv, glob, json, math, statistics, sys, collections
+from run_judge import parse
+
+CASES = "cases_composed_v3"
+idx = {r["case_id"]: r for r in csv.DictReader(open(f"{CASES}/index.csv"))}
+pilot = {r["slot"]: r for r in csv.DictReader(open("results/summary.csv"))}
+runs = [a for a in sys.argv[1:] if "retry" not in a]
+retries = [a for a in sys.argv[1:] if "retry" in a]
+
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return f"{100 * p:.0f}% [{100 * (c - h):.0f}, {100 * (c + h):.0f}]"
+
+
+def size_bin(n):
+    n = int(n)
+    return "6-8" if n <= 8 else "9-10" if n <= 10 else "11-12"
+
+
+def reading(d, t, share):  # prereg_composed.md, as analyze.py applies prereg.md
+    if d < 0.75 or t < 0.75 or not (0.35 <= share <= 0.65):
+        return "Gap"
+    return "Easy" if d >= 0.9 and t >= 0.9 else "Unclear"
+
+
+retry = {}
+for d in retries:
+    for f in glob.glob(f"{d}/*.jsonl"):
+        for l in open(f, encoding="utf-8"):
+            r = json.loads(l)
+            retry[(r["slot"], r["case_id"])] = r
+summary, breakdown, errors, examples = [], [], [], {}
+for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
+    R = [json.loads(l) for l in open(f, encoding="utf-8")]
+    R = [retry.get((r["slot"], r["case_id"]), r) for r in R]
+    slot = R[0]["slot"]
+    assert len({r["case_id"] for r in R}) == len(R) == len(idx), (slot, len(R))
+    limits = {(r.get("settings") or {}).get("max_tokens") for r in R if r.get("settings")}
+    assert limits == {6000}, (slot, limits)  # the pre-registered answer limit
+    for r in R:
+        if r.get("content") is not None and r.get("invalid_reason") != "api_error":
+            r["prediction"], r["invalid_reason"] = parse(r["content"])
+            if r["prediction"] is None and r.get("finish_reason") == "length":
+                r["invalid_reason"] = "truncated"
+            elif r["prediction"] is None and not r["content"].strip():
+                r["invalid_reason"] = "empty or refusal"
+        c = idx[r["case_id"]]
+        r.update(side=c["side"], kind=c["kind"], op=c["operator"], size=size_bin(c["n_modules"]))
+        r["correct"] = r["prediction"] is not None and r["prediction"] == (r["side"] == "tb")
+    D, T = [r for r in R if r["side"] == "design"], [r for r in R if r["side"] == "tb"]
+    kd, kt = sum(r["correct"] for r in D), sum(r["correct"] for r in T)
+    valid = [r for r in R if r["prediction"] is not None]
+    share = sum(r["prediction"] for r in valid) / len(valid) if valid else float("nan")
+    pairs = collections.Counter()
+    for name in sorted({idx[r["case_id"]]["design"] for r in R}):
+        p = {r["side"]: r["prediction"] for r in R if idx[r["case_id"]]["design"] == name}
+        pairs["has_invalid" if None in p.values() else "both_right" if (p["design"], p["tb"]) == (False, True)
+              else "both_design" if not p["design"] and not p["tb"] else "both_tb" if p["design"] and p["tb"] else "both_wrong"] += 1
+    inv = collections.Counter(r["invalid_reason"] for r in R if r["prediction"] is None)
+    summary.append(dict(slot=slot, model=R[0]["model"], acc_overall=(kd + kt) / len(R), acc_overall_ci=wilson(kd + kt, len(R)),
+                        acc_design=kd / len(D), acc_design_ci=wilson(kd, len(D)), acc_tb=kt / len(T), acc_tb_ci=wilson(kt, len(T)),
+                        tb_share_valid=round(share, 3), invalid=json.dumps(dict(inv)), **{f"pair_{k}": pairs[k] for k in
+                        ("both_right", "both_design", "both_tb", "both_wrong", "has_invalid")},
+                        cost_usd=round(sum(r.get("cost_usd") or 0 for r in R), 4),
+                        prompt_tokens=sum(r.get("prompt_tokens") or 0 for r in R), completion_tokens=sum(r.get("completion_tokens") or 0 for r in R),
+                        median_latency_s=statistics.median(r.get("latency_s") or 0 for r in R),
+                        pilot_overall=pilot[slot]["acc_overall"] if slot in pilot else "", pilot_reading=pilot[slot]["reading"] if slot in pilot else "",
+                        reading=reading(kd / len(D), kt / len(T), share)))
+    for dim in ("op", "size"):
+        for v in sorted({r[dim] for r in R}):
+            for side in ("design", "tb"):
+                S = [r for r in R if r[dim] == v and r["side"] == side]
+                breakdown.append(dict(slot=slot, dimension=dim, value=v, side=side, correct=sum(r["correct"] for r in S), n=len(S)))
+    for r in R:
+        if not r["correct"]:
+            c = idx[r["case_id"]]
+            text = r.get("content") or ""
+            try:
+                text = json.loads(text, strict=False).get("reasoning", text)
+            except (ValueError, AttributeError):
+                pass
+            errors.append(dict(model=slot, case_id=r["case_id"], fault_is_in=c["side"],
+                               model_said="invalid" if r["prediction"] is None else ("testbench" if r["prediction"] else "design"),
+                               invalid_reason=r["invalid_reason"] or "", kind=c["kind"], operator=c["operator"], block=c["block"],
+                               problem=c["problem"], original_line=c["original_line"], mutated_line=c["mutated_line"],
+                               reasoning_start=" ".join(str(text).split())[:300]))
+summary.sort(key=lambda s: -s["acc_overall"])
+for fn, rows in (("composed_summary.csv", summary), ("composed_breakdown.csv", breakdown), ("composed_errors.csv", errors)):
+    with open(f"results/{fn}", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+pct = lambda x: f"{100 * float(x):.0f}%" if x != "" else ""
+L = ["# Bigger designs: report", "", "## What was run", "",
+     f"- Cases. `{CASES}/`, 20 designs of 6 to 12 VerilogEval modules (spec-to-rtl, commit c498220), one design-side and one "
+     "testbench-side case each. The testbench checks the design against expected outputs recorded from a hidden reference. "
+     "A testbench-side case carries the same fault as its design-side twin, but in the reference the expected values came from. "
+     "Built by `compose.py` and `compose_expected.py`.",
+     "- Judge. MAGE's judge prompt verbatim (MAGE commit 90c9636), one call per case, each model's reasoning setting from the "
+     "main run, answer limit 6,000 tokens. Pre-registration `prereg_composed.md`.",
+     f"- Runs. {', '.join(runs + retries)}.", "", "## Main results", "",
+     "Accuracy with 95% Wilson intervals, 20 cases per side. Invalid answers count as wrong.", "",
+     "| Model | Overall | Design side | Testbench side | Names tb (valid) | Invalid | Pairs right / both design / both tb | Reading | Pilot overall, reading | Cost |",
+     "|---|---|---|---|---|---|---|---|---|---|"]
+for s in summary:
+    L.append(f"| {s['slot']} | {s['acc_overall_ci']} | {s['acc_design_ci']} | {s['acc_tb_ci']} | {100 * s['tb_share_valid']:.0f}% | "
+             f"{sum(json.loads(s['invalid']).values())} | {s['pair_both_right']} / {s['pair_both_design']} / {s['pair_both_tb']} | "
+             f"{s['reading']} | {pct(s['pilot_overall'])}, {s['pilot_reading']} | ${s['cost_usd']:.2f} |")
+ops = sorted({x["value"] for x in breakdown if x["dimension"] == "op"})
+L += ["", "## Splits", "", f"Correct answers by fault operator ({', '.join(ops)}) and by design size (6-8, 9-10, 11-12 modules). "
+      "Not used for the reading.", "", "| Model | Design side by operator | Testbench side by operator | Design side by size | Testbench side by size |",
+      "|---|---|---|---|---|"]
+for s in summary:
+    b = {(x["dimension"], x["value"], x["side"]): f"{x['correct']}/{x['n']}" for x in breakdown if x["slot"] == s["slot"]}
+    L.append(f"| {s['slot']} | {', '.join(f'{o} ' + b.get(('op', o, 'design'), '') for o in ops)} | "
+             f"{', '.join(f'{o} ' + b.get(('op', o, 'tb'), '') for o in ops)} | "
+             f"{', '.join(b.get(('size', v, 'design'), '') for v in ('6-8', '9-10', '11-12'))} | "
+             f"{', '.join(b.get(('size', v, 'tb'), '') for v in ('6-8', '9-10', '11-12'))} |")
+L += ["", f"Every wrong or invalid answer is in `results/composed_errors.csv` ({len(errors)} rows).", "",
+      f"Total cost ${sum(s['cost_usd'] for s in summary):.2f}."]
+open("REPORT_COMPOSED.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("\n".join(L))

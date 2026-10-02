@@ -1,0 +1,13 @@
+Mismatch at time 40. Inputs reset=0, block1_a=0000, block1_b=0000, block1_c=0000, block1_d=0000, block1_e=0000, block1_f=0000, block1_g=0000, block1_h=0000, block1_i=0000, block1_sel=0, block2_load=0, block2_data_hi=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, block4_j=0, block8_code_hi=00, block10_d_hi=00. Got block9_cout=x, block10_q=fX. Expected block9_cout=x, block10_q=0x.
+Mismatch at time 45. Inputs reset=0, block1_a=3524, block1_b=5e81, block1_c=d609, block1_d=5663, block1_e=7b0d, block1_f=998d, block1_g=8465, block1_h=5212, block1_i=e301, block1_sel=d, block2_load=0, block2_data_hi=cd3d76d457ed462df78c7cfde9f9e33724c6e2f784c5d513d2aa72aff7e5bbd272778932d61247ecdb8f793069f2e77696cef4007ae8e2ca4ec52e58495c, block4_j=1, block8_code_hi=2d, block10_d_hi=65. Got block9_cout=x, block10_q=fX. Expected block9_cout=x, block10_q=0x.
+Mismatch at time 50. Inputs reset=0, block1_a=3524, block1_b=5e81, block1_c=d609, block1_d=5663, block1_e=7b0d, block1_f=998d, block1_g=8465, block1_h=5212, block1_i=e301, block1_sel=d, block2_load=0, block2_data_hi=cd3d76d457ed462df78c7cfde9f9e33724c6e2f784c5d513d2aa72aff7e5bbd272778932d61247ecdb8f793069f2e77696cef4007ae8e2ca4ec52e58495c, block4_j=1, block8_code_hi=2d, block10_d_hi=65. Got block9_cout=x, block10_q=3X. Expected block9_cout=x, block10_q=cx.
+Mismatch at time 55. Inputs reset=0, block1_a=870a, block1_b=2280, block1_c=2120, block1_d=45aa, block1_e=cc9d, block1_f=3e96, block1_g=b813, block1_h=380d, block1_i=d653, block1_sel=b, block2_load=1, block2_data_hi=4a02d7563eae0effe91de7c572cf118449230509650ae5730aca9e314c3c7968bdf2452e618a20c4b341ec4b34d83c20f378c48a128975c50deb5b0265b6, block4_j=0, block8_code_hi=2e, block10_d_hi=3c. Got block9_cout=x, block10_q=3X. Expected block9_cout=x, block10_q=cx.
+Mismatch at time 60. Inputs reset=0, block1_a=870a, block1_b=2280, block1_c=2120, block1_d=45aa, block1_e=cc9d, block1_f=3e96, block1_g=b813, block1_h=380d, block1_i=d653, block1_sel=b, block2_load=1, block2_data_hi=4a02d7563eae0effe91de7c572cf118449230509650ae5730aca9e314c3c7968bdf2452e618a20c4b341ec4b34d83c20f378c48a128975c50deb5b0265b6, block4_j=0, block8_code_hi=2e, block10_d_hi=3c. Got block9_cout=0, block10_q=8X. Expected block9_cout=0, block10_q=7x.
+tb.sv:98: $finish called at 30042 (1ps)
+Hint: Output 'block9_cout' has no mismatches.
+Hint: Output 'block10_q' has 5965 mismatches. First mismatch occurred at time 40.
+Hint: Total mismatched samples is 5965 out of 6008 samples
+
+SIMULATION FAILED - 5965 MISMATCHES DETECTED, FIRST AT TIME 40
+Simulation finished at 30042 ps
+Mismatches: 5965 in 6008 samples

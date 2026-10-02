@@ -1,0 +1,22 @@
+{
+  "design": "D19",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "SWAP",
+  "block": "",
+  "problem": "",
+  "instance": "ref",
+  "line_number": 38,
+  "original_line": ".block1_b(block1_b),",
+  "mutated_line": ".block1_b(block1_a),",
+  "n_modules": 10,
+  "design_lines": 352,
+  "outputs": 4,
+  "pair_distance": 0.0,
+  "mismatches": 202,
+  "samples": 6008,
+  "out_share": 0.75,
+  "sample_share": 0.0336,
+  "first": 0.0047,
+  "hit_rate": 0.0224
+}

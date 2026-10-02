@@ -1,0 +1,13 @@
+Mismatch at time 80. Inputs reset=0, block1_a=1, block1_b=0, block2_bump_left=0, block3_in_hi=68, block4_in_hi=02ca4ec5, block5_train_history_hi=0e58495c. Got block6_cout=1, block6_sum=0. Expected block6_cout=1, block6_sum=1.
+Mismatch at time 85. Inputs reset=0, block1_a=1, block1_b=1, block2_bump_left=1, block3_in_hi=0a, block4_in_hi=003b2280, block5_train_history_hi=10642120. Got block6_cout=0, block6_sum=0. Expected block6_cout=0, block6_sum=1.
+Mismatch at time 90. Inputs reset=0, block1_a=1, block1_b=1, block2_bump_left=1, block3_in_hi=0a, block4_in_hi=003b2280, block5_train_history_hi=10642120. Got block6_cout=0, block6_sum=0. Expected block6_cout=0, block6_sum=1.
+Mismatch at time 95. Inputs reset=0, block1_a=1, block1_b=0, block2_bump_left=1, block3_in_hi=0d, block4_in_hi=09a7d653, block5_train_history_hi=159fdd6b. Got block6_cout=1, block6_sum=0. Expected block6_cout=1, block6_sum=1.
+Mismatch at time 110. Inputs reset=0, block1_a=0, block1_b=0, block2_bump_left=1, block3_in_hi=4f, block4_in_hi=11844923, block5_train_history_hi=0509650a. Got block6_cout=0, block6_sum=0. Expected block6_cout=0, block6_sum=1.
+tb.sv:62: $finish called at 30042 (1ps)
+Hint: Output 'block6_cout' has no mismatches.
+Hint: Output 'block6_sum' has 1779 mismatches. First mismatch occurred at time 80.
+Hint: Total mismatched samples is 1779 out of 6008 samples
+
+SIMULATION FAILED - 1779 MISMATCHES DETECTED, FIRST AT TIME 80
+Simulation finished at 30042 ps
+Mismatches: 1779 in 6008 samples

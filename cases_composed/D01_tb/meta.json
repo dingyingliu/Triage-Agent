@@ -1,0 +1,22 @@
+{
+  "design": "D01",
+  "side": "tb",
+  "kind": "HOOK",
+  "operator": "INV",
+  "block": "",
+  "problem": "",
+  "instance": "dut",
+  "line_number": 40,
+  "original_line": ".block2_bump_left(block2_bump_left),",
+  "mutated_line": ".block2_bump_left(~block2_bump_left),",
+  "n_modules": 6,
+  "design_lines": 193,
+  "outputs": 2,
+  "pair_distance": 0.0,
+  "mismatches": 1779,
+  "samples": 6008,
+  "out_share": 0.5,
+  "sample_share": 0.2961,
+  "first": 0.0027,
+  "hit_rate": 0.2961
+}
