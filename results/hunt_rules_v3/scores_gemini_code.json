@@ -1,0 +1,278 @@
+{
+ "code_1 on work/gemini_cases": {
+  "right": 50,
+  "n": 80,
+  "share": 0.625,
+  "con": [
+   23,
+   38
+  ],
+  "other": [
+   27,
+   42
+  ],
+  "reweighted": 0.62,
+  "design_side": [
+   26,
+   40
+  ],
+  "tb_side": [
+   24,
+   40
+  ],
+  "errors": 0
+ },
+ "code_2 on work/gemini_cases": {
+  "right": 51,
+  "n": 80,
+  "share": 0.637,
+  "con": [
+   21,
+   38
+  ],
+  "other": [
+   30,
+   42
+  ],
+  "reweighted": 0.617,
+  "design_side": [
+   17,
+   40
+  ],
+  "tb_side": [
+   34,
+   40
+  ],
+  "errors": 0
+ },
+ "code_3 on work/gemini_cases": {
+  "right": 43,
+  "n": 80,
+  "share": 0.537,
+  "con": [
+   20,
+   38
+  ],
+  "other": [
+   23,
+   42
+  ],
+  "reweighted": 0.535,
+  "design_side": [
+   13,
+   40
+  ],
+  "tb_side": [
+   30,
+   40
+  ],
+  "errors": 0
+ },
+ "code_4 on work/gemini_cases": {
+  "right": 47,
+  "n": 80,
+  "share": 0.588,
+  "con": [
+   21,
+   38
+  ],
+  "other": [
+   26,
+   42
+  ],
+  "reweighted": 0.579,
+  "design_side": [
+   7,
+   40
+  ],
+  "tb_side": [
+   40,
+   40
+  ],
+  "errors": 0
+ },
+ "code_5 on work/gemini_cases": {
+  "right": 45,
+  "n": 80,
+  "share": 0.562,
+  "con": [
+   22,
+   38
+  ],
+  "other": [
+   23,
+   42
+  ],
+  "reweighted": 0.566,
+  "design_side": [
+   12,
+   40
+  ],
+  "tb_side": [
+   33,
+   40
+  ],
+  "errors": 0
+ },
+ "code_6 on work/gemini_cases": {
+  "right": 52,
+  "n": 80,
+  "share": 0.65,
+  "con": [
+   22,
+   38
+  ],
+  "other": [
+   30,
+   42
+  ],
+  "reweighted": 0.633,
+  "design_side": [
+   22,
+   40
+  ],
+  "tb_side": [
+   30,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_1 on work/gemini_cases": {
+  "right": 49,
+  "n": 80,
+  "share": 0.613,
+  "con": [
+   24,
+   38
+  ],
+  "other": [
+   25,
+   42
+  ],
+  "reweighted": 0.617,
+  "design_side": [
+   35,
+   40
+  ],
+  "tb_side": [
+   14,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_2 on work/gemini_cases": {
+  "right": 47,
+  "n": 80,
+  "share": 0.588,
+  "con": [
+   22,
+   38
+  ],
+  "other": [
+   25,
+   42
+  ],
+  "reweighted": 0.585,
+  "design_side": [
+   29,
+   40
+  ],
+  "tb_side": [
+   18,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_3 on work/gemini_cases": {
+  "right": 40,
+  "n": 80,
+  "share": 0.5,
+  "con": [
+   19,
+   38
+  ],
+  "other": [
+   21,
+   42
+  ],
+  "reweighted": 0.5,
+  "design_side": [
+   17,
+   40
+  ],
+  "tb_side": [
+   23,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_4 on work/gemini_cases": {
+  "right": 46,
+  "n": 80,
+  "share": 0.575,
+  "con": [
+   20,
+   38
+  ],
+  "other": [
+   26,
+   42
+  ],
+  "reweighted": 0.563,
+  "design_side": [
+   12,
+   40
+  ],
+  "tb_side": [
+   34,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_5 on work/gemini_cases": {
+  "right": 44,
+  "n": 80,
+  "share": 0.55,
+  "con": [
+   20,
+   38
+  ],
+  "other": [
+   24,
+   42
+  ],
+  "reweighted": 0.544,
+  "design_side": [
+   21,
+   40
+  ],
+  "tb_side": [
+   23,
+   40
+  ],
+  "errors": 0
+ },
+ "spec_6 on work/gemini_cases": {
+  "right": 45,
+  "n": 80,
+  "share": 0.562,
+  "con": [
+   21,
+   38
+  ],
+  "other": [
+   24,
+   42
+  ],
+  "reweighted": 0.56,
+  "design_side": [
+   27,
+   40
+  ],
+  "tb_side": [
+   18,
+   40
+  ],
+  "errors": 0
+ }
+}

@@ -206,3 +206,32 @@
 - Sara decided, 2 Oct (UTC). Resume the work at 22.12 UTC on 2 October 2026. A one-time timer in this Claude Code session wakes it then (a background wait on the UTC clock). The pause entry above stops applying from 22.12 UTC. Sara has told Cowork about the resume time.
 - Until then the computer is kept awake by a Windows stay-awake request held until about 22.20 UTC.
 - On resume, Claude Code reads Cowork's review file, writes a "resumed" entry here, re-arms the review watcher and keep-awake, and continues with the "On resume" list in the pause entry (fix the scorer leak, score the hunters' rules once on the 90 held-out pairs, then decide how to make faults leave no trace). Workflows (several agents at once) need Sara's explicit opt-in again, since it was switched off at the pause, so single agents are used unless she opts in.
+
+## 2026-10-02 22.13 UTC, resumed, Review 9 weighed
+- Resumed at 22.12 UTC as Sara decided. The pause is lifted. First step, as Sara asked, was reading Cowork's review file. Review 9 (20.46 UTC, written before Cowork paused) is new. Reviews read up to Review 9. Watcher and keep-awake re-armed.
+- R9.1, keep the pre-registered bar for version 3, fix the scorer leak, score every rule once and report. Taken up. If the bar fails, version 3 is not judged as it is.
+- R9.2, report code-only rules and spec rules separately. Taken up. Code-only rules (code_1 to code_6, and spec_4 and spec_5, which ignore the spec) measure a leak. Spec rules (spec_1, spec_2, spec_6) measure a literal contradiction a judge is meant to find.
+- R9.3, close the lint gaps, keep the injector's literal formatting, and consider decoys proven harmless with Yosys. The first two are taken up now. Decoys are a larger change to the build and are planned for the next version, pending Sara's view in R9.4.
+- R9.4, the spec route is a choice for Sara (judge literal cases with spec_2 as a baseline, keep only faults that need reasoning about behaviour, or move to less literal specs). Not decided by Claude Code. It goes to Sara in the next summary, with Cowork's lean (the first two together).
+- R9.5, check the rules on clean code they were not tuned on. Taken up. A held-out set is built from the Gemini rewrites (modules_v3_gemini/), and each rule's false alarms on its clean designs are reported.
+- R9.6, fix the composed retry path. Taken up before any judge run.
+
+## 2026-10-02 22.25 UTC, hunter rules scored once, version 3 fails the bar
+- Scorer leak fixed first (anonymous, shuffled folder names in the copy each rule sees). Checked beforehand that no handed-in rule uses its folder path for anything but opening the four visible files.
+- All 12 rules scored once (results/hunt_rules_v3/scores.json). On the 90 held-out pairs, plain and reweighted to the real 12 against 8 mix.
+  - Code only (a leak, R9.2). code_1 87% and 84%, code_6 (generic marks only) 82% and 78%, spec_5 79% and 76%, spec_4 67% and 64%, code_2 66% and 63%, code_4 63% and 61%, code_5 62% and 63%, spec_3 63% and 62%, code_3 62% and 60%.
+  - Spec rules (a literal contradiction found mechanically, R9.2). spec_1 (spec and code checks) 92% and 92%, spec_2 (spec only) 65% and 68%, spec_6 (spec keywords) 54% and 54%.
+  - On all 98 hunter-only pairs the picture is the same (spec_1 93%, code_1 87%).
+- Result. 10 of the 12 rules are above the pre-registered 60% bar, the best by a wide margin. Under prereg_composed.md, version 3 is not judged as it is. No judge call has been made.
+
+## 2026-10-02 22.45 UTC, R9.5 check, retry fix, Yosys test, and a proposal for version 4
+- R9.6 done. A retry on composed cases (run_judge.py retry with --cases-dir other than cases) now uses the 6,000-token limit and pinned reasoning, and refuses Claude models. Tested without an API call.
+- R9.5 done. A check set of 40 pairs was built from the Gemini rewrites (modules_v3_gemini/, seed 777, work/gemini_cases), clean code the rules were not tuned on. Scores (results/hunt_rules_v3/scores_gemini_code.json), with correct calls on the testbench side, where the design is clean.
+  - spec_1 61% overall, testbench side 14 of 40 (26 false alarms on clean designs). code_1 62%, testbench side 24 of 40. code_6 65%, code_2 64%, spec_2 59%, the rest 50 to 59%.
+  - So most of the rules' strength on the same-pool sets came from knowing the 55 clean module texts, which a judge who sees each block once does not have. Some leak remains (best rules 62 to 65%, reweighted 62 to 63%), close to the bar.
+- Yosys equivalence test for decoys (R9.3). On 176 inject.py mutants of 7 rewritten modules, Yosys proved 51 equivalent, but 49 sit in one module (kmap2, an unused case table) and 2 in lemmings3. 25 of the other results were tool errors on modules with arrays, not proven differences. Mutants that happen to be harmless are too rare and too clustered to serve as decoys. Decoys would have to be made on purpose.
+- Proposal for version 4, for Cowork's view (the spec route in R9.4 stays Sara's choice).
+  1. Keep each changed constant in the original's style (underscores, leading zeros, digit count, letter case), and close the lint gaps the code review listed (a case left with only its default, identical case arms, x and ~x in one product, a repeated comparison in a ?: chain, a gap in a value table among sibling lines, a slice or concatenation of the wrong width).
+  2. Decoys made on purpose. Edits that keep behaviour but leave the marks the rules look for (removed redundant parentheses that mix & and |, a shadowed duplicate case item, +0 or *1, a constant written without its underscores or in the other letter case, a double negation). Each is proven equivalent by Yosys before use, and rejected if Yosys cannot prove it. Every design gets 1 to 3 decoys shared by both cases of the pair, and the testbench-side case gets one more decoy in the block that carries the fault in its twin, so both cases show the same number of marks in the same blocks.
+  3. The held-out hunter set is built from a different implementation pool (the Gemini rewrites) as well as the same pool, so a rule cannot pass by knowing the clean texts. The pre-registration would name which set the bar applies to before any hunting.
+  4. Each fault is tagged with whether it changes a value the spec states outright, so either of Cowork's R9.4 options can be applied once Sara decides.

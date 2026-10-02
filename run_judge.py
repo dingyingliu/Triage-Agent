@@ -138,12 +138,16 @@ def main():
         ap.error("composed mode needs --slots with the pre-registered judged models")
     if a.kind == "composed" and any(s.startswith("claude") for s in a.slots.split(",")):
         ap.error("the Claude models are not judged on the composed cases (Claude Sonnet 5.5 wrote the modules)")
-    if a.max_tokens or a.kind == "composed":
+    # a retry on composed cases (any --cases-dir other than the pilot's) follows the composed settings (Cowork R9.6)
+    composed = a.kind == "composed" or (a.kind == "retry" and a.cases_dir != "cases")
+    if a.kind == "retry" and composed and any(s.startswith("claude") for s, _ in json.load(open(a.cases[0]))):
+        ap.error("the Claude models are not judged on the composed cases (Claude Sonnet 5.5 wrote the modules)")
+    if a.max_tokens or composed:
         CFG["max_tokens"] = a.max_tokens or 6000  # composed: the answer limit in prereg_composed.md
     models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]
     cases = [r["case_id"] for r in csv.DictReader(open(f"{CASES_DIR}/index.csv"))] if a.cases == ["all"] else a.cases
     budget = a.budget or CFG["budget_usd"]["testing" if a.kind == "smoke" else "full_run"]
-    if a.kind in ("wording_tb", "composed"):  # settings pinned to the main run; wording_tb also uses the variant prompt
+    if a.kind == "wording_tb" or composed:  # settings pinned to the main run; wording_tb also uses the variant prompt
         if a.kind == "wording_tb":
             build_messages = judge_prompt.messages_tb_wording
         for f in glob.glob("results/full_*/*.jsonl"):

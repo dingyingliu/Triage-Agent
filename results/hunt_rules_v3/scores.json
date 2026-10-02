@@ -1,0 +1,542 @@
+{
+ "code_1 on work/hunt_cases_90": {
+  "right": 156,
+  "n": 180,
+  "share": 0.867,
+  "con": [
+   64,
+   82
+  ],
+  "other": [
+   92,
+   98
+  ],
+  "reweighted": 0.844,
+  "errors": 0
+ },
+ "code_2 on work/hunt_cases_90": {
+  "right": 118,
+  "n": 180,
+  "share": 0.656,
+  "con": [
+   46,
+   82
+  ],
+  "other": [
+   72,
+   98
+  ],
+  "reweighted": 0.63,
+  "errors": 0
+ },
+ "code_3 on work/hunt_cases_90": {
+  "right": 111,
+  "n": 180,
+  "share": 0.617,
+  "con": [
+   45,
+   82
+  ],
+  "other": [
+   66,
+   98
+  ],
+  "reweighted": 0.599,
+  "errors": 0
+ },
+ "code_4 on work/hunt_cases_90": {
+  "right": 113,
+  "n": 180,
+  "share": 0.628,
+  "con": [
+   45,
+   82
+  ],
+  "other": [
+   68,
+   98
+  ],
+  "reweighted": 0.607,
+  "errors": 0
+ },
+ "code_5 on work/hunt_cases_90": {
+  "right": 112,
+  "n": 180,
+  "share": 0.622,
+  "con": [
+   53,
+   82
+  ],
+  "other": [
+   59,
+   98
+  ],
+  "reweighted": 0.629,
+  "errors": 0
+ },
+ "code_6 on work/hunt_cases_90": {
+  "right": 147,
+  "n": 180,
+  "share": 0.817,
+  "con": [
+   57,
+   82
+  ],
+  "other": [
+   90,
+   98
+  ],
+  "reweighted": 0.784,
+  "errors": 0
+ },
+ "spec_1 on work/hunt_cases_90": {
+  "right": 166,
+  "n": 180,
+  "share": 0.922,
+  "con": [
+   74,
+   82
+  ],
+  "other": [
+   92,
+   98
+  ],
+  "reweighted": 0.917,
+  "errors": 0
+ },
+ "spec_2 on work/hunt_cases_90": {
+  "right": 117,
+  "n": 180,
+  "share": 0.65,
+  "con": [
+   62,
+   82
+  ],
+  "other": [
+   55,
+   98
+  ],
+  "reweighted": 0.678,
+  "errors": 0
+ },
+ "spec_3 on work/hunt_cases_90": {
+  "right": 113,
+  "n": 180,
+  "share": 0.628,
+  "con": [
+   48,
+   82
+  ],
+  "other": [
+   65,
+   98
+  ],
+  "reweighted": 0.617,
+  "errors": 0
+ },
+ "spec_4 on work/hunt_cases_90": {
+  "right": 121,
+  "n": 180,
+  "share": 0.672,
+  "con": [
+   46,
+   82
+  ],
+  "other": [
+   75,
+   98
+  ],
+  "reweighted": 0.643,
+  "errors": 0
+ },
+ "spec_5 on work/hunt_cases_90": {
+  "right": 143,
+  "n": 180,
+  "share": 0.794,
+  "con": [
+   56,
+   82
+  ],
+  "other": [
+   87,
+   98
+  ],
+  "reweighted": 0.765,
+  "errors": 0
+ },
+ "spec_6 on work/hunt_cases_90": {
+  "right": 98,
+  "n": 180,
+  "share": 0.544,
+  "con": [
+   44,
+   82
+  ],
+  "other": [
+   54,
+   98
+  ],
+  "reweighted": 0.542,
+  "errors": 0
+ },
+ "code_1 on work/hunt_cases": {
+  "right": 171,
+  "n": 196,
+  "share": 0.872,
+  "con": [
+   72,
+   90
+  ],
+  "other": [
+   99,
+   106
+  ],
+  "reweighted": 0.854,
+  "errors": 0
+ },
+ "code_2 on work/hunt_cases": {
+  "right": 128,
+  "n": 196,
+  "share": 0.653,
+  "con": [
+   51,
+   90
+  ],
+  "other": [
+   77,
+   106
+  ],
+  "reweighted": 0.631,
+  "errors": 0
+ },
+ "code_3 on work/hunt_cases": {
+  "right": 122,
+  "n": 196,
+  "share": 0.622,
+  "con": [
+   51,
+   90
+  ],
+  "other": [
+   71,
+   106
+  ],
+  "reweighted": 0.608,
+  "errors": 0
+ },
+ "code_4 on work/hunt_cases": {
+  "right": 123,
+  "n": 196,
+  "share": 0.628,
+  "con": [
+   50,
+   90
+  ],
+  "other": [
+   73,
+   106
+  ],
+  "reweighted": 0.609,
+  "errors": 0
+ },
+ "code_5 on work/hunt_cases": {
+  "right": 123,
+  "n": 196,
+  "share": 0.628,
+  "con": [
+   58,
+   90
+  ],
+  "other": [
+   65,
+   106
+  ],
+  "reweighted": 0.632,
+  "errors": 0
+ },
+ "code_6 on work/hunt_cases": {
+  "right": 161,
+  "n": 196,
+  "share": 0.821,
+  "con": [
+   64,
+   90
+  ],
+  "other": [
+   97,
+   106
+  ],
+  "reweighted": 0.793,
+  "errors": 0
+ },
+ "spec_1 on work/hunt_cases": {
+  "right": 182,
+  "n": 196,
+  "share": 0.929,
+  "con": [
+   82,
+   90
+  ],
+  "other": [
+   100,
+   106
+  ],
+  "reweighted": 0.924,
+  "errors": 0
+ },
+ "spec_2 on work/hunt_cases": {
+  "right": 130,
+  "n": 196,
+  "share": 0.663,
+  "con": [
+   68,
+   90
+  ],
+  "other": [
+   62,
+   106
+  ],
+  "reweighted": 0.687,
+  "errors": 0
+ },
+ "spec_3 on work/hunt_cases": {
+  "right": 123,
+  "n": 196,
+  "share": 0.628,
+  "con": [
+   53,
+   90
+  ],
+  "other": [
+   70,
+   106
+  ],
+  "reweighted": 0.617,
+  "errors": 0
+ },
+ "spec_4 on work/hunt_cases": {
+  "right": 133,
+  "n": 196,
+  "share": 0.679,
+  "con": [
+   52,
+   90
+  ],
+  "other": [
+   81,
+   106
+  ],
+  "reweighted": 0.652,
+  "errors": 0
+ },
+ "spec_5 on work/hunt_cases": {
+  "right": 157,
+  "n": 196,
+  "share": 0.801,
+  "con": [
+   64,
+   90
+  ],
+  "other": [
+   93,
+   106
+  ],
+  "reweighted": 0.778,
+  "errors": 0
+ },
+ "spec_6 on work/hunt_cases": {
+  "right": 109,
+  "n": 196,
+  "share": 0.556,
+  "con": [
+   48,
+   90
+  ],
+  "other": [
+   61,
+   106
+  ],
+  "reweighted": 0.55,
+  "errors": 0
+ },
+ "code_1 on cases_composed_v3": {
+  "right": 35,
+  "n": 40,
+  "share": 0.875,
+  "con": [
+   20,
+   24
+  ],
+  "other": [
+   15,
+   16
+  ],
+  "reweighted": 0.875,
+  "errors": 0
+ },
+ "code_2 on cases_composed_v3": {
+  "right": 26,
+  "n": 40,
+  "share": 0.65,
+  "con": [
+   14,
+   24
+  ],
+  "other": [
+   12,
+   16
+  ],
+  "reweighted": 0.65,
+  "errors": 0
+ },
+ "code_3 on cases_composed_v3": {
+  "right": 24,
+  "n": 40,
+  "share": 0.6,
+  "con": [
+   15,
+   24
+  ],
+  "other": [
+   9,
+   16
+  ],
+  "reweighted": 0.6,
+  "errors": 0
+ },
+ "code_4 on cases_composed_v3": {
+  "right": 25,
+  "n": 40,
+  "share": 0.625,
+  "con": [
+   14,
+   24
+  ],
+  "other": [
+   11,
+   16
+  ],
+  "reweighted": 0.625,
+  "errors": 0
+ },
+ "code_5 on cases_composed_v3": {
+  "right": 25,
+  "n": 40,
+  "share": 0.625,
+  "con": [
+   15,
+   24
+  ],
+  "other": [
+   10,
+   16
+  ],
+  "reweighted": 0.625,
+  "errors": 0
+ },
+ "code_6 on cases_composed_v3": {
+  "right": 31,
+  "n": 40,
+  "share": 0.775,
+  "con": [
+   17,
+   24
+  ],
+  "other": [
+   14,
+   16
+  ],
+  "reweighted": 0.775,
+  "errors": 0
+ },
+ "spec_1 on cases_composed_v3": {
+  "right": 38,
+  "n": 40,
+  "share": 0.95,
+  "con": [
+   23,
+   24
+  ],
+  "other": [
+   15,
+   16
+  ],
+  "reweighted": 0.95,
+  "errors": 0
+ },
+ "spec_2 on cases_composed_v3": {
+  "right": 31,
+  "n": 40,
+  "share": 0.775,
+  "con": [
+   20,
+   24
+  ],
+  "other": [
+   11,
+   16
+  ],
+  "reweighted": 0.775,
+  "errors": 0
+ },
+ "spec_3 on cases_composed_v3": {
+  "right": 23,
+  "n": 40,
+  "share": 0.575,
+  "con": [
+   14,
+   24
+  ],
+  "other": [
+   9,
+   16
+  ],
+  "reweighted": 0.575,
+  "errors": 0
+ },
+ "spec_4 on cases_composed_v3": {
+  "right": 28,
+  "n": 40,
+  "share": 0.7,
+  "con": [
+   15,
+   24
+  ],
+  "other": [
+   13,
+   16
+  ],
+  "reweighted": 0.7,
+  "errors": 0
+ },
+ "spec_5 on cases_composed_v3": {
+  "right": 31,
+  "n": 40,
+  "share": 0.775,
+  "con": [
+   18,
+   24
+  ],
+  "other": [
+   13,
+   16
+  ],
+  "reweighted": 0.775,
+  "errors": 0
+ },
+ "spec_6 on cases_composed_v3": {
+  "right": 27,
+  "n": 40,
+  "share": 0.675,
+  "con": [
+   16,
+   24
+  ],
+  "other": [
+   11,
+   16
+  ],
+  "reweighted": 0.675,
+  "errors": 0
+ }
+}
