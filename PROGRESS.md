@@ -53,3 +53,12 @@
 - 10 models x 40 testbench-side cases, settings pinned to the main run; results/wording_tb_20261002_225507; compare_wording.py. Cost $0.93.
 - Testbench-side correct across the 10 models: 262 -> 343 of 400; invalid 22 -> 20. Design side not run yet.
 - Report: cowork_handoff/WORDING_CHECK.md (local only).
+
+## 2026-10-03, wording check on the design side (exploratory)
+- Sara approved the design-side control. Estimate $1.03, from each model's testbench-side wording cost scaled by its design-to-testbench cost ratio in the main run. Before the run the key had used $11.23 of its $25 limit, so $13.77 was left.
+- Same 10 models x 40 design-side cases with the variant prompt, reasoning settings pinned to the main run, $2 stop. Folder results/wording_tb_20261002_233127 (ran late on 2 October). 400 calls, $0.91, no provider errors.
+- compare_wording.py now scores either side, combines both sides and applies the prereg rules as an exploratory check. Run on the testbench-side folder alone, it reproduces the earlier comparison exactly.
+- Design side correct 363 -> 347 of 400, testbench side 262 -> 343, both sides 625 -> 690 of 800. Exploratory readings for these 10 models go from 7 Gap and 3 Unclear to 2 Easy (MiMo v2.6 Pro, Qwen 3.8 27B) and 8 Unclear. GPT-6 Luna only shifted (+7 testbench side, -8 design side).
+- Read cowork_handoff/cowork_additions_for_claude_code.md, Cowork's findings and plans. Its working rules and writing rules are saved to auto memory.
+- Report updated in cowork_handoff/WORDING_CHECK.md (local only).
+- Next. Sara decides on commit and push, and on the proposal for bigger designs.
