@@ -134,6 +134,10 @@ def main():
     a = ap.parse_args()
     global CASES_DIR, build_messages
     CASES_DIR = a.cases_dir
+    if a.kind == "composed" and not a.slots:  # the judged models must be named (prereg_composed.md amendment)
+        ap.error("composed mode needs --slots with the pre-registered judged models")
+    if a.kind == "composed" and any(s.startswith("claude") for s in a.slots.split(",")):
+        ap.error("the Claude models are not judged on the composed cases (Claude Sonnet 5.5 wrote the modules)")
     if a.max_tokens or a.kind == "composed":
         CFG["max_tokens"] = a.max_tokens or 6000  # composed: the answer limit in prereg_composed.md
     models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]

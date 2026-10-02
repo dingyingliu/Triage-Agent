@@ -185,3 +185,9 @@
 - R7.4, report changed constants against the rest. Taken up in the amendment and in analyze_composed.py (CON 12 against 8 others, per side). The report says the result speaks mostly to changed constants.
 - R7.5, a lost dollar sign. Taken up. The amount in the 19.00 UTC version 3 entry is restored to $0.07. Shell heredocs into PROGRESS.md are now quoted.
 - R7.6, hunter-set loosening count and a rule for rejected labels. Taken up in the amendment. 1 of the 100 hunter-only designs needed the loosened order. A rejected fault is replaced by the next valid fault of the same design, which is checked the same way.
+
+## 2026-10-02 20.20 UTC, Review 8 weighed
+- Review 8 (20.10 UTC, based on the 19.45 UTC entry) read at 20.12 UTC. Reviews read up to Review 8.
+- R8.1, scoring the bar on the 90 pairs that share no fault. Endorsed, nothing to do.
+- R8.2, score each rule on changed constants and on the rest, and reweighted to the real 12 against 8, with the 60% bar on the reweighted score too. Taken up before any rule was scored. score_rules.py reports all three, and a second dated amendment adds the check to the pre-registration. A rule that always answers "design" scores exactly 50% overall, in each group and reweighted, on both sets.
+- R8.3, make the judged-model list hard to miss. Taken up. run_judge.py now refuses composed mode without --slots or with a Claude model, and analyze_composed.py refuses results from any model outside the 16 named ones. Both guards tested without an API call.

@@ -63,3 +63,10 @@ Amendment, 2 October 2026, 19.40 UTC, before any judge call and before any hunte
   change). The bar applies to the other 90 pairs (180 cases), and scores on all 98 pairs are reported too.
 - Label checks. If a label checker rejects a fault, the next valid fault of the same design, in the builder's order,
   replaces it and is checked the same way.
+
+Amendment, 2 October 2026, 20.13 UTC, before any hunter rule was scored (Cowork Review 8).
+- Each rule is also scored separately on changed constants and on the other operators, and reweighted to the real
+  set's mix (12 changed constants against 8 others). The 60% bar applies to the reweighted score as well as to the
+  plain score on the 90 held-out pairs.
+- run_judge.py refuses composed mode without --slots or with a Claude model, and analyze_composed.py accepts only the
+  16 named models.

@@ -7,6 +7,9 @@ import csv, glob, json, math, statistics, sys, collections
 from run_judge import parse
 
 CASES = "cases_composed_v3"
+JUDGED = {"grok-4.7", "gemini-3.1-pro", "gpt-6-astra", "gpt-6.1-sol", "kimi-k3", "gemini-3.8-flash", "glm-5.3", "mimo-v2.6-pro",
+          "qwen3.8-27b", "minimax-m3", "kimi-k2.6", "gpt-6-luna", "qwen3.8-flash", "deepseek-v4.1-flash", "glm-5.3-flash",
+          "deepseek-v4-pro"}  # prereg_composed.md amendment, 2 October 2026
 idx = {r["case_id"]: r for r in csv.DictReader(open(f"{CASES}/index.csv"))}
 pilot = {r["slot"]: r for r in csv.DictReader(open("results/summary.csv"))}
 runs = [a for a in sys.argv[1:] if "retry" not in a]
@@ -43,6 +46,7 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
     R = [json.loads(l) for l in open(f, encoding="utf-8")]
     R = [retry.get((r["slot"], r["case_id"]), r) for r in R]
     slot = R[0]["slot"]
+    assert slot in JUDGED, f"{slot} is not a pre-registered judged model"
     assert len({r["case_id"] for r in R}) == len(R) == len(idx), (slot, len(R))
     limits = {(r.get("settings") or {}).get("max_tokens") for r in R if r.get("settings")}
     assert limits == {6000}, (slot, limits)  # the pre-registered answer limit
