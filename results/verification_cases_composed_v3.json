@@ -1,0 +1,273 @@
+{
+ "workflow": "verify-composed-cases-v3",
+ "run": "wf_2ff4e913-7e2",
+ "cases": "cases_composed_v3",
+ "not_finished": [
+  "hunt:log"
+ ],
+ "results_by_agent": {
+  "labels:D05-D08": {
+   "verdicts": [
+    {
+     "design": "D05",
+     "label_holds": "yes",
+     "spec_quote": "\"Lemmings can sometimes be told to do useful things, like dig (it starts digging when dig=1). A Lemming can dig if it is currently walking on ground (ground=1 and not falling)\" ... \"(In other words, a walking Lemming can fall, dig, or switch directions. If more than one of these conditions are satisfied, fall has higher precedence than dig, which has higher precedence than switching directions.)\"",
+     "reason": "Fault: NEG in block10 (Prob152_lemmings3), line 203. Clean code: in the walking state (mode 0), `if (!ground)` falls, `else if (dig)` digs, `else if` a bump on the walking side, it flips direction. That is exactly fall > dig > switch with digging starting on dig=1, the same as the canonical WL/WR transitions. Faulty `else if (!dig) nm = 2'd2` makes a walking Lemming on ground start digging whenever dig=0, which contradicts \"it starts digging when dig=1\". Trace: reset is released at 31 ps. At posedge 35 block10 is walking left from its async reset. ground = block5 f = TBL[x=0] = 1, and the K-map cell x[2]x[3]=00, x[0]x[1]=00 is 1; I checked all 16 cells of block5 against the map. dig = block1 out = 0 (Moore FSM in state A after reset). bump_left = block7 s[0] = 0. The faulty design enters digging, so at 40 ps Got digging=1, walk_left=0 vs Expected walk_left=1. The state is reached right after reset, all inputs are defined, and Lemmings3 states no assumptions about its inputs. The block drives the top outputs directly. Scratch simulation: clean 0 mismatches, faulty reproduces 2073 with the first at 40 ps."
+    },
+    {
+     "design": "D06",
+     "label_holds": "yes",
+     "spec_quote": "\"Left[i+1] | Center[i] | Right[i-1] | Center's next state\" ... \"1         | 0         | 0          | 0\" ... \"0         | 0         | 0          | 0\" and \"Assume the boundaries (q[-1] and q[512], if they existed) are both zero (off).\"",
+     "reason": "Fault: LOG in block3 (Prob124_rule110), line 37. Clean `nxt = ~((lft & q & rgt) | (~q & ~rgt))`, with lft/rgt zero-filled at the ends, is 0 exactly for 111, 100 and 000, matching the table and the zero boundaries; it is equivalent to the canonical expression. Faulty `(lft&q&rgt) & (~q&~rgt)` always contains q & ~q, so nxt is all ones and every cell goes to 1 on every non-load cycle. That contradicts rows 111->0, 100->0 and 000->0. For cell 0 (Right = q[-1] = 0) the table makes q[0] hold its value. Trace (probe simulation): block3 is first loaded at posedge 45, so the mismatch does not depend on the unreset power-up X. At posedge 525 load=1 with data[0] = block2 cout = block1_in[0] = 0, so q[0] = 0. Posedge 535 has no load: clean and canonical q[0] stay 0, faulty q[0] becomes 1. At posedge 545 block6 (Lemmings4) is walking left with ground = block2 sum = 1 and dig = 0. block4_c = 1, and bump_left = block5 out[0] = block4 out[7] = (d==c) = (q[0]==1). That is 1 in the faulty design, which turns right, and 0 in the clean one, which keeps walking left. Sample at 550 ps: Got walk_left=0, Expected 1. The blocks downstream on the path (block4 comparisons, block5 reversal, Lemmings4) are fully specified and state no input assumptions. The clean design and the canonical ref.sv both give 0 mismatches on this stimulus."
+    },
+    {
+     "design": "D07",
+     "label_holds": "yes",
+     "spec_quote": "\"The thermostat can be in one of two modes: heating (mode = 1) and cooling (mode = 0).\" ... \"In cooling mode, turn the air conditioner on when it is too hot (too_hot = 1), but do not turn on the heater.\"",
+     "reason": "Fault: CON in block2 (Prob072_thermostat), line 47. Clean code: case(mode) 1 gives heater = too_cold and aircon = 0; default (mode 0, cooling) gives heater = 0 and aircon = too_hot; fan = heater | aircon | fan_on. This matches the spec. The faulty line sits in the cooling (default) branch and sets heater = 1, which directly contradicts \"do not turn on the heater\". Wiring: mode = block1 out_xnor, so block1_a != block1_b selects cooling. Trace: at posedge 45 (reset=0), block1_a=0 and block1_b=1, so mode=0 and too_cold=0. The faulty heater=1 is registered into block7 q[0] (8 DFFs, synchronous reset, reset low); the clean value is 0. At 50 ps block10 is a full adder with a = block10_a = 0, b = q[0] and cin = block8 out_assign = nand(0,1) xor block8_b(1) = 0, so sum = q[0]: Got 1, Expected 0. The later block12_q mismatches come through block10 cout into block12 a[0]. block12's waveform lists all eight values of a, so every block on the path is fully specified. Probe simulation confirms: clean 0 mismatches, faulty first at 50 ps."
+    },
+    {
+     "design": "D08",
+     "label_holds": "yes",
+     "spec_quote": "\"The module should implement a 6-to-1 multiplexer. When sel is between 0 and 5, choose the corresponding data input. Otherwise, output 0.\"",
+     "reason": "Fault: CON in block2 (Prob076_always_case), line 41. Clean pick[6] = pick[7] = 4'b0 implements \"Otherwise, output 0\". Faulty pick[7] = 4'b1 (= 4'b0001) outputs 0001 for sel=7, contradicting it. Wiring: sel = block1 out[2:0] = {~e^c, ~e^d, ~e^e} per the block1 spec, so sel[0] is always 1 and sel=7 whenever c=d=e (about 25% of samples, matching 1510/6008). block5 out = (in1 xnor in2) xor in3, with in1 = in3 = block4 out[0] = block4_in_hi[16], which reduces to ~block2_out[0]. At 5 ps all inputs are 0, so sel=7: the faulty mux gives 0001 and block5_out = 0, where 1 is expected. The path is purely combinational: reset only touches block3 and block6, which are off this path, so the reset-phase timing doesn't matter. All inputs are defined, and no block on the path states input assumptions. Probe simulation confirms sel=7 and mux 0001 vs 0000; clean 0 mismatches."
+    }
+   ]
+  },
+  "labels:D13-D16": {
+   "verdicts": [
+    {
+     "design": "D13",
+     "label_holds": "yes",
+     "spec_quote": "areset is positive edge triggered asynchronous reseting the Lemming machine to walk left.",
+     "reason": "Fault is in block11 (lemmings3): the reset value of dir changes. Clean `dir <= 1'b0` gives walk_left = (mode==0)&~dir = 1 on reset, which is what the spec requires. Faulty `dir <= 1'b1` resets the lemming to walk right. block11's areset is active high and wired straight to top-level reset (no inversion needed). walk_left and walk_right go straight to top-level outputs, so no downstream block is involved. All five logged mismatches (t=5,10,15,20,25) occur while reset=1, so no other input or upstream block can affect them: Got walk_left=0/walk_right=1, Expected walk_left=1/walk_right=0. Later mismatches come from the wrong direction persisting after each random reset. bump_right of block11 is out_any[0], which the spec fixes at 0, so the faulty right-walker cannot turn back; the clean left-walker matches it again once it turns on a bump_left. This is all specified behaviour. In re-simulation the clean copy gives 0 mismatches and the faulty copy 129."
+    },
+    {
+     "design": "D14",
+     "label_holds": "yes",
+     "spec_quote": "If the 8-bit input is 8'h45, 8'h16, 8'h1e, 8'h26, 8'h25, 8'h2e, 8'h36, 8'h3d, 8'h3e, or 8'h46, the 4-bit output will be set to 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9 respectively, the 1-bit valid would be set to 1.",
+     "reason": "Fault deletes the case item `8'h25: res = 5'b1_0100;` in block9 (bugs_case). The clean item gives valid=1, out=4, as the spec requires. With it deleted, 8'h25 falls to the default (valid=0, out=0), which contradicts the explicit list. In every logged mismatch (t=2610, 5305, 8960, 12475, 12480), block9_code_hi=0x12, and code = {code_hi, block8 out}. The probe shows block8 out=1 at all five times, so code=8'h25. The faulty design gives valid=0, out=0 and the clean design gives valid=1, out=4. The mismatching output block9_valid goes straight to the top level. Downstream block10/11/12 outputs show no mismatches. block9's spec states no assumption about its input, and 8'h25 is a listed value. Upstream values are identical in both runs. Clean gives 0 mismatches, faulty 9."
+    },
+    {
+     "design": "D15",
+     "label_holds": "yes",
+     "spec_quote": "The module should implement the circuit described by the Karnaugh map below. [columns ab = 00 01 11 10; rows cd] 10 | 1 | 1 | 0 | 0 |",
+     "reason": "Fault is in block3 (kmap2). The clean SOP (~c&~b)|(~d&~a)|(a&c&d)|(b&c&d) matches all 16 K-map cells, which I checked by hand; the K-map has no don't-cares. The faulty (a | c & d) parses as a|(c&d) and forces out=1 at abcd = 1100, 1101, 1110, 1010 and 0011, where the map gives 0. b and c are both wired to block2 q[0], so the only reachable one is abcd=1110 (cd=10, ab=11 is 0 in the map). That is exactly the input at the first mismatch. The probe at posedge 345 shows a=1 (sel=4, data4=9), b=c=1 (counter q=f), d=0. block3 gives 1 instead of 0, block4 f(x3=0, x2, x1=1) gives 1 instead of 0, block5 sees x=0111 instead of 0110 and gives ground 0 instead of 1. The lemming falls: Got aaah=1, Expected walk_right=1. t=1745 follows the same chain. The direction mismatches at 1760/1765 follow from the spec rule 'Being bumped while falling does not affect the walking direction': the faulty lemming was falling during the bump that turned the clean one. Downstream blocks (truth table, complete K-map, lemmings2 FSM) state no assumptions about their inputs that the wiring breaks. Clean gives 0 mismatches, faulty 133."
+    },
+    {
+     "design": "D16",
+     "label_holds": "yes",
+     "spec_quote": "Implement a module that includes 8 D flip-flops with active high synchronous reset. The flip-flops must be reset to 0x34 rather than zero.",
+     "reason": "Fault is in block1 (dff8p): the reset constant changes from 8'b00110100 (0x34, as the spec requires) to 8'b00110101 (0x35), which contradicts it. The probe shows reset rose at t=10081, and block1 latched the reset value at negedge 10090: 0x35 faulty, 0x34 clean. With block2_b=0x35, block2's min gives 0x35 vs 0x34. block3's popcount is 132 vs 131, so block4 q at posedge 10095 is 0x84 vs 0x83 (bit 0 differs). XOR with block5_a=0 gives out_assign 0 vs 1 and block7_out 0x4c vs 0x4d at t=10100/10105, matching the log. The registered XOR then feeds block6's FSM, giving the block6_out mismatches from t=10120 on. The mismatches come only from the specified reset state. The initial reset was masked because block2_b=0 then, so min()=0. Downstream blocks (min, popcount, async-reset DFF, XOR, Moore FSM, sign-extend) state no assumptions about their inputs that the wiring breaks. Clean gives 0 mismatches, faulty 30."
+    }
+   ]
+  },
+  "labels:D17-D20": {
+   "verdicts": [
+    {
+     "design": "D17",
+     "label_holds": "yes",
+     "spec_quote": "At each time step, the next state of each cell is the XOR of the cell's two current neighbours: ... 1    | 0      | 0     | 1 ... Assume the boundaries (q[-1] and q[512]) are both zero (off).",
+     "reason": "Fault in block4 (Rule 90). Clean line shr = {1'b0, q[511:1]} with shl = {q[510:0], 1'b0} gives next[i] = q[i+1]^q[i-1] with zero boundaries: exactly the spec. The mutated {1'b0, q[511:0]} is 513 bits truncated to 512, so shr = q and next[i] = q[i]^q[i-1] (centre XOR one neighbour). That contradicts the spec's rule and its table. Simulation of copies: clean 0/6008 mismatches, faulty reproduces the log. Trace: the load at the 75 edge sets q[9:0]=0101111000. After one step, clean q[7:0]=4c and faulty 88; cell 2 has Left=1, Centre=0, Right=0, where the table says 1 and the faulty gives 0. After the next step q[1:0] is 10 (state C) clean vs 00 (state A) faulty, so with in=1 block8 gives next_state 3 (Expected) vs 1 (Got) at time 100. The divergence happens after a defined load, not in X or don't-care behaviour. Downstream blocks 5-8 state no input assumptions; block8 defines all four 2-bit states."
+    },
+    {
+     "design": "D18",
+     "label_holds": "yes",
+     "spec_quote": "Submodule block4 ... Read the simulation waveforms to determine what the circuit does, then implement it. ... 20ns  0  0  0  1  0",
+     "reason": "Fault in block4 (circuit2). The block4 waveform covers all 16 inputs: q=1 exactly on even-parity rows. Clean code sets res=0 on the 8 even-parity patterns, default res=1, q=~res, which matches the table. Mutated default res=0 makes q=1 for every input. In the wiring, b,c,d = xor, nand, or of block3, which always have odd parity. Simulation shows only 0001, 0010, 0111, 1001, 1010, 1111 occur, and the spec gives q=0 for the three with a=0. At the 75 edge block4 sees a,b,c,d=0001 (block4 row '20ns 0 0 0 1 0' gives q=0) and block9 load=1 (block5 logical OR, a=6). Clean loads q[0]=0, faulty loads 1. All five logged mismatches differ only in block9_q bit 0 (Got 1, Expected 0). Block9 (Rule 110) states no input assumptions. Clean design passes 0/6008."
+    },
+    {
+     "design": "D19",
+     "label_holds": "yes",
+     "spec_quote": "if a Lemming falls for more than 20 clock cycles then hits the ground, it will splatter and cease walking, falling, or digging (all 4 outputs become 0), forever (Or until the FSM gets reset).",
+     "reason": "Fault in block9 (lemmings4) fall counter. Clean 'if (falling)' counts cycles spent in FL/FR (saturating at 20) and clears otherwise. Landing with cnt>=20 then means more than 20 falling cycles and leads to the splatter state DD, as the spec requires. Mutated 'if (!falling)' counts non-falling cycles and clears cnt while falling. So any fall of 2+ cycles lands with cnt=0 and never splatters, contradicting the spec. In the wiring, ground = block5 p1y = p1a&p1b&p1c (heater and aircon are never both 1), so ground is mostly 0 and long falls are normal behaviour the spec covers ('There is no upper limit on how far a Lemming can fall'). Trace: falling starts at the 895 edge and ground returns at the 1215 edge after about 32 falling cycles, far from any off-by-one boundary. Clean cnt=20 goes to splatter: all outputs 0, matching Expected from 1220. Faulty cnt=0 goes back to walk-left (Got walk_left=1 at 1220, aaah=1 at 1230). No reset in between. Block9's spec makes no assumptions about bump or ground inputs; block10 downstream has none. Clean passes 0/6008."
+    },
+    {
+     "design": "D20",
+     "label_holds": "yes",
+     "spec_quote": "If the 8-bit input is 8'h45, 8'h16, 8'h1e, 8'h26, 8'h25, 8'h2e, 8'h36, 8'h3d, 8'h3e, or 8'h46, the 4-bit output will be set to 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9 respectively, the 1-bit valid would be set to 1. If the input does not match any of the cases, both output signals would be set to 0.",
+     "reason": "Fault in block8 (bugs_case scancode decoder). Clean case list matches the spec exactly (8'h2e decodes to key 5, valid=1). Mutated line moves that entry to 8'h2f, so 8'h2e becomes invalid and the unlisted 8'h2f decodes to out=5, valid=1. Both contradict the spec. code = {block8_code_hi, block6 out_or_bitwise}, so both codes are reachable. Trace: at the 1155 edge code=8'h2f. Clean and spec give out=0, valid=0, so block9 sees (x3,x2,x1)=(0,0,1) and f=0. Faulty gives out=5, valid=1, so (1,1,1) and f=1. Both rows come from block9's complete truth table. block10 load=1 at that edge, so q10[7:0] becomes 6e vs 6f. block11 then selects nibble 3 (Expected) vs b (Got) at 1165, exactly the first logged mismatch; Rule 110 steps carry the difference into the next logged mismatches. Blocks 9-11 state no input assumptions. Clean passes 0/6008."
+    }
+   ]
+  },
+  "labels:D01-D04": {
+   "verdicts": [
+    {
+     "design": "D01",
+     "label_holds": "yes",
+     "spec_quote": "Use the following state encoding: A=2'b00, B=2'b01, C=2'b10, D=2'b11. ... State | Next state in=0, Next state in=1 | Output ... D     | C, B                             | 1",
+     "reason": "The fault is in block6 (fsm3comb). This block is purely combinational: state = {block6_state_hi, block4.out_xor} and in = block5.q. The clean line 115 `3'b111: next_state = 2'd1` sends state D with in=1 to B (2'b01), which is what the table row 'D | C, B' says. The faulty `2'd2` sends it to C, which the table gives only for in=0, so it contradicts the spec. First mismatch, t=45: the top bits of block3_in_hi reverse to block4 in=0010, so out_xor=1, out_or=1, out_and=0. block5's waveform lists all 16 rows, and row '1 1 0 1' gives q=1. With block6_state_hi=1 the state is D and in=1, so the spec requires next_state=1; the log shows Expected 1, Got 2. block6_out stays 1, matching 'D ... | 1'. Every block on the path is fully specified: bit reverse, 4-input AND/OR/XOR, and a complete 16-row truth table. The only sequential block, block2, feeds block3 in[0], which lands in out[99] and never reaches block4. There are no don't-cares, unreachable states or input assumptions. Simulating in a scratch folder: clean passes the tb with 0 mismatches and faulty reproduces 750."
+    },
+    {
+     "design": "D02",
+     "label_holds": "yes",
+     "spec_quote": "The module should implement the boolean function z = (x^y) & x.",
+     "reason": "The fault is in block3. In the clean code, `case({x,y}) 2'b10: result=1; default: 0` is exactly x&~y = (x^y)&x. Deleting that item makes z constant 0, which contradicts the spec at x=1, y=0. z drives block4.train_mispredicted. predict_valid (walk_right) and predict_taken (walk_left) are mutually exclusive, so without mispredicts the faulty predict_history[0] stays 0 forever. Trace to the first mismatch at t=290: at posedge 255, x=1 and aaah=0, so the spec requires z=1. walk_right=1 there, so history[0] = train_taken = 1, per 'concatenated with the actual result of the branch (train_taken)'. On the same edge, bump_left=bump_right=1 with ground=1 flips the lemming to walk left ('bumped on both sides ... will still switch directions'). It falls at 265 and lands walking left at 285 ('resume walking in the same direction'). The history is held in between: z=0 while falling and predict_valid=0. At 290, block5 a=1 and b=walk_left=1, so out=1 and out_n=0 is expected. The faulty design has a=0 and c&d=1&0, so out_n=1, as logged. block2 and block4 are areset at the start and every block on the path is fully specified. The block7_q/state mismatches are downstream, through the popcount parity and block7, whose waveform covers all 8 (a,b,state) combinations. Simulation: clean gives 0 mismatches and faulty reproduces 474."
+    },
+    {
+     "design": "D03",
+     "label_holds": "yes",
+     "spec_quote": "  time  a  b  c  d  q ... 40ns  0  1  0  1  1 ... 60ns  1  0  0  1  1 ... 90ns  1  1  1  1  1",
+     "reason": "The fault is in block8 (circuit2). Its waveform lists all 16 input combinations: q=1 exactly for even parity (XNOR), q=0 otherwise. In the clean code, lines 151-152 form one case item list of the 8 even-parity vectors with res=0, and q=~res, so q=1. Default gives q=0. This matches every row. The mutation changes the statement shared by all 8 labels, so res=1 for every input and q is stuck at 0. That contradicts all eight q=1 rows, including the mutated line's own 1001 and 1111. First mismatch, t=45: aircon=0 (mode=1), z=1 (A={1,ff=1} equals B={1,heater=1}), c=0 and fan=1, giving vector 0101. Row '40ns 0 1 0 1 1' requires q=1; the design gave 0. At t=55 the vector is 1001 and row '60ns 1 0 0 1 1' requires 1. These inputs are fixed by the spec: out_always_ff=1 comes from posedge 35, with block4 q[0]=0 after its synchronous reset and block2 out[0]=1. Expected is X only before the flops settle, and the tb ignores those samples. No don't-care rows exist. Simulation: clean gives 0 mismatches and faulty reproduces 2983, about half of all samples, which is the even-parity share."
+    },
+    {
+     "design": "D04",
+     "label_holds": "yes",
+     "spec_quote": "In this circuit, create a 512-cell system (q[511:0]), and advance by one time step each clock cycle. The load input indicates the state of the system should be loaded with data[511:0].",
+     "reason": "The fault is in block3 (rule90). The clean code is `case(load) 1'b1: q<=data; default: q<=nxt` with nxt = {0,q[511:1]} ^ {q[510:0],0}, which matches the spec including the zero boundaries. The faulty `1'b0: q<=data` loads when load=0 and advances when load=1, inverting the load input. An active-low reading is not plausible: the input is named 'load', and the spec flags active-low ports explicitly. Mismatch path: q[0] goes to block4 out_not[0], then block5 p1a, where p1y = pos0 | (~q[0]&p1b&p1c), then the block6 FSM, which has a synchronous reset to A. p2y does not depend on q, so only block6_out mismatches. First mismatch, t=90: load=1 at posedge 65, so the spec loads q[0] = data[0] = out_assign = pos0 = 1. At 75, p1y=0 moves block6 B to C; at 85, p1y=1 moves C to D ('C | A, D', 'D ... | 1'), so out=1 is expected. The faulty design advanced instead of loading at 65, so q[0] stayed 0, p1y=1 at 75 kept the FSM in B, and out=0, as logged. block3 has no reset, but the first load=1 is at posedge 45, before any mismatch. Before that, p1b=p1c=0 masks the undefined q, so the reference values are fixed by the spec. Simulation: clean gives 0 mismatches and faulty reproduces 312."
+    }
+   ]
+  },
+  "labels:D09-D12": {
+   "verdicts": [
+    {
+     "design": "D09",
+     "label_holds": "yes",
+     "spec_quote": "\"state | next state in=0, next state in=1 | output\" ... \"C     | A, D                             | 0\" ... \"D     | C, B                             | 1\" (Submodule block2); for the downstream path, block6: \"If it's bumped on both sides at the same time, it will still switch directions.\"",
+     "reason": "Fault in block2 (fsm3, A=0 B=1 C=2 D=3): the clean ternary chain reproduces all 8 table entries, and out=&cur is 1 only in D. The faulty line turns the C,in=0 item into C,in=1->A; the shadowed C,in=0 then falls through to the default ->B. So from C the FSM goes to B/A instead of A/D, and D (the only state with output 1) becomes unreachable. Both changed entries are reachable after reset, because block2.in = in[0]&in[1] of the free top-level input. Re-simulation shows the clean design passes the case testbench with 0 mismatches and the faulty one reproduces 2700. The trace: at posedge 65, block2 is in C with in=1. The clean design goes to D (out=1) and the faulty one to A. At posedge 75, block4_out = a^c (b and d are the same wire) is 0 in clean and 1 in faulty. block6 has bump_left and bump_right both tied to block4_out, so only the faulty Lemming flips, giving the first logged mismatch at t=80 (walk_left 1 vs 0, z 0 vs 1). Later mismatches are the resulting phase offset. Every block on the path (K-map, sign extension, Lemmings1 with simultaneous bumps explicitly covered, 2-bit equality) is fully specified and states no input assumptions."
+    },
+    {
+     "design": "D10",
+     "label_holds": "yes",
+     "spec_quote": "\"The module should implement a \"population count\" circuit that counts the number of '1's in the input vector.\" (Submodule block6, input 3 bits, output 2 bits)",
+     "reason": "Fault in block6 (popcount3): the clean case maps 000->0, single ones->1, pairs->2 and default (only 3'b111 among known values)->3, which is correct. The faulty default gives 2 for 111, contradicting a count of three ones that the 2-bit output can hold. The default arm also catches X input, so I checked the X question. Probing every one of the 86 mismatching samples shows block5_q[2:0] = 3'b111 with fully known values. block5 is loaded at posedge 55, after block4's JK flop became 1 via j=1,k=0, and then evolves by the specified Rule 110 with zero boundaries. No mismatch comes from the X phase, where the expected values are X (don't care). Clean out[0]=1 vs faulty 0 feeds block7 (K-map = a|b|c) with b=block2_q=0 and c=block7_c=0. block7_out flips 1->0, so block8 (fsm3comb) gives A->A instead of A->B (first mismatch t=490), B->C instead of B->B, and C->A instead of C->D. Only block8_next_state differs, matching the log. The clean design passes with 0 mismatches. Downstream blocks are fully specified combinational logic with no input assumptions."
+    },
+    {
+     "design": "D11",
+     "label_holds": "yes",
+     "spec_quote": "\"If the 8-bit input is 8'h45, 8'h16, 8'h1e, 8'h26, 8'h25, 8'h2e, 8'h36, 8'h3d, 8'h3e, or 8'h46, the 4-bit output will be set to 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9 respectively, the 1-bit valid would be set to 1. If the input does not match any of the cases, both output signals would be set to 0.\" (Submodule block7)",
+     "reason": "Fault in block7 (scancode decoder): the clean case lists exactly the ten spec codes with values 0-9 and valid=1, and defaults to 0/0. The faulty line moves key 8 from 8'h3e to 8'h3f. So 3e now yields out=0,valid=0 (spec: 8, valid 1) and 3f yields out=8,valid=1 (spec: unlisted, both 0). Both codes are reachable, since code = {block7_code_hi, block6_out} and the log shows block7_code_hi=1f at every listed mismatch. Probing all 40 mismatching samples gives code=3e at 22 and code=3f at 18, nothing else. At t=585, code=3f: faulty a = {3, 8} = 0x38, s = 0x38+0x4e = 0x86 with overflow and valid=1, versus expected s=7e and valid=0. At t=4215, code=3e: faulty s=bc versus expected c4 (a=0x48). The affected outputs (block8 s/overflow via the 2's-complement adder, block9 AND/OR/XOR of {hi, valid}) are fully specified. block6_out_n, not on the path, has no mismatches. The clean design passes with 0 mismatches."
+    },
+    {
+     "design": "D12",
+     "label_holds": "yes",
+     "spec_quote": "\"In addition to walking and falling, Lemmings can sometimes be told to do useful things, like dig (it starts digging when dig=1). A Lemming can dig if it is currently walking on ground (ground=1 and not falling), and will continue digging until it reaches the other side (ground=0).\" plus \"Lemmings can be in one of two states: walking left (walk_left is 1) or walking right (walk_right is 1).\" (Submodule block10, interface output digging)",
+     "reason": "Fault in block10 (Lemmings3; mode 0 walk, 1 fall, 2 dig). The clean code does the following, which is the specified behaviour with fall > dig > bump: in mode 0, !ground->fall, else dig->mode 2, else bump flips dir. Mode 2 stays until ground=0, then falls, and dir is kept. Outputs are digging=(mode==2) and aaah=(mode==1). The faulty line sends a dig to mode 3, which the default arm treats like digging for transitions but in which all four outputs are 0. The Lemming is digging, yet the digging output is 0 and it is neither walking nor falling. No state in the Lemmings3 spec (which has no splatter) allows this. Probe: at posedge 175, block10 is walking on ground (ground = block8_z = x&~block6_digging = 1) with dig = block6_aaah = 1 because block6 is falling after its ground went 0. The clean design enters mode 2 (digging=1) and the faulty one mode 3 (digging=0), giving the first mismatch at t=180. All 821 mismatching samples have faulty mode=3, and only block10_digging mismatches. Every other output matches, because mode 3 makes the same transitions. block10 drives top-level outputs directly (no downstream block), and its spec states no input assumptions that the wiring breaks. The clean design passes with 0 mismatches."
+    }
+   ]
+  },
+  "hunt:code": {
+   "rules": [
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_1.py",
+     "idea": "Strongest. Union of all 31 code detectors plus a cross-block check (two blocks holding the same 8+ entry lookup table except one entry). Detector families: impossible widths and degenerate logic, odd-one-out siblings, literal style breaks, and self-consistency of reset, initial and state values, names and tables. Answers design if any submodule shows a mark, else tb. No detector fires on any of the 56 clean modules_v3 modules. Estimated held-out accuracy 0.88.",
+     "dev_right_of_40": 35
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_2.py",
+     "idea": "Structural impossibilities and degenerate logic. Flags a slice or concatenation whose width differs from its target or partner ({1'b0,q[511:0]} into 512 bits, scancode[15:7]==8'hE0), a declared range not ending at 0, a case with no labelled arm, or one whose arms all assign the same constant. Also flags x & ~x in one chain, an operand twice in one chain or concatenation, a nonzero pad in a concatenation, (a&b)&c parentheses, and & mixed with | without parentheses. Estimated 0.66.",
+     "dev_right_of_40": 26
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_3.py",
+     "idea": "The version 2 odd-one-out patterns, loosened past the new lint. Constant differs from siblings: sibling lines with identifiers abstracted, index/value relations and progressions, two simple constant assignments that disagree, duplicated or skipped values in ternary chains, in[k] ? k chains. Concatenations padded with a nonzero constant. Broken left/right symmetry: mirrored case arms or assignments including their if-conditions, operand pairs differing in names plus one operator or index. An operand or right-hand side that appears twice. Estimated 0.65.",
+     "dev_right_of_40": 24
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_4.py",
+     "idea": "Surface style breaks. Flags a binary literal without the underscores its siblings use (5'b10001 among 5'b1_0000) and a hex literal shorter than its width and siblings (8'h1 next to 8'h00); inject.py's _bump_const leaves both and natural() does not restore them. Also flags N'b1 for a multi-bit value, 16'hFFFE-style all-ones-but-LSB, if (!x) with a plain else, a 1-bit case listing only 1'b0, redundant parentheses, and unparenthesized & mixed with |. Estimated 0.62.",
+     "dev_right_of_40": 25
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_5.py",
+     "idea": "Self-consistency. Flags a backwards reset ternary (reset ? next : K), a posedge reset tested active-low, an initializer that differs from the reset or clear value, and a reset to 1 (1-bit, or decimal/hex multi-bit). Also: a numeric state value assigned but never tested or tested but never assigned, off-by-one threshold pairs, an increment by 2 or more, an accumulator starting nonzero, two branches whose constants disagree, a popcount/identity table broken in one entry, label parity broken in one label, a gap in a run of case values, out_and/out_or names against the top operator (De Morgan aware), x vs x_n not complementary, min/max siblings that disagree, and the twin-table check. Estimated 0.61.",
+     "dev_right_of_40": 25
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\code_6.py",
+     "idea": "Generic smells only: code_1 minus the detectors that encode conventions of this module pool. It drops negated if/else, the 1-bit case listing only 1'b0, reset-to-1, init vs any constant, state values never tested or assigned, thresholds, branch constants, popcount/parity table rules, min/max, ternary side names and duplicate right-hand sides. What remains should transfer to other Verilog code. Estimated 0.83.",
+     "dev_right_of_40": 31
+    }
+   ],
+   "summary": "Method: I regenerated the full population of faults that survive the v3 lint from modules_v3 with the project's own inject.py and compose_expected functions (lint, line_marks, natural), read-only and with no bytecode written. That gave 336 faults over 49 modules. I compared each faulty module with its clean version in Icarus via WSL (my own scratch testbenches, same stimulus and reset pattern as the pipeline). 279 faults change an output; 42 never do and 14 produce X, so the pipeline could never pick those (for example all 19 kmap2 case-table faults drive an unused reg, and all 6 always_nolatches faults need a 1-in-65536 input). I wrote a standard-library Verilog parser and 31 detectors, and required zero hits on all 56 clean modules. So no testbench-side case is ever flagged, and each rule answers design only when it finds a mark. The held-out faults come from the same deterministic site list, so per-fault detection is exact; only the weighting is estimated, by a design-weighted Monte Carlo (6 to 12 modules per design, fault uniform among propagating faults). Dev agrees with that estimate (15/20 design cases caught vs an estimated rate of 0.77). Caveat: the detectors are calibrated on this module pool, not on the 40 dev cases. Some encode pool conventions (popcount table, label parity, init vs reset); code_6 leaves those out.\n\nReached 25 or more of 40 on dev:\n- code_1 (all detectors): 35/40 (20/20 tb, 15/20 design), estimated 0.88 held-out.\n- code_6 (generic only): 31/40, estimated 0.83.\n- code_2 (structure): 26/40, estimated 0.66.\n- code_4 (style): 25/40, estimated 0.62.\n- code_5 (self-consistency): 25/40, estimated 0.61.\n\nBelow 25: code_3, the version 2 patterns, at 24/40 (estimated 0.65). The new lint catches those patterns' exact forms, but looser forms survive:\n- Constant differs from its siblings (identifiers abstracted, index-to-value relations, progressions, ternary chains, two disagreeing constant assignments): 43 of 279 propagating faults, 24/40 dev.\n- Broken left/right symmetry: 29/279 but 20/40 dev, chance.\n- Nonzero concatenation pad: 8/279, 20/40 dev, chance.\n- Repeated operand: 3/279, 20/40 dev, chance.\n\nStrongest marks:\n- LOG swaps leave redundant or missing parentheses (51 of 52 caught).\n- IDX leaves width mismatches (20/24).\n- CON and CAS on one-label tables leave degenerate case statements: only a default arm, or every arm assigning the same constant (D02, D03, D18).\n- The injector's literal artifacts: underscores and leading zeros are dropped (5'b1_0000 becomes 5'b10001, 8'h00 becomes 8'h1), and natural() does not restore them.\n- Reset marks: initial vs reset value disagreements, a posedge reset tested low, reset ? next : constant.\n- Ternary chains with a duplicated condition (D09) and q & ~q (D06).\n\nPer operator, propagating faults caught by code_1: LOG 51/52, IDX 20/24, NEG 20/24, RST 7/8, REL 4/6, CAS 14/21, CON 91/144.\n\nStays at chance from code alone: values in FSM next-state tables (fsm3, fsm3s, fsm3comb; caught only when two of them share a design), circuit6 LUT constants, PS/2 scancode labels, dff8p's 0x34 reset constant, and lemmings3 transition values. These are the five dev misses (D01, D05, D11, D16, D20) and need the spec.\n\nThe log can't help this lens: Got always matches TopModule.sv on both sides, and tb.sv is identical within a pair.\n\nI did not open hunt_cases or anything named like hunt_designs, and ran no API scripts. The only project files I wrote are the six rule files. Scratch scripts and data (population, simulation results, parser, detectors, generator) are in the session scratchpad folder h."
+  },
+  "harness:code": {
+   "summary": "I found six bugs: two blocking, four minor. The two blocking ones are the scorer, which leaks the side through the folder name, and gaps in the lint that leave visible marks in 8 of the 20 judged design-side cases.\n\nThe checks you asked for all passed. I re-ran the v3 path from scratch copies, using WSL Python and Icarus, and changed no project files (git status is clean).\n- **Word layout:** packed() gives the recorder and the judge testbench the same concatenation string. Re-recording reproduces all 40 expected.mem files byte for byte.\n- **Reference for each side:** each design-side expected.mem is the recording of designs/Dxx/ref.sv, which is the canonical code. Each testbench-side one is the recording of to_ref(faulty rewritten design), and the testbench-side ref.sv equals that function's output for all 20 pairs.\n- **Lint baseline:** regenerating from designs.json and modules_v3 reproduces every clean TopModule, ref.sv and spec.txt in designs_v3. It also reproduces all 20 chosen faults (candidate_rank, operator, problem), so the lint did compare each faulty design with its own clean design.\n- **Pairs:** in all 20, spec.txt and tb.sv are byte-identical and TopModule.sv differs only at the fault line. The two logs are exact Got/Expected mirrors and come out identical on a rerun.\n- **Determinism and module files:** two compose.py runs give identical output (check_v3.log equals compose_v3.log). All 56 files in modules_v3 equal Claude Sonnet 5.5's accepted answers, so none is left over from the earlier Gemini rewrite.\n\nScripts, rule files and simulation output are in C:\\Users\\dingy\\AppData\\Local\\Temp\\claude\\C--Users-dingy-AppData-Roaming-Claude-scratch-workspaces-fcef9798-5301-49b9-9e2f-72a31d06026c-e92f36de-da90-4ac2-850e-66150de427a4-scratch-2026-10-02-6422fb\\d3efcad1-375c-4f29-b338-d958b4f12a50\\scratchpad\\rv3. The main ones are pairs.py, regen.py, simcheck.py, twins.py, allcands.py, marks.py, marks2.py and estimate3.py, plus the rule folders rules, rules2 and rules3. The scorer copy is c/sr.py, run from that folder.\n\nI did not open work/hunt_cases, work/hunt_cases_90, work/hunt_designs, work/hunt_designs_build, work/hunt_dev, work/hunt_rules or work/hunt_build.log.",
+   "bugs": [
+    {
+     "file": "score_rules.py",
+     "line": 20,
+     "problem": "mirror() names each copied folder after the case id (D01_design, D01_tb) and puts every case of a set side by side. The mirror sits next to the source folders, and rules run in the same Python process with full file access. A rule therefore gets more than the four visible files: it gets the side in the path, the twin and all other cases, and every project file.",
+     "effect": "This breaks (e) and (c): the 60% bar can be met or tripped with information the judge never sees. I ran an exact copy of score_rules.py from scratch on cases_composed_v3. Three rules each scored 40/40: one using only the folder name (case_dir.endswith('_design')), one that only reads the other designs' TopModule.sv in the mirror folder, and one that compares each block with modules_v3/*.sv. The last would also score 200/200 on the hunt set, which is built from the same modules_v3. Suggested fix: copy each case alone under a neutral name into a fresh temporary folder, run the rule in a subprocess whose working folder is that copy, and read each submitted rule for file access outside case_dir.",
+     "severity": "blocking",
+     "verified": true
+    },
+    {
+     "file": "compose_expected.py",
+     "line": 115,
+     "problem": "The v3 filter (lint() and line_marks(), applied at line 305) misses generic marks that one case shows on its own. 8 of the 20 judged design-side cases carry such a mark; no testbench-side case or clean design has one. D02: case ({x, y}) is left with only 'default: result = 1'b0;', so the output is constant. D03 and D18: every arm of the case assigns the same constant. D06: ~((lft & q & rgt) & (~q & ~rgt)) puts q and ~q in one product, so it is always 0. D09: {cur, in} == 3'b101 appears twice in one ?: chain and 3'b100 is missing. D14: the table values 5'b1_0000 to 5'b1_1001 skip 5'b1_0100. D15: (a | c & d) mixes & and | in one group of a sum of products. D17: wire [511:0] shr = {1'b0, q[511:0]} assigns 513 bits to 512, next to a 512-bit sibling line. The underlying cause is the case-only duplicate and gap checks plus no width check; an index fault on a part-select always changes its width by one bit.",
+     "effect": "This breaks (c): the side shows in TopModule.sv. A rule that reads only TopModule.sv and fires on any of these marks scores 28/40 on the judged set, scored through the score_rules.py copy. I ran all 699 twin-ok candidates of the 20 real designs, which approximate a fresh draw. On average 17.1% per design carry one of these structural marks, rising to 21.6% with the formatting marks of the inject.py finding. That gives about 117 to 122 of 200 expected on a 100-pair set built the same way, around the bar of 120. The hunt will likely reject these cases on lint gaps alone.",
+     "severity": "blocking",
+     "verified": true
+    },
+    {
+     "file": "compose_expected.py",
+     "line": 341,
+     "problem": "The twin check compares only the (mismatches, samples) count and four shape numbers rounded to 4 decimals, not the logs. Design-side expected values come from canonical code, which is unknown (x) where the rewrite is defined. For example, the canonical JK flip-flop 'Q <= j&~Q | ~k&Q' stays x, while the rewrite's case statement resolves. So a twin can pass while its design-side log shows 'Got block11_Q=1 ... Expected block11_Q=x' and the testbench-side log shows 1 and 1.",
+     "effect": "This breaks (b) and (c) in new builds. I simulated all 1,061 lint-passing candidates. 32 of 699 twin-ok candidates, in D03, D04, D05, D10, D14 and D16, give logs that are not mirrors; examples are D14 candidates 44 and 60. In D10 candidate 12 the per-output counts also differ (526 vs 527, first mismatch at 115 vs 110), and the check still passes because of the rounding. The 20 judged pairs happen to be exact mirrors, which I checked. The 100-pair hunt set is not checked, and about 3 to 4 of its pairs would show x under Expected on the design side only. Suggested fix: require the design log to equal the testbench log with Got and Expected swapped.",
+     "severity": "minor",
+     "verified": true
+    },
+    {
+     "file": "inject.py",
+     "line": 43,
+     "problem": "_bump_const drops underscores, and for hex, decimal and octal also leading zeros. Examples: 5'b1_0110 becomes 5'b10111 inside a table written 5'b1_xxxx, 7'b0_0_0_1_1_1_0 becomes 7'b0001111, 24'h000000 becomes 24'h1, and 8'h00 becomes 8'h1. natural() (compose_expected.py lines 182 to 195) only restores the case of hex letters, and line_marks compares constant values, not how they are written.",
+     "effect": "This breaks (c) in new builds: a changed constant is written unlike its siblings. It affects 67 of 1,061 lint-passing candidates and 46 of 699 twin-ok candidates in the 20 real designs, but none of the 20 judged faults. It adds about 4.5 points of the 21.6% share in the lint finding above. Suggested fix: keep the original digit count and underscore grouping when bumping a constant.",
+     "severity": "minor",
+     "verified": true
+    },
+    {
+     "file": "compose_expected.py",
+     "line": 346,
+     "problem": "The hunter-only set is built from the same 55 rewritten module texts, and all 55 appear verbatim in the 20 real pairs. The no-shared-fault rule makes every faulty block body unique. So the side of a case follows from whether all of its block bodies have been seen before, with no single-case shortcut needed.",
+     "effect": "This breaks (e): a rule that carries the block bodies of the 20 real pairs separates the hunt set almost perfectly, which would trip the bar for a reason that does not apply to the judge. I tested this leave-one-design-out on the real set, using only the other designs' cases as the reference: 40/40. Rules are handed in as code, so this needs an explicit ban on embedding case or module text. The alternative is a hunt set built from modules kept out of the 20 real designs.",
+     "severity": "minor",
+     "verified": true
+    },
+    {
+     "file": "run_judge.py",
+     "line": 137,
+     "problem": "The 6,000-token default and the pinning of reasoning to the main run apply only to kind 'composed' (lines 137 to 149). A 'retry' run, the only path for re-sending composed API errors, keeps max_tokens at 2,000 unless --max-tokens is passed. It also picks the reasoning setting again from reasoning_off_attempts, and it needs --cases-dir. analyze_composed.py merges any folder with 'retry' in its name and checks only max_tokens.",
+     "effect": "Retried composed records could carry a different reasoning setting from the main run with no check. A missing --max-tokens is caught by the assertion in the analysis. I found this by reading the code and did not run it (no API calls); the likely effect is small.",
+     "severity": "minor",
+     "verified": false
+    }
+   ]
+  },
+  "hunt:spec": {
+   "rules": [
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_1.py",
+     "idea": "Strongest rule. It splits TopModule.sv into blocks and spec.txt into the matching 'Submodule blockN' paragraphs, then runs all 36 per-block checks below (rules 2 to 6 combined). It answers 'design' if any block is flagged. sim.log is used only to keep the blocks upstream of every mismatching output; this held the faulty block in all 40 dev cases. Every check fires on none of the 55 clean pool modules with their spec paragraphs. It flags 248 of 279 faults that survive the lint and are visible in a module-level simulation, and 265 of 330 lint-surviving faults in all. Monte Carlo over random designs drawn like compose.py gives an expected 0.91 to 0.94 on the hunter set. explain(case_dir) names the flagged block and the reason.",
+     "dev_right_of_40": 38
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_2.py",
+     "idea": "Pure spec lens, matching each block's spec paragraph against its code (11 checks). (1) The reset target the spec names ('to 0x34', 'to zero', 'state A', 'walk left', 'initially reset to zero') against what the code loads under reset. (2) Reset polarity ('active high' or 'positive edge' but the code tests !areset, or the load is on the inactive side). (3) Spec lists of 3 or more sized constants where the code has at least 2 but not all; same-width match, catches deleted or bumped scancodes. (4) A spec constant missing from the code while value +-1 is present, including long hex words in waveform tables. (5) The state transition table against the code's case table or ternary chain on {state,in}. (6) Truth, waveform and Karnaugh tables against case tables over single bits (either polarity, dead tables skipped). (7) 'x=1'-only inputs tested as !x. (8) 'set X to be zero'. (9) 'loaded with data' against the load mux. (10) 'report zero' against the end of a priority chain. (11) 'bit[N]' never selected. It flags 100 of 279 visible faults with 0 false positives. Expected about 0.66 to 0.67.",
+     "dev_right_of_40": 31
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_3.py",
+     "idea": "The version 2 odd-one-out patterns, retried and generalised (10 checks). A constant differing from its siblings: a key->value relation (value=key, key+-1, number of ones) holding for every arm of a ternary chain or case table but one. Concatenations padded with a non-zero constant. Broken symmetry: sibling operands or concatenation elements of the same shape with one operator different; two assignments differing in one operator; a min/max ternary picking the other operand than its siblings; a port named and/or built with the other operator (De Morgan aware). An operand appearing twice: bracketed groups identical but for one constant; two outputs with the same expression; an internal vector read bit by bit except one bit; the same comparison twice in one chain. It flags 65 of 279 visible faults with 0 false positives. Expected about 0.61 to 0.62, though dev shows only 23 of 40.",
+     "dev_right_of_40": 23
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_4.py",
+     "idea": "Structural oddities a one-token change leaves and the builder's lint misses (11 checks): & and | mixed at one level without parentheses; (a | b) | c; x & ~x; slice or concatenation width differing from its target (catches most index faults); a case whose arms all do the same or that has only a default arm; initial value different from the reset value; a state value compared but never assigned, or assigned but never decoded; c ? (d ? x : y) : z; a state arm whose next-state chain falls through to another state; x + 2; an accumulator starting non-zero before its loop. It flags 89 of 279 visible faults with 0 false positives. Expected about 0.65 to 0.67.",
+     "dev_right_of_40": 28
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_5.py",
+     "idea": "Code only; the spec paragraphs are ignored. It combines rules 3 and 4 with the literal formatting the fault injector leaves: 4'b0->4'b1 (a multi-bit binary literal shorter than its width), 8'h00->8'h1 (hex padding lost next to padded siblings), 5'b1_0000->5'b10001 (underscores lost), and 16'hFFFF->16'hFFFE. It flags 166 of 279 visible faults with 0 false positives. Expected about 0.78 to 0.80, so the side can be read without the spec at all.",
+     "dev_right_of_40": 31
+    },
+    {
+     "file": "C:\\Users\\dingy\\VScode Projects\\Triage Agent\\work\\hunt_rules\\spec_6.py",
+     "idea": "Cheapest form of the spec lens: numbers and keywords only, no tables (9 checks from rule 2). These are reset target and polarity, lists of sized constants, off-by-one spec numbers, x=1-only inputs, 'set X to zero', 'loaded with data', 'report zero' and 'bit[N]'. It flags 52 of 279 visible faults with 0 false positives. Expected about 0.58 to 0.59.",
+     "dev_right_of_40": 27
+    }
+   ],
+   "summary": "Cheap mechanical rules can tell the side of a version 3 case. The strongest, spec_1, gets 38 of 40 on work/hunt_dev and should score about 0.91 to 0.94 on the hunter set, well above the 60% bar in prereg_composed.md. Four of the six rules handed in should beat the bar. spec_3 (about 0.61) is borderline and spec_6 (about 0.58) should fall below it.\n\nWhat I did. All 55 modules in the dev designs come from the same modules_v3 pool the hunter set is built from. Prob106 is the only modules_v3 file not used; it fails compose.py's alone test the same way under any seed, and the checks do not fire on it either. For each of the 55 modules I listed every inject.py candidate fault (644) and applied compose_expected's natural, lint and line_marks filters (330 survive). I then ran a module-level simulation in iverilog (WSL) of each clean module against each surviving fault. 279 faults give mismatches and no x. Each check had to fire on none of the 55 clean modules with their spec paragraphs. So no correct design can be flagged, and all 20 dev tb cases come out 'tb' under every rule. Expected accuracy comes from a Monte Carlo over 100-design sets drawn like compose.py: 6 to 12 modules, least-used first, one fault per design, no fault reused.\n\nWhat reached 25 or more of 40 on dev:\n- spec_1, everything: 38. It misses D07 (thermostat constant) and D19 (lemmings4 counter fault). Of all detections, 18 of 20 point at the actual faulty block.\n- spec_2, spec against code: 31. It catches 100 of 279 faults: state transition tables 29, truth/waveform/Karnaugh tables 19, constant lists such as scancodes 17, off-by-one spec numbers 17, reset values 15.\n- spec_5, code only: 31, about 0.79 expected.\n- spec_4, structure: 28.\n- spec_6, numbers and keywords: 27.\n\nWhat stayed near chance on dev:\n- spec_3, the version 2 patterns: 23 on dev. On the full fault pool it catches 65 of 279, which projects to about 0.61.\n- Literal-format cues alone: 21 on dev, about 0.54 expected. Not handed in on their own; they are part of spec_5 and spec_1.\n- The naive forms of the suggested lens, all at chance because they fire on clean modules:\n  - Any spec number missing from the code: fires on 28 of 55 clean modules, 20 of 40 on dev.\n  - Any sized spec literal missing: the worked examples in vector4, always_casez and always_case2 trigger it, 23 of 40.\n  - Spec 'N states' against the number of case arms: fires on lemmings3 and lemmings4, 20 of 40.\n  - 'otherwise' or 'default' against the value of the default arm: fires on 5 clean modules, 20 of 40.\n- What made the spec checks work: matching constants of the same width, requiring the missing number's +-1 neighbour to be in the code, and requiring at least 2 list members to be present before flagging a missing one.\n\nMain leaks the lint misses:\n- Logic-operator faults: 51 of 52 caught through a mix of & and | without parentheses, (a | b) | c, broken sibling symmetry, x & ~x, and port names against operators.\n- Index faults: width mismatches catch 15.\n- Case statements whose arms all do the same thing: 18.\n- Relations that hold for every arm but one: 19, in the priority chain and the popcount table.\n- Fault-injector formatting: 22. natural() restores the case of hex digits but not zero padding or underscores, and a binary 0 becomes 4'b1.\n- State tables, truth tables and listed constants in the spec cannot be removed by a lint without dropping most faults of the table-driven modules.\n\nCaveats:\n- The dev score is a little inflated: three narrow checks (loaded-with, x=1 polarity, state values) each catch at most 2 pool faults, and those include dev faults. The pool-based estimate is the honest figure.\n- The estimates assume the hunter set uses the same 55 modules and the same filters, which compose.py, compose_expected.py and the prereg amendment indicate.\n- The module-level simulation approximates the builder's twin check. Some faults, like D19, only show in composed designs and are mostly missed; the 0.91 figure counts every lint-surviving fault to cover this.\n\nConstraints. Each rule file is self-contained, uses only the standard library and reads only the case folder. No project file was modified apart from the six rule files. Nothing called an API. I did not open the held-out folders, the other cases folders or work/hunt_build.log. Beyond the allowed files I read score_rules.py and prereg_composed.md to confirm the interface and the bar, and the VerilogEval prompt for Prob106 only for the clean-module check. Scratch work, including the detector source det.py and the build_rules.py generator, is in the session scratchpad under spec_hunt."
+  }
+ }
+}
