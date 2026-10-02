@@ -58,7 +58,7 @@ def check(p, model, effort, budget):
         except (APITimeoutError, APIConnectionError) as e:
             err = repr(e)[:200]
         time.sleep(2 ** attempt * 5)
-    rec = dict(problem=p, model=model["id"], effort=effort, timestamp=datetime.datetime.now().isoformat())
+    rec = dict(problem=p, model=model["id"], effort=effort, timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat())
     if r is None or r.usage is None or not r.choices:
         return rec | dict(api_error=err or "no usage/choices", parsed=None)
     content = r.choices[0].message.content or ""
@@ -89,7 +89,7 @@ def main():
     a = ap.parse_args()
     model = next(m for m in CFG["models"] if m["slot"] == a.slot)
     probs = open(a.problems).read().split()
-    out = f"results/spec_check_{datetime.datetime.now():%Y%m%d_%H%M%S}"
+    out = f"results/spec_check_{datetime.datetime.now(datetime.timezone.utc):%Y%m%d_%H%M%S}Z"
     os.makedirs(out)
     with open(f"{out}/{a.slot}.jsonl", "a", encoding="utf-8") as f, ThreadPoolExecutor(4) as ex:
         for fut in as_completed([ex.submit(check, p, model, a.effort, a.budget) for p in probs]):

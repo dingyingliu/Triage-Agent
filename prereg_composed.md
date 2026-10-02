@@ -46,3 +46,20 @@ one answer is 5 points, so the thresholds are coarse. Each submodule's spec text
 models may recognise the problems and know their intended behaviour, which the spec already states. The lint filter
 changes which kinds of fault remain (rejections per operator are in cases_composed_v3/filter_stats.csv). Changed
 constants make up 12 of the 20 faults.
+
+Amendment, 2 October 2026, 19.40 UTC, before any judge call and before any hunter rule was scored (Cowork Review 7).
+- Judged models. The 16 models of the pilot, passed to run_judge.py with --slots: grok-4.7, gemini-3.1-pro,
+  gpt-6-astra, gpt-6.1-sol, kimi-k3, gemini-3.8-flash, glm-5.3, mimo-v2.6-pro, qwen3.8-27b, minimax-m3, kimi-k2.6,
+  gpt-6-luna, qwen3.8-flash, deepseek-v4.1-flash, glm-5.3-flash, deepseek-v4-pro. The two Claude models are not
+  judged, since Claude Sonnet 5.5 wrote the modules and Claude Opus 5.5 comes from the same maker. GPT-6 Astra runs
+  last and only if the remaining key budget covers its estimated cost with a margin. Otherwise it is reported as not
+  run.
+- Changed constants. 12 of the 20 faults change a constant (CON), close to their share of the faults that pass the
+  lint (570 of 1,061). The report gives each side split into changed constants against all other operators combined
+  (12 against 8) and states that the result speaks mostly to changed constants. The split by single operator is
+  still reported, though most operators have 1 or 2 cases.
+- Hunter-only set. 98 pairs were built (2 of the 100 designs had no fault passing every filter). 1 design needed the
+  loosened module order after 64 failed tries. 8 pairs share a fault with the real set (same module, line and
+  change). The bar applies to the other 90 pairs (180 cases), and scores on all 98 pairs are reported too.
+- Label checks. If a label checker rejects a fault, the next valid fault of the same design, in the builder's order,
+  replaces it and is checked the same way.

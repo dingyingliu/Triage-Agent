@@ -90,10 +90,10 @@ def call(model, case_id, budget):
                 break
         latency = time.time() - t0
     if r is None:
-        rec.update(timestamp=datetime.datetime.now().isoformat(), api_error=err, prediction=None, invalid_reason="api_error")
+        rec.update(timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(), api_error=err, prediction=None, invalid_reason="api_error")
         return rec
     if r.usage is None or not r.choices:
-        rec.update(timestamp=datetime.datetime.now().isoformat(), api_error="no usage/choices: " + r.model_dump_json()[:500],
+        rec.update(timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(), api_error="no usage/choices: " + r.model_dump_json()[:500],
                    prediction=None, invalid_reason="api_error")
         return rec
     u = r.usage
@@ -107,7 +107,7 @@ def call(model, case_id, budget):
         why = "truncated"
     if why and not content.strip():
         why = "empty or refusal"
-    rec.update(timestamp=datetime.datetime.now().isoformat(),
+    rec.update(timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                settings={k: base[k] for k in ("max_tokens", "temperature") if k in base} | {"reasoning": reasoning},
                provider=getattr(r, "provider", None) or (r.model_extra or {}).get("provider"),
                prompt_tokens=u.prompt_tokens, completion_tokens=u.completion_tokens,
@@ -153,14 +153,14 @@ def main():
         models = list({m["slot"]: m for m, _ in jobs}.values())
     else:
         jobs = [(m, c) for c in cases for m in models]
-    out = f"results/{a.kind}_{datetime.datetime.now():%Y%m%d_%H%M%S}"
+    out = f"results/{a.kind}_{datetime.datetime.now(datetime.timezone.utc):%Y%m%d_%H%M%S}Z"
     os.makedirs(out)
     files = {m["slot"]: open(f"{out}/{m['slot']}.jsonl", "a", encoding="utf-8") for m in models}
     def safe(m, c):
         try:
             return call(m, c, budget)
         except Exception as e:  # never lose a record to an unexpected response shape
-            return dict(case_id=c, slot=m["slot"], model=m["id"], timestamp=datetime.datetime.now().isoformat(),
+            return dict(case_id=c, slot=m["slot"], model=m["id"], timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                         api_error=repr(e)[:500], prediction=None, invalid_reason="api_error")
 
     with ThreadPoolExecutor(16) as ex:

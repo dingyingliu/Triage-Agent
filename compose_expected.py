@@ -280,6 +280,7 @@ def main():
     ap.add_argument("--out", default="cases_composed_v2")
     ap.add_argument("--rewrites", default="modules_v3")
     ap.add_argument("--seed", type=int, default=C.SEED, help="must match the seed the designs were built with")
+    ap.add_argument("--allow-skip", action="store_true", help="drop a design with no usable fault (hunter-only set)")
     a = ap.parse_args()
     V3, SRC, OUT = a.v3, a.src, a.out
     C.SEED = a.seed
@@ -351,6 +352,9 @@ def main():
                 used_faults.add(key)
         for d in D:
             d["tried"] = min(d["tried"] + 6, len(d["cands"])) if d["pick"] is None else d["tried"]
+    if a.allow_skip:
+        stats["design_without_usable_fault"] = sum(d["pick"] is None for d in D)
+        D = [d for d in D if d["pick"] is not None]
     for d in D:
         assert d["pick"] is not None, d["name"]
         stats["first_candidate_kept"] += d["pick"] == 0

@@ -397,7 +397,8 @@ def main():
             tries = []
             for j in range(start, start + 16):
                 rng = random.Random(SEED + 1000 * i + j)
-                ms = sorted(pool, key=lambda m: (use[m["p"]], rng.random()))[:SIZES[i % 7]]  # least-used first (Cowork R1.4)
+                slack = 1 + 2 * (start // 64)  # least-used first (Cowork R1.4), loosened only after 64 failed tries
+                ms = sorted(pool, key=lambda m: use[m["p"]] + slack * rng.random())[:SIZES[i % 7]]
                 rng.shuffle(ms)
                 d = wire(ms, rng, dead)
                 path = f"{WORK}/{name}/try{j}"

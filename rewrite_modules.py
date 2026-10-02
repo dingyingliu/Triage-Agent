@@ -102,7 +102,7 @@ def main():
     model = next(m for m in CFG["models"] if m["slot"] == a.slot)
     recs = [json.loads(l) for l in open("results/spec_check_20261003_010221/grok-4.7.jsonl", encoding="utf-8")]
     probs = sorted(r["problem"] for r in recs if (r.get("parsed") or {}).get("verdict") == "consistent" and r["problem"] not in EXCLUDE)
-    out = f"results/rewrites_{datetime.datetime.now():%Y%m%d_%H%M%S}"
+    out = f"results/rewrites_{datetime.datetime.now(datetime.timezone.utc):%Y%m%d_%H%M%S}Z"
     os.makedirs(out)
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(WORK, exist_ok=True)

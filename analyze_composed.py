@@ -54,7 +54,8 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
             elif r["prediction"] is None and not r["content"].strip():
                 r["invalid_reason"] = "empty or refusal"
         c = idx[r["case_id"]]
-        r.update(side=c["side"], kind=c["kind"], op=c["operator"], size=size_bin(c["n_modules"]))
+        r.update(side=c["side"], kind=c["kind"], op=c["operator"], con="CON" if c["operator"] == "CON" else "other",
+                 size=size_bin(c["n_modules"]))
         r["correct"] = r["prediction"] is not None and r["prediction"] == (r["side"] == "tb")
     D, T = [r for r in R if r["side"] == "design"], [r for r in R if r["side"] == "tb"]
     kd, kt = sum(r["correct"] for r in D), sum(r["correct"] for r in T)
@@ -75,7 +76,7 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
                         median_latency_s=statistics.median(r.get("latency_s") or 0 for r in R),
                         pilot_overall=pilot[slot]["acc_overall"] if slot in pilot else "", pilot_reading=pilot[slot]["reading"] if slot in pilot else "",
                         reading=reading(kd / len(D), kt / len(T), share)))
-    for dim in ("op", "size"):
+    for dim in ("con", "op", "size"):
         for v in sorted({r[dim] for r in R}):
             for side in ("design", "tb"):
                 S = [r for r in R if r[dim] == v and r["side"] == side]
@@ -117,12 +118,16 @@ for s in summary:
              f"{sum(json.loads(s['invalid']).values())} | {s['pair_both_right']} / {s['pair_both_design']} / {s['pair_both_tb']} | "
              f"{s['reading']} | {pct(s['pilot_overall'])}, {s['pilot_reading']} | ${s['cost_usd']:.2f} |")
 ops = sorted({x["value"] for x in breakdown if x["dimension"] == "op"})
-L += ["", "## Splits", "", f"Correct answers by fault operator ({', '.join(ops)}) and by design size (6-8, 9-10, 11-12 modules). "
-      "Not used for the reading.", "", "| Model | Design side by operator | Testbench side by operator | Design side by size | Testbench side by size |",
-      "|---|---|---|---|---|"]
+L += ["", "## Splits", "", "Correct answers for changed constants (CON) against all other operators combined, by single operator "
+      f"({', '.join(ops)}) and by design size (6-8, 9-10, 11-12 modules). Not used for the reading. Most faults change a constant, "
+      "so the results speak mostly to that kind of fault.", "",
+      "| Model | Design side, CON / other | Testbench side, CON / other | Design side by operator | Testbench side by operator | "
+      "Design side by size | Testbench side by size |", "|---|---|---|---|---|---|---|"]
 for s in summary:
     b = {(x["dimension"], x["value"], x["side"]): f"{x['correct']}/{x['n']}" for x in breakdown if x["slot"] == s["slot"]}
-    L.append(f"| {s['slot']} | {', '.join(f'{o} ' + b.get(('op', o, 'design'), '') for o in ops)} | "
+    L.append(f"| {s['slot']} | {b.get(('con', 'CON', 'design'))} / {b.get(('con', 'other', 'design'))} | "
+             f"{b.get(('con', 'CON', 'tb'))} / {b.get(('con', 'other', 'tb'))} | "
+             f"{', '.join(f'{o} ' + b.get(('op', o, 'design'), '') for o in ops)} | "
              f"{', '.join(f'{o} ' + b.get(('op', o, 'tb'), '') for o in ops)} | "
              f"{', '.join(b.get(('size', v, 'design'), '') for v in ('6-8', '9-10', '11-12'))} | "
              f"{', '.join(b.get(('size', v, 'tb'), '') for v in ('6-8', '9-10', '11-12'))} |")
