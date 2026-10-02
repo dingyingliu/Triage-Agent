@@ -299,3 +299,8 @@
 - score_rules.py --no-spec leaves each submodule's spec paragraph empty in the copy the rules see. The top module's ports and connections stay.
 - Version 4 real set (work/cases_v4_cap1/frozen_rule_scores_nospec.txt). With the spec removed all 12 frozen rules score 50%. So spec_1's and spec_2's 72% with the spec comes entirely from reading the spec, and the code alone gives them nothing on these cases.
 - For contrast, the version 3.1 same-pool held-out set (work/score_v31_nospec/heldout_nospec.txt). Without the spec, spec_1 still scores 134 of 178 (75%, reweighted 72%) against 89% with it, while spec_2 and spec_6 fall to 50%. So spec_1 carried code marks under a spec label, which is the case R12.1 guards against. Under route A the bar would apply to every rule's spec-removed score.
+
+## 2026-10-02 23.58 UTC, second tagger (R12.2)
+- A separate agent, which saw only the definitions and, for each fault, its spec section, the code around the line and the original and changed lines, tagged the 20 faults (work/cases_v4_cap1/literal_tags_second.jsonl). Agreement is 17 of 20, Cohen's kappa 0.67 (work/cases_v4_cap1/literal_tags_agreement.txt).
+- The 3 disagreements (D04 an AND gate, D25 sign extension, D33 a named gate) all go the same way. Claude Code said behavioural and the second tagger literal, because the gate or rule is named outright and the value follows in one step. This is where the two definitions meet.
+- Under R12.2 these 3 are left out of both halves. Literal, both taggers, 12 (D06, D11, D13, D16, D26, D29, D30, D37, D44, D47, D48, D52). Behavioural, both taggers, 5 (D05, D12, D23, D42, D49). A behavioural half of 5 pairs is too thin to read on its own, which adds to R11.4's point about more pairs.
