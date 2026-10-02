@@ -35,7 +35,9 @@ fault, not to typical bugs.
 Literal and behavioural tags, fixed before any hunt or judge call (cases folder, literal_tags.csv). Literal means the
 spec states outright the value or rule the changed line encodes (a table row, a listed code, a stated index,
 boundary, reset value or gate). Behavioural means the spec gives a function, a formula or prose rules, and finding
-the change needs working out what they imply for that line. 12 faults are literal and 8 behavioural.
+the change needs working out what they imply for that line. Claude Code tagged 12 faults literal and 8 behavioural.
+A second tagger, an agent that had not seen the spec rule results, tags the same 20 faults from the same definitions
+(Cowork R12.2). Agreement is reported, and a fault the two disagree on is left out of both halves of the split.
 
 Check before the judge run (Cowork R10.1, R10.4).
 - New hunters, not those of version 3, write rules on the 20 version 4 pairs and hand them in as code. They may read
@@ -50,9 +52,11 @@ Check before the judge run (Cowork R10.1, R10.4).
 
 Sara's choice 1, the route (Cowork R9.4 and R10.2).
 - A. One build that keeps every fault. Each fault is tagged literal (it changes a value the spec states outright, so
-  reading the spec against the changed line shows it) or behavioural. The bar applies to code-only rules. Spec rules
-  are reported as baselines, with spec_2 (spec only) as the literal baseline, and the judge results are reported for
-  literal and behavioural faults separately. Cowork leans to A.
+  reading the spec against the changed line shows it) or behavioural. Every rule is scored a second time with each
+  submodule's spec paragraph left empty, and the bar applies to that score, so a rule cannot carry code marks past
+  the bar under a spec label (Cowork R12.1). Scores with the spec are reported as baselines, with spec_2 (spec only)
+  as the literal baseline, and the judge results are reported for literal and behavioural faults separately. Cowork
+  leans to A.
 - B. Keep only behavioural faults. The bar applies to every rule.
 - C. Move to less literal specs (a new build).
 
