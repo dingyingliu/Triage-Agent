@@ -75,3 +75,22 @@ def messages(input_spec, failed_sim_log, failed_rtl, failed_testbench):
         {"role": "user", "content": gen},
         {"role": "user", "content": order},
     ]
+
+
+# Exploratory wording variant (not pre-registered): one extra line after the TESTBENCH question.
+# The original strings above are unchanged.
+VARIANT_LINE = "In this task, the testbench means the whole tb.sv file, including the reference module RefModule inside it."
+_ANCHOR = "Please judge whether the TESTBENCH need to be modified.\n"
+assert GENERATION_PROMPT.count(_ANCHOR) == 1
+GENERATION_PROMPT_TB_WORDING = GENERATION_PROMPT.replace(_ANCHOR, _ANCHOR + VARIANT_LINE + "\n")
+
+
+def messages_tb_wording(input_spec, failed_sim_log, failed_rtl, failed_testbench):
+    msgs = messages(input_spec, failed_sim_log, failed_rtl, failed_testbench)
+    msgs[1]["content"] = GENERATION_PROMPT_TB_WORDING.format(
+        input_spec=input_spec,
+        failed_sim_log=failed_sim_log,
+        failed_rtl=add_lineno(failed_rtl),
+        failed_testbench=add_lineno(failed_testbench),
+    )
+    return msgs

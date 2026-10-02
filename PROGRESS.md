@@ -47,3 +47,9 @@
 - Ran gpt-6-astra, kimi-k3, mimo-v2.6-pro on all 80 cases (results/full_20261002_024711): 240 calls, no provider errors, no invalid answers. Gemini 4 Argon not on OpenRouter.
 - REPORT.md, results/summary.csv, breakdown.csv, errors.csv now cover 16 models. Key spent in total: $9.68.
 - Readings: gpt-6-astra Easy, mimo-v2.6-pro Unclear, kimi-k3 Gap.
+
+## 2026-10-02, exploratory wording check (not pre-registered)
+- Requested via Cowork. Variant prompt: one line after the TESTBENCH question defining the testbench as the whole tb.sv including RefModule (judge_prompt.py, original strings untouched).
+- 10 models x 40 testbench-side cases, settings pinned to the main run; results/wording_tb_20261002_225507; compare_wording.py. Cost $0.93.
+- Testbench-side correct across the 10 models: 262 -> 343 of 400; invalid 22 -> 20. Design side not run yet.
+- Report: cowork_handoff/WORDING_CHECK.md (local only).

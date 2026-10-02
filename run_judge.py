@@ -4,7 +4,7 @@ python run_judge.py smoke  CASE1 CASE2      # all slots in config.json
 python run_judge.py full   all  --slots a,b # chosen slots, all 80 cases
 Each run writes to a new folder results/<kind>_<timestamp>/<slot>.jsonl. Nothing is overwritten.
 """
-import argparse, csv, datetime, json, os, re, threading, time
+import argparse, csv, datetime, glob, json, os, re, threading, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 from openai import OpenAI, APIStatusError, APITimeoutError, APIConnectionError
@@ -18,6 +18,7 @@ spent = 0.0
 stop = threading.Event()
 vendor_sem = {}
 reasoning_choice = {}  # slot -> the reasoning setting that was accepted
+build_messages = judge_prompt.messages
 
 
 def first_json_object(content):
@@ -51,7 +52,7 @@ def parse(content):
 
 def call(model, case_id, budget):
     case = f"cases/{case_id}"
-    msgs = judge_prompt.messages(*(open(f"{case}/{f}", encoding="utf-8").read()
+    msgs = build_messages(*(open(f"{case}/{f}", encoding="utf-8").read()
                                    for f in ("spec.txt", "sim.log", "TopModule.sv", "tb.sv")))
     base = {"model": model["id"], "messages": msgs, "max_tokens": CFG["max_tokens"]}
     if model["temperature_supported"]:
@@ -123,7 +124,7 @@ def call(model, case_id, budget):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["smoke", "full", "retry"])
+    ap.add_argument("kind", choices=["smoke", "full", "retry", "wording_tb"])
     ap.add_argument("cases", nargs="+", help="case ids, 'all', or for retry a JSON file of [slot, case_id] pairs")
     ap.add_argument("--slots", default="")
     ap.add_argument("--budget", type=float, default=None)
@@ -131,6 +132,14 @@ def main():
     models = [m for m in CFG["models"] if not a.slots or m["slot"] in a.slots.split(",")]
     cases = [r["case_id"] for r in csv.DictReader(open("cases/index.csv"))] if a.cases == ["all"] else a.cases
     budget = a.budget or CFG["budget_usd"]["testing" if a.kind == "smoke" else "full_run"]
+    if a.kind == "wording_tb":  # exploratory wording check: variant prompt, settings pinned to the main run
+        global build_messages
+        build_messages = judge_prompt.messages_tb_wording
+        for f in glob.glob("results/full_*/*.jsonl"):
+            for l in open(f, encoding="utf-8"):
+                r = json.loads(l)
+                if r.get("settings"):
+                    reasoning_choice[r["slot"]] = r["settings"]["reasoning"]
     if a.kind == "retry":
         by_slot = {m["slot"]: m for m in CFG["models"]}
         jobs = [(by_slot[s], c) for s, c in json.load(open(a.cases[0]))]
