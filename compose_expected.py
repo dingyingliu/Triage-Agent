@@ -460,6 +460,7 @@ def main():
     ap.add_argument("--seed", type=int, default=C.SEED, help="must match the seed the designs were built with")
     ap.add_argument("--allow-skip", action="store_true", help="drop a design with no usable fault (hunter-only set)")
     ap.add_argument("--n-pairs", type=int, default=None, help="with --allow-skip, keep the first n designs with a usable fault")
+    ap.add_argument("--max-per-module", type=int, default=None, help="version 4: most faults one module may hold")
     a = ap.parse_args()
     V3, V4, SRC, OUT = a.v3 or a.v4, a.v4, a.src, a.out
     C.SEED = a.seed
@@ -522,7 +523,8 @@ def main():
 
     # A fault is kept only if both twins give the same mismatches. A fault that makes an output unknown (x) fails,
     # because x in the expected values counts as "don't care", and an x in the log would give the side away.
-    used_faults = set()
+    used_faults, per_module = set(), collections.Counter()
+    cap = (a.max_per_module or max(2, (a.n_pairs or len(D)) // 10)) if V4 else len(D)  # by default a tenth of the faults (R11.2)
     while any(d["pick"] is None and d["tried"] < len(d["cands"]) for d in D):
         batch = []
         for d in D:
@@ -550,11 +552,15 @@ def main():
             if ok and V3 and key in used_faults:  # version 3: no two designs share the same fault
                 stats["same_fault_as_another_design"] += 1
                 ok = False
+            if ok and per_module[key[0]] >= cap:
+                stats["module_at_cap"] += 1
+                ok = False
             if ok and V4:
                 ok = match(d, n, p, ld, lt, rules, stats)
             if ok:
                 d["pick"] = n
                 used_faults.add(key)
+                per_module[key[0]] += 1
         for d in D:
             d["tried"] = min(d["tried"] + 6, len(d["cands"])) if d["pick"] is None else d["tried"]
     if a.allow_skip:
