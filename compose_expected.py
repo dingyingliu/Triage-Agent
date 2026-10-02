@@ -157,6 +157,38 @@ def lint(text):
                 vals ={literal(m.group(0).strip()) for m in re.finditer(r"\d+'[bBdDhH][0-9a-fA-F_]+(?=\s*[,:])", items)}
                 if len(vals) < 2 ** int(labs[0][0]):
                     marks.add((name, f"case ({sel}) without default leaves values uncovered"))
+        for case in re.finditer(r"\bcase[zx]?\s*\((.*?)\)(.*?)\bendcase\b", body, re.S):  # version 3 code review gaps
+            arms = re.findall(r"^\s*([^:\n?]+?)\s*:\s*([^\n]*?);\s*$", case.group(2), re.M)
+            if arms and all(l.strip() == "default" for l, _ in arms):
+                marks.add((name, f"case ({case.group(1).strip()}) with only a default"))
+            rhs = [re.sub(r"\s", "", s.split("=", 1)[1]) for l, s in arms if "=" in s and "begin" not in s]
+            if len(rhs) >= 2 and len(set(rhs)) == 1:
+                marks.add((name, f"case ({case.group(1).strip()}) arms all assign the same value"))
+        comps = collections.Counter()
+        for x, k in re.findall(r"([\w\[\]:{}, ]+?)\s*==\s*(\d*'[bdhBDH][0-9a-fA-F_]+|\d+)\s*\?", body):
+            try:
+                comps[(re.sub(r"\s", "", x), literal(k))] += 1
+            except (ValueError, AttributeError):
+                pass
+        for (x, k), n in comps.items():
+            if n > 1:
+                marks.add((name, f"comparison {x} == {k} repeated in a ?: chain"))
+        groups = collections.defaultdict(list)
+        for l in body.split("\n"):
+            if l.strip():
+                groups[shape(l)].append(CONST.findall(l))
+        for sh, consts in groups.items():
+            if len(consts) < 4 or len({len(c) for c in consts}) != 1:
+                continue
+            for j in range(len(consts[0])):
+                try:
+                    vals = [literal(c[j]) for c in consts]
+                except (ValueError, AttributeError):
+                    continue
+                vs = sorted(set(vals))
+                gaps = set(range(vs[0], vs[-1] + 1)) - set(vs) if len(vs) >= 4 and len(vs) == len(vals) else set()
+                if 0 < len(gaps) <= 2:
+                    marks.add((name, f"a run of values among sibling lines with a gap ({sh[:40]}, position {j})"))
         targets = collections.Counter(t.replace(" ", "") for t in
                                       re.findall(r"(?:^|;|\bbegin\b|\bassign\b|\belse\b|\))\s*([A-Za-z_]\w*(?:\s*\[[^\]]*\])?)\s*<?=(?!=)", body, re.M))
         for t, k in targets.items():
@@ -179,9 +211,31 @@ def lint(text):
     return marks
 
 
+SIZED = re.compile(r"(\d*)'([sS]?)([bBoOdDhH])([0-9a-fA-F_]+)")
+
+
+def restyle(orig, new):
+    """Write a changed constant in the original's style: base letter, digit count, underscores and letter case
+    (Cowork R9.3, version 3 code review). inject.py drops underscores and leading zeros."""
+    mo, mn = SIZED.fullmatch(orig), SIZED.fullmatch(new)
+    if not (mo and mn) or mo.group(3).lower() != mn.group(3).lower():
+        return new
+    base = {"b": 2, "o": 8, "d": 10, "h": 16}[mo.group(3).lower()]
+    digits = mo.group(4).replace("_", "")
+    s = format(int(mn.group(4).replace("_", ""), base), {2: "b", 8: "o", 10: "d", 16: "x"}[base])
+    if len(s) < len(digits) and (digits[0] == "0" or base == 2):
+        s = s.zfill(len(digits))
+    if any(c.isupper() for c in digits):
+        s = s.upper()
+    if len(s) == len(digits) and "_" in mo.group(4):
+        it = iter(s)
+        s = "".join("_" if c == "_" else next(it) for c in mo.group(4))
+    return f"{mn.group(1)}'{mn.group(2)}{mo.group(3)}{s}"
+
+
 def natural(clean, faulty):
-    """inject.py writes a negated if-condition as (!(x)) and a changed hex constant in lower case. Write a simple
-    negation as (!x), and keep a constant's hex digits in the original's case, the way people write them."""
+    """inject.py writes a negated if-condition as (!(x)) and changed constants in its own format. Write a simple
+    negation as (!x), and each changed constant in the style of the one it replaced, the way people write them."""
     a, b = clean.split("\n"), faulty.split("\n")
     if len(a) != len(b):
         return faulty
@@ -189,8 +243,13 @@ def natural(clean, faulty):
     for x, y in zip(a, b):
         if x != y:
             y = re.sub(r"\(!\(([\w\[\]:.]+)\)\)", r"(!\1)", y)
-            if re.search(r"'[hH][0-9A-F_]*[A-F]", x):
-                y = re.sub(r"('[hH])([0-9a-fA-F_]+)", lambda m: m.group(1) + m.group(2).upper(), y)
+            ox, ny = [m.group(0) for m in SIZED.finditer(x)], list(SIZED.finditer(y))
+            if len(ox) == len(ny):
+                pieces, pos = [], 0
+                for k, m in enumerate(ny):
+                    pieces += [y[pos:m.start()], restyle(ox[k], m.group(0)) if m.group(0) != ox[k] else m.group(0)]
+                    pos = m.end()
+                y = "".join(pieces) + y[pos:]
         out.append(y)
     return "\n".join(out)
 
@@ -221,6 +280,12 @@ def line_marks(clean, faulty):
         pads = lambda s: re.findall(r"\{\s*1'b([01])\s*,|,\s*1'b([01])\s*\}", s)
         if len({p for t in pads(y) for p in t if p}) > 1 and len({p for t in pads(x) for p in t if p}) <= 1:
             marks.add("concatenations padded with different constants")
+        if contradiction_terms(y) > contradiction_terms(x):  # version 3 code review gaps
+            marks.add("a signal and its inverse in one AND term")
+        if mixed_groups(y) > mixed_groups(x):
+            marks.add("& and | mixed in one group without parentheses")
+        if width_marks(y) - width_marks(x):
+            marks.add("a slice or concatenation of the wrong width")
         kx, ky = CONST.findall(x), CONST.findall(y)
         if len(kx) == len(ky):
             for j, (u, v) in enumerate(zip(kx, ky)):
@@ -229,6 +294,50 @@ def line_marks(clean, faulty):
                 sib = [CONST.findall(z) for z in a if z != x and shape(z) == shape(x)]
                 if u != v and len(sib) >= 2 and all(len(s) == len(kx) and s[j] == u for s in sib):
                     marks.add("odd one out among sibling lines")
+    return marks
+
+
+def contradiction_terms(line):
+    """AND terms (after dropping parentheses and splitting at |) that hold both a signal and its inverse."""
+    rhs = re.sub(r"[()]", " ", line.split("=", 1)[-1])
+    n = 0
+    for term in re.split(r"\|\|?", rhs):
+        toks = re.findall(r"([~!]?)\s*([A-Za-z_]\w*(?:\s*\[[^\]]*\])?)", term)
+        n += bool({re.sub(r"\s", "", t) for neg, t in toks if not neg} & {re.sub(r"\s", "", t) for neg, t in toks if neg})
+    return n
+
+
+def mixed_groups(line):
+    """Parenthesised groups, and the whole right-hand side, that mix & and | at one level without parentheses."""
+    rhs = line.split("=", 1)[-1]
+    groups = re.findall(r"\(([^()]*)\)", rhs) + [re.sub(r"\([^()]*\)", "x", rhs)]
+    return sum(bool(re.search(r"(?<!&)&(?!&)", g)) and bool(re.search(r"(?<!\|)\|(?!\|)", g)) for g in groups)
+
+
+def item_width(e):
+    """Width of a sized literal, a constant part-select or bit-select, or None if not known from the text alone."""
+    e = e.strip()
+    m = SIZED.fullmatch(e)
+    if m and m.group(1):
+        return int(m.group(1))
+    m = re.fullmatch(r"[A-Za-z_]\w*\s*\[\s*(\d+)\s*:\s*(\d+)\s*\]", e)
+    if m:
+        return abs(int(m.group(1)) - int(m.group(2))) + 1
+    return 1 if re.fullmatch(r"[A-Za-z_]\w*\s*\[\s*\d+\s*\]", e) else None
+
+
+def width_marks(line):
+    """A declared target whose concatenation has another width, or a part-select compared with a literal of another
+    width. Only what the line itself shows is used."""
+    marks = set()
+    m = re.match(r"\s*(?:wire|logic|reg)?\s*\[(\d+):(\d+)\]\s*\w+\s*=\s*\{(.*)\}\s*;", line)
+    if m and "{" not in m.group(3):
+        ws = [item_width(p) for p in m.group(3).split(",")]
+        if None not in ws and sum(ws) != abs(int(m.group(1)) - int(m.group(2))) + 1:
+            marks.add("concatenation width")
+    for h, l, w in re.findall(r"\w+\s*\[\s*(\d+)\s*:\s*(\d+)\s*\]\s*[=!]=\s*(\d+)'", line):
+        if abs(int(h) - int(l)) + 1 != int(w):
+            marks.add("compare width")
     return marks
 
 
