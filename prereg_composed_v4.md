@@ -32,7 +32,7 @@ state tables and lookup tables and other changed constants. In the real set 15 o
 3 an index, 1 is a negation and 1 a logic operator, each in a different module. The results speak to that kind of
 fault, not to typical bugs.
 
-Literal and behavioural tags, fixed before any hunt or judge call (cases folder, literal_tags.csv). Literal means the
+Literal and behavioural tags, fixed before any hunt or judge call (results/tags_v4/). Literal means the
 spec states outright the value or rule the changed line encodes (a table row, a listed code, a stated index,
 boundary, reset value or gate). Behavioural means the spec gives a function, a formula or prose rules, and finding
 the change needs working out what they imply for that line. Claude Code tagged 12 faults literal and 8 behavioural.
