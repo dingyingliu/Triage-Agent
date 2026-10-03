@@ -316,9 +316,13 @@ def line_marks(clean, faulty):
     marks = set()
     if len(a) != len(b):
         return marks
-    for x, y in zip(a, b):
+    for i, (x, y) in enumerate(zip(a, b)):
         if x == y:
             continue
+        scope = a
+        if V4 and any(l.startswith("module ") for l in a[:i + 1]):  # version 4: sibling lines are looked for in the fault's own module
+            lo = max(k for k in range(i + 1) if a[k].startswith("module "))
+            scope = a[lo:next((k for k in range(i, len(a)) if a[k].startswith("endmodule")), len(a) - 1) + 1]
         cx, cy = collections.Counter(atoms(x)), collections.Counter(atoms(y))
         if any(cy[t] > cx[t] and cx[t] > 0 for t in cy):
             marks.add("an operand repeated by the change")
@@ -339,7 +343,7 @@ def line_marks(clean, faulty):
         if width_marks(y) - width_marks(x):
             marks.add("a slice or concatenation of the wrong width")
         ix, iy = names(x), names(y)  # version 4 route A2: a wrong signal that breaks a column among sibling lines
-        sib = [names(z) for z in a if z != x and name_shape(z) == name_shape(x)]
+        sib = [names(z) for z in scope if z != x and name_shape(z) == name_shape(x)]
         for j, (u, v) in enumerate(zip(ix, iy)) if len(ix) == len(iy) and sib else ():
             col = [s[j] for s in sib]
             if u != v and all(c == u for c in col):
@@ -351,7 +355,7 @@ def line_marks(clean, faulty):
             for j, (u, v) in enumerate(zip(kx, ky)):
                 if u != v and kx.count(u) > 1:
                     marks.add("a repeated constant broken")
-                sib = [CONST.findall(z) for z in a if z != x and shape(z) == shape(x)]
+                sib = [CONST.findall(z) for z in scope if z != x and shape(z) == shape(x)]
                 if u != v and len(sib) >= 2 and all(len(s) == len(kx) and s[j] == u for s in sib):
                     marks.add("odd one out among sibling lines")
     return marks
