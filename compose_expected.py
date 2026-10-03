@@ -221,6 +221,9 @@ def lint(text):
         for s in signals([t for t in tokenize(body)]):
             if not reads[s]:
                 marks.add((name, f"signal {s} never read"))
+            decl = re.search(rf"\b(?:wire|reg|logic)\b\s*(?:\[[^\]]*\]\s*)?(?:[A-Za-z_]\w*\s*,\s*)*{s}\b", body)
+            if decl and re.search(rf"\b{s}\b", body[:decl.start()]):
+                marks.add((name, f"signal {s} used above its declaration"))
         for item in head.split(","):
             if re.match(r"\s*output\b", item) and reads[re.findall(r"[A-Za-z_]\w*", item)[-1]]:
                 marks.add((name, "output read inside the module: " + re.findall(r"[A-Za-z_]\w*", item)[-1]))
@@ -411,8 +414,9 @@ def names(line):
 
 
 def name_shape(line):
-    """The line with names and constants masked and blanks removed. Lines of one shape are siblings."""
-    return re.sub(r"\s", "", re.sub(r"[A-Za-z_]\w*", "@", CONST.sub("#", line)))
+    """The line with names and constants masked and blanks and negations removed. Lines of one shape are siblings, so
+    a line and its mirror with one ~ more (walk_left and walk_right) count as siblings too."""
+    return re.sub(r"[\s~!]", "", re.sub(r"[A-Za-z_]\w*", "@", CONST.sub("#", line)))
 
 
 def design_of(x):
