@@ -585,3 +585,10 @@
 - R29.10 and R29.12, rejected by Sara (R30.3, R30.4). Not done.
 - R29.11, smoke test on two pairs for all 15 models, a dry run, Sara's go recorded before the send, budget stop, resumable run, records tagged with prompt version and provider, Claude Opus last. Taken up.
 - Estimate given to Sara, about $45 to $55 of new spending, so about $80 to $90 in total on the key. Nothing sent.
+
+## 2026-10-03 18.28 UTC, Sara's decisions on reasoning, the baseline rerun and providers
+- Sara decided, 3 Oct (UTC). No rerun of MAGE's prompt as a baseline for now. She wants to see the results of the new prompt first.
+- Sara decided, 3 Oct (UTC). Reasoning for the new run is set to high for every model, since many models cannot be turned off. Models with only on and off (MiniMax M3, MiMo V2.6 Pro) run with reasoning on. Qwen 3.8 27B offers low, medium and xhigh but no high, so its level is still to be chosen.
+- Reasoning options checked on OpenRouter's public model list. All 15 models are reasoning models. Reasoning cannot be turned off for GPT-6.1 Sol, Claude Opus 5.5, Claude Sonnet 5.5, Grok 4.7, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3 and GLM 5.3 Flash. Correction, Claude cannot run with thinking off, and the plain Claude tests ran at its default, high.
+- Providers. OpenRouter lets a request name one provider and turn fallbacks off (the "provider" field with "order" and "allow_fallbacks" false), so each open-weight model can stay on one provider for every run. In the main run the open-weight models were spread over several providers, for example DeepSeek V4 Pro 49 of 80 on StreamLake, GLM 5.3 49 of 80 on Wafer, Qwen 3.8 27B at most 16 of 80 on any one.
+- Nothing sent. Key usage about $33.45 of $35.
