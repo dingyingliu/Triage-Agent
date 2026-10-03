@@ -385,3 +385,8 @@
 - R16.2, say in the caveats that the halves also differ in fault kind, and report wrong-signal faults apart from the other behavioural faults. Taken up in the pre-registration and in analyze_composed.py.
 - The candidate build was restarted with the loop check (work/a2_cands). The held-out sets follow once it is done.
 - A slip to note. Stopping the first build left its child processes running, and one of them went on to start the next step. All were found and stopped before the restart, and the partly written folders are overwritten by the new build.
+
+## 2026-10-03 08.30 UTC, candidate pairs built, one gap in the selection rule closed before tagging
+- Candidate pairs (work/a2_cands, with the loop check). 147 of the 150 designs have a usable fault. 91 are wrong signals, 45 changed constants, 4 index changes, 3 negations, 3 deleted case arms and 1 reset value, in 43 modules. The loop check dropped 3 faults. All 147 pairs have identical mismatch counts and log shapes, and every log repeats exactly on a second run (work/a2_cands_filter_stats.csv).
+- A gap in the selection rule, closed before any tagging. R15.2 says what to do if behavioural faults run short, but not literal ones, and most candidates are wrong signals. The pre-registration and select_a2.py now say that if fewer than 20 literal faults exist, all are taken and further behavioural faults fill the set to 40, in build order.
+- Tagging starts now, in build order and in batches, Claude Code first for each batch and then the separate agent, which never sees Claude Code's tags.

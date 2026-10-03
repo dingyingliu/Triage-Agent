@@ -56,7 +56,10 @@ Selection (Cowork R15.2). Going through the designs in build order, a design who
 behavioural joins the behavioural half, until that half has 20 pairs. Then, again in build order, a design whose
 fault both taggers call literal joins the literal half, until the set has 40 pairs. No module holds more than two
 faults of the set, counted in that order. A fault the taggers disagree on is left out. If fewer than 20 behavioural
-faults exist among the 150 designs, all of them are taken and the set is filled with literal faults up to 40.
+faults exist among the 150 designs, all of them are taken and the set is filled with literal faults up to 40. If
+fewer than 20 literal faults exist, all of them are taken and the set is filled with further behavioural faults, in
+build order, up to 40 (added 3 October 08.30 UTC, before any fault was tagged, when the candidate build showed that
+most faults are wrong signals).
 Nothing a hunter or a judge does can change the selection. The overall score therefore reflects a designed mix of
 fault kinds, not the mix the builder would give by itself, and the report says so.
 

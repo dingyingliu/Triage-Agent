@@ -3,7 +3,8 @@
 python select_a2.py <candidates folder> <tags 1 .csv> <tags 2 .jsonl> <out folder> [--drop D07 D31 ...]
 Going through the designs in build order, a design whose fault both taggers call behavioural joins the behavioural
 half until it has 20 pairs. Then, again in build order, a design whose fault both call literal joins the literal half
-until the set has 40 pairs. No module holds more than two faults. A fault the taggers disagree on is left out.
+until the set has 40 pairs. If literal faults run short, further behavioural faults fill the set. No module holds
+more than two faults. A fault the taggers disagree on is left out.
 --drop names designs whose label a checker did not confirm. The script stops if it reaches a design without tags
 from both taggers before the set is full, so the choice never depends on which faults happen to be tagged.
 """
@@ -21,9 +22,9 @@ def main():
     rows = {r["design"]: r for r in csv.DictReader(open(f"{cands}/index.csv")) if r["side"] == "design"}
     order = sorted(rows, key=lambda d: int(d[1:]))
     chosen, per_module, log = {}, collections.Counter(), {}
-    for half in ("behavioural", "literal"):
+    for k, half in enumerate(("behavioural", "literal", "behavioural")):  # the third pass fills up if literal faults run short
         for d in order:
-            if sum(h == "behavioural" for h in chosen.values()) >= HALF and half == "behavioural" or len(chosen) >= TOTAL:
+            if sum(h == "behavioural" for h in chosen.values()) >= HALF and k == 0 or len(chosen) >= TOTAL:
                 break
             if d in chosen:
                 continue
