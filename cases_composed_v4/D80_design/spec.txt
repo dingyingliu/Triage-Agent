@@ -1,0 +1,225 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_in (3 bits)
+ - input  block2_in_hi (98 bits)
+ - input  block5_a_hi (7 bits)
+ - input  block5_b_hi (7 bits)
+ - input  block5_c_hi (6 bits)
+ - input  block5_d_hi (7 bits)
+ - input  block6_bump_left
+ - input  block6_bump_right
+ - input  block8_d_hi (7 bits)
+ - output block6_walk_right
+ - output block6_aaah
+ - output block6_digging
+ - output block8_q (8 bits)
+
+TopModule is built from 8 submodules, block1 to block8, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block3, block4, block6, block7, block8.
+ - reset drives the reset input of block3, block4, block6, block7, block8, inverted for a submodule whose reset input is active low.
+ - Input in of block1 is driven by the top-level input block1_in.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output out of block1 as the lower bits.
+ - Output out_and of block2 is not used.
+ - Output out_or of block2 is not used.
+ - Input in of block3 is driven by output out_xor of block2.
+ - Input bump_left of block4 is driven by output out of block3.
+ - Input bump_right of block4 is driven by output out_xor of block2.
+ - Input a of block5 is driven by the top-level input block5_a_hi as the upper bits and output walk_right of block4 as the lower bits.
+ - Input b of block5 is driven by the top-level input block5_b_hi as the upper bits and output walk_left of block4 as the lower bits.
+ - Input c of block5 is driven by the top-level input block5_c_hi as the upper bits and output out of block1 as the lower bits.
+ - Input d of block5 is driven by the top-level input block5_d_hi as the upper bits and output walk_left of block4 as the lower bits.
+ - Input bump_left of block6 is driven by the top-level input block6_bump_left.
+ - Input bump_right of block6 is driven by the top-level input block6_bump_right.
+ - Input ground of block6 is driven by bit 0 of output min of block5.
+ - Input dig of block6 is driven by output out_xor of block2.
+ - Output walk_right of block6 drives the top-level output block6_walk_right.
+ - Output aaah of block6 drives the top-level output block6_aaah.
+ - Output digging of block6 drives the top-level output block6_digging.
+ - Input in of block7 is driven by output walk_left of block6.
+ - Input d of block8 is driven by the top-level input block8_d_hi as the upper bits and output out of block7 as the lower bits.
+ - Output q of block8 drives the top-level output block8_q.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in (100 bits)
+ - output out_and
+ - output out_or
+ - output out_xor
+
+The module should implement a combinational circuit with 100 inputs,
+in[99:0]. There are 3 outputs:
+
+  (1) out_and : output of a 100-input AND gate
+  (2) out_or  : output of a 100-input OR  gate
+  (3) out_xor : output of a 100-input XOR gate
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Implement this state machine. Include a positive edge triggered
+asynchronous reset that resets the FSM to state A. Assume all sequential
+logic is triggered on the positive edge of the clock.
+
+  state | next state in=0, next state in=1 | output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - output walk_left
+ - output walk_right
+
+The module should implement a simple game called Lemmings which involves
+critters with fairly simple brains. So simple that we are going to model
+it using a finite state machine. In the Lemmings' 2D world, Lemmings can
+be in one of two states: walking left (walk_left is 1) or walking right
+(walk_right is 1). It will switch directions if it hits an obstacle. In
+particular, if a Lemming is bumped on the left (by receiving a 1 on
+bump_left), it will walk right. If it's bumped on the right (by receiving
+a 1 on bump_right), it will walk left. If it's bumped on both sides at
+the same time, it will still switch directions.
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output (internal to the module) that models this
+behaviour. areset is positive edge triggered asynchronous resetting the
+Lemming machine to walk left. Assume all sequential logic is triggered on
+the positive edge of the clock.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (8 bits)
+ - input  b   (8 bits)
+ - input  c   (8 bits)
+ - input  d   (8 bits)
+ - output min (8 bits)
+
+The module should find the minimum of the four input values. Unsigned
+numbers can be compared with standard comparison operators (a < b).
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - input  dig
+ - output walk_left
+ - output walk_right
+ - output aaah
+ - output digging
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say "aaah!". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+In addition to walking and falling, Lemmings can sometimes be told to do
+useful things, like dig (it starts digging when dig=1). A Lemming can dig
+if it is currently walking on ground (ground=1 and not falling), and will
+continue digging until it reaches the other side (ground=0). At that
+point, since there is no ground, it will fall (aaah!), then continue
+walking in its original direction once it hits ground again. As with
+falling, being bumped while digging has no effect, and being told to dig
+when falling or when there is no ground is ignored. (In other words, a
+walking Lemming can fall, dig, or switch directions. If more than one of
+these conditions are satisfied, fall has higher precedence than dig,
+which has higher precedence than switching directions.)
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Include a synchronous active high reset that resets the FSM to state A.
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  d      (8 bits)
+ - output q      (8 bits)
+
+The module should include 8 D flip-flops with active high asynchronous
+reset. The output should be reset to 0. All DFFs should be triggered by
+the positive edge of clk.

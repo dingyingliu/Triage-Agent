@@ -1,0 +1,14 @@
+Mismatch at time 45. Inputs reset=0, block1_a=0, block1_b=1, block1_c=1, block1_d=1, block2_in2=1, block3_in_hi=5b2c284658937521200f3e301. Got block3_out_both=1208000410026000000e3c200, block4_q=00, block6_pos=0. Expected block3_out_both=1208000410026000000e3c200, block4_q=02, block6_pos=0.
+Mismatch at time 50. Inputs reset=0, block1_a=0, block1_b=1, block1_c=1, block1_d=1, block2_in2=1, block3_in_hi=5b2c284658937521200f3e301. Got block3_out_both=1208000410026000000e3c200, block4_q=00, block6_pos=0. Expected block3_out_both=1208000410026000000e3c200, block4_q=02, block6_pos=0.
+Mismatch at time 55. Inputs reset=0, block1_a=0, block1_b=1, block1_c=1, block1_d=0, block2_in2=1, block3_in_hi=6e2f784c5d513d2aa72aff7e5. Got block3_out_both=4c0e7008180038000600fe7c0, block4_q=02, block6_pos=2. Expected block3_out_both=4c0e7008180038000600fe7c0, block4_q=06, block6_pos=2.
+Mismatch at time 60. Inputs reset=0, block1_a=0, block1_b=1, block1_c=1, block1_d=0, block2_in2=1, block3_in_hi=6e2f784c5d513d2aa72aff7e5. Got block3_out_both=4c0e7008180038000600fe7c0, block4_q=02, block6_pos=2. Expected block3_out_both=4c0e7008180038000600fe7c0, block4_q=06, block6_pos=2.
+Mismatch at time 65. Inputs reset=0, block1_a=0, block1_b=1, block1_c=0, block1_d=0, block2_in2=0, block3_in_hi=52e58495cde8e28bd96ab582d. Got block3_out_both=00c1000189c0c003904021009, block4_q=ca, block6_pos=1. Expected block3_out_both=00c1000189c0c003904021009, block4_q=de, block6_pos=1.
+tb.sv:65: $finish called at 30042 (1ps)
+Hint: Output 'block3_out_both' has no mismatches.
+Hint: Output 'block4_q' has 5778 mismatches. First mismatch occurred at time 45.
+Hint: Output 'block6_pos' has no mismatches.
+Hint: Total mismatched samples is 5778 out of 6008 samples
+
+SIMULATION FAILED - 5778 MISMATCHES DETECTED, FIRST AT TIME 45
+Simulation finished at 30042 ps
+Mismatches: 5778 in 6008 samples

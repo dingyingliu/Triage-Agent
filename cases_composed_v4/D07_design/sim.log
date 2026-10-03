@@ -1,0 +1,16 @@
+Mismatch at time 10. Inputs reset=1, block1_a=0, block1_b=0, block2_too_hot=0, block3_in_hi=00, block4_in_hi=00, block5_in_hi=0, block6_c=0, block6_d=0, block7_d_hi=00, block8_b=0, block10_a=0, block11_c=0, block12_a_hi=0. Got block5_pos=0, block8_out_always_ff=1, block10_sum=0, block11_out=1, block12_q=1232. Expected block5_pos=0, block8_out_always_ff=1, block10_sum=1, block11_out=1, block12_q=1232.
+Mismatch at time 15. Inputs reset=1, block1_a=0, block1_b=0, block2_too_hot=0, block3_in_hi=00, block4_in_hi=00, block5_in_hi=0, block6_c=0, block6_d=0, block7_d_hi=00, block8_b=0, block10_a=0, block11_c=0, block12_a_hi=0. Got block5_pos=0, block8_out_always_ff=1, block10_sum=0, block11_out=1, block12_q=1232. Expected block5_pos=0, block8_out_always_ff=1, block10_sum=1, block11_out=1, block12_q=1232.
+Mismatch at time 20. Inputs reset=1, block1_a=0, block1_b=0, block2_too_hot=0, block3_in_hi=00, block4_in_hi=00, block5_in_hi=0, block6_c=0, block6_d=0, block7_d_hi=00, block8_b=0, block10_a=0, block11_c=0, block12_a_hi=0. Got block5_pos=0, block8_out_always_ff=1, block10_sum=0, block11_out=1, block12_q=1232. Expected block5_pos=0, block8_out_always_ff=1, block10_sum=1, block11_out=1, block12_q=1232.
+Mismatch at time 25. Inputs reset=1, block1_a=0, block1_b=0, block2_too_hot=0, block3_in_hi=00, block4_in_hi=00, block5_in_hi=0, block6_c=0, block6_d=0, block7_d_hi=00, block8_b=0, block10_a=0, block11_c=0, block12_a_hi=0. Got block5_pos=0, block8_out_always_ff=1, block10_sum=0, block11_out=1, block12_q=1232. Expected block5_pos=0, block8_out_always_ff=1, block10_sum=1, block11_out=1, block12_q=1232.
+Mismatch at time 30. Inputs reset=1, block1_a=0, block1_b=0, block2_too_hot=0, block3_in_hi=00, block4_in_hi=00, block5_in_hi=0, block6_c=0, block6_d=0, block7_d_hi=00, block8_b=0, block10_a=0, block11_c=0, block12_a_hi=0. Got block5_pos=0, block8_out_always_ff=1, block10_sum=0, block11_out=1, block12_q=1232. Expected block5_pos=0, block8_out_always_ff=1, block10_sum=1, block11_out=1, block12_q=1232.
+tb.sv:99: $finish called at 30042 (1ps)
+Hint: Output 'block5_pos' has no mismatches.
+Hint: Output 'block8_out_always_ff' has no mismatches.
+Hint: Output 'block10_sum' has 3001 mismatches. First mismatch occurred at time 10.
+Hint: Output 'block11_out' has no mismatches.
+Hint: Output 'block12_q' has no mismatches.
+Hint: Total mismatched samples is 3001 out of 6008 samples
+
+SIMULATION FAILED - 3001 MISMATCHES DETECTED, FIRST AT TIME 10
+Simulation finished at 30042 ps
+Mismatches: 3001 in 6008 samples

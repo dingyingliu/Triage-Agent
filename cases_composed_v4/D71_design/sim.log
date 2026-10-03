@@ -1,0 +1,15 @@
+Mismatch at time 70. Inputs reset=0, block1_in=2e77696cef4007ae8e2ca4ec5, block2_in_hi=4de8e28bd96ab582db2a72665, block5_in_hi=63, block6_bump_left=0. Got block3_out=41040620, block5_done=1, block6_walk_left=0, block6_walk_right=1. Expected block3_out=41040620, block5_done=0, block6_walk_left=0, block6_walk_right=1.
+Mismatch at time 75. Inputs reset=0, block1_in=0557845aacecccc9dcb203e96, block2_in_hi=386bc380da9a7d653359fdd6b, block5_in_hi=55, block6_bump_left=0. Got block3_out=42981f21, block5_done=1, block6_walk_left=0, block6_walk_right=1. Expected block3_out=42981f21, block5_done=0, block6_walk_left=0, block6_walk_right=1.
+Mismatch at time 80. Inputs reset=0, block1_in=0557845aacecccc9dcb203e96, block2_in_hi=386bc380da9a7d653359fdd6b, block5_in_hi=55, block6_bump_left=0. Got block3_out=42981f21, block5_done=0, block6_walk_left=0, block6_walk_right=1. Expected block3_out=42981f21, block5_done=1, block6_walk_left=0, block6_walk_right=1.
+Mismatch at time 85. Inputs reset=0, block1_in=de7c572cf118449230509650a, block2_in_hi=29e314c3c7968bdf2452e618a, block5_in_hi=41, block6_bump_left=0. Got block3_out=00410c00, block5_done=0, block6_walk_left=0, block6_walk_right=1. Expected block3_out=00410c00, block5_done=1, block6_walk_left=0, block6_walk_right=1.
+Mismatch at time 120. Inputs reset=0, block1_in=7cfc4569fae7d945cadcbc05b, block2_in_hi=1a4ae3249e8233ed0ebfec0d7, block5_in_hi=51, block6_bump_left=0. Got block3_out=8780fcc3, block5_done=1, block6_walk_left=0, block6_walk_right=1. Expected block3_out=8780fcc3, block5_done=0, block6_walk_left=0, block6_walk_right=1.
+tb.sv:60: $finish called at 30042 (1ps)
+Hint: Output 'block3_out' has no mismatches.
+Hint: Output 'block5_done' has 2924 mismatches. First mismatch occurred at time 70.
+Hint: Output 'block6_walk_left' has no mismatches.
+Hint: Output 'block6_walk_right' has no mismatches.
+Hint: Total mismatched samples is 2924 out of 6008 samples
+
+SIMULATION FAILED - 2924 MISMATCHES DETECTED, FIRST AT TIME 70
+Simulation finished at 30042 ps
+Mismatches: 2924 in 6008 samples

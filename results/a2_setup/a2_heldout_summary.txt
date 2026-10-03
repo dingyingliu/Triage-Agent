@@ -1,0 +1,10 @@
+work/a2_gemini_cases: 110 pairs in 40 modules (most in one module 9), designs without a usable fault 5
+  operators {'CON': 51, 'NEG': 19, 'SIG': 17, 'IDX': 16, 'ARI': 3, 'CAS': 2, 'LOG': 1, 'RST': 1}
+  same mismatch count 110, same log shape 110, reruns that differ 0
+  files 33963, older than this build's start 0, case folders match the index True
+  loop check: {'OK': 110, 'ERROR': 13, 'LOOP': 2} | modules with a loop or a read error: {'Prob030_popcount255': {'ERROR': 13}, 'Prob155_lemmings4': {'OK': 5, 'LOOP': 2}}
+work/a2_same_cases: 97 pairs in 32 modules (most in one module 9), designs without a usable fault 18
+  operators {'CON': 48, 'SIG': 36, 'CAS': 4, 'IDX': 4, 'NEG': 3, 'LOG': 1, 'ARI': 1}
+  same mismatch count 97, same log shape 97, reruns that differ 0
+  files 56160, older than this build's start 0, case folders match the index True
+  loop check: {'OK': 97} | modules with a loop or a read error: {}

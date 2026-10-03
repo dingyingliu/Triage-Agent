@@ -1,0 +1,16 @@
+Mismatch at time 55. Inputs reset=0, block1_in=7, block2_a_hi=1612, block2_b_hi=1b8f, block2_c=69f2, block2_d=96ce, block2_e_hi=3ae8, block2_f_hi=0ec5, block2_g=495c, block2_h_hi=28bd, block2_i=582d, block2_sel=5, block3_in_hi=6263, block6_in_hi=0a, block7_ground=0, block7_dig=0, block9_in_hi=2a, block11_in2=1, block12_in_hi=16. Got block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=34. Expected block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=b4.
+Mismatch at time 60. Inputs reset=0, block1_in=7, block2_a_hi=1612, block2_b_hi=1b8f, block2_c=69f2, block2_d=96ce, block2_e_hi=3ae8, block2_f_hi=0ec5, block2_g=495c, block2_h_hi=28bd, block2_i=582d, block2_sel=5, block3_in_hi=6263, block6_in_hi=0a, block7_ground=0, block7_dig=0, block9_in_hi=2a, block11_in2=1, block12_in_hi=16. Got block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=34. Expected block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=b4.
+Mismatch at time 75. Inputs reset=0, block1_in=6, block2_a_hi=39c6, block2_b_hi=13ae, block2_c=02bc, block2_d=dd2a, block2_e_hi=1a0b, block2_f_hi=3e71, block2_g=4185, block2_h_hi=154f, block2_i=603b, block2_sel=a, block3_in_hi=327e, block6_in_hi=15, block7_ground=1, block7_dig=1, block9_in_hi=62, block11_in2=0, block12_in_hi=1f. Got block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=fc. Expected block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=7c.
+Mismatch at time 105. Inputs reset=0, block1_in=7, block2_a_hi=0d44, block2_b_hi=3df7, block2_c=36cb, block2_d=1ae6, block2_e_hi=1b5a, block2_f_hi=0129, block2_g=e2ed, block2_h_hi=2cda, block2_i=b665, block2_sel=5, block3_in_hi=94df, block6_in_hi=79, block7_ground=0, block7_dig=0, block9_in_hi=2a, block11_in2=1, block12_in_hi=0e. Got block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=38. Expected block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=b8.
+Mismatch at time 110. Inputs reset=0, block1_in=7, block2_a_hi=0d44, block2_b_hi=3df7, block2_c=36cb, block2_d=1ae6, block2_e_hi=1b5a, block2_f_hi=0129, block2_g=e2ed, block2_h_hi=2cda, block2_i=b665, block2_sel=5, block3_in_hi=94df, block6_in_hi=79, block7_ground=0, block7_dig=0, block9_in_hi=2a, block11_in2=1, block12_in_hi=0e. Got block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=38. Expected block5_out_nand=1, block5_out_xnor=0, block5_out_anotb=0, block7_walk_left=0, block12_out=b8.
+tb.sv:119: $finish called at 30042 (1ps)
+Hint: Output 'block5_out_nand' has no mismatches.
+Hint: Output 'block5_out_xnor' has no mismatches.
+Hint: Output 'block5_out_anotb' has no mismatches.
+Hint: Output 'block7_walk_left' has no mismatches.
+Hint: Output 'block12_out' has 738 mismatches. First mismatch occurred at time 55.
+Hint: Total mismatched samples is 738 out of 6008 samples
+
+SIMULATION FAILED - 738 MISMATCHES DETECTED, FIRST AT TIME 55
+Simulation finished at 30042 ps
+Mismatches: 738 in 6008 samples

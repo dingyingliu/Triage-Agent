@@ -1,0 +1,153 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block1_c
+ - input  block1_d
+ - input  block2_in_hi (99 bits)
+ - input  block4_a_hi (2 bits)
+ - input  block6_in_hi (7 bits)
+ - output block5_next_state (2 bits)
+ - output block6_out (8 bits)
+
+TopModule is built from 6 submodules, block1 to block6, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block3.
+ - reset drives the reset input of block3, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input d of block1 is driven by the top-level input block1_d.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output out of block1 as the lower bits.
+ - Output out_and of block2 is not used.
+ - Output out_or of block2 is not used.
+ - Input a of block4 is driven by the top-level input block4_a_hi as the upper bits and output out_xor of block2 as the lower bits.
+ - Input in of block5 is driven by bit 0 of output q of block4.
+ - Input state of block5 is driven by bits [1:0] of output q of block3.
+ - Output next_state of block5 drives the top-level output block5_next_state.
+ - Input in of block6 is driven by the top-level input block6_in_hi as the upper bits and output out of block5 as the lower bits.
+ - Output out of block6 drives the top-level output block6_out.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+              ab
+   cd   00  01  11  10
+   00 | 1 | 1 | 0 | 1 |
+   01 | 1 | 0 | 0 | 1 |
+   11 | 0 | 1 | 1 | 1 |
+   10 | 1 | 1 | 0 | 0 |
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in (100 bits)
+ - output out_and
+ - output out_or
+ - output out_xor
+
+The module should implement a combinational circuit with 100 inputs,
+in[99:0]. There are 3 outputs:
+
+  (1) out_and : output of a 100-input AND gate
+  (2) out_or  : output of a 100-input OR  gate
+  (3) out_xor : output of a 100-input XOR gate
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (4 bits)
+
+The module should implement a 4-bit binary counter that counts from 0
+through 15, inclusive, with a period of 16. Assume all sequential logic
+is triggered on the positive edge of the clock. The reset input is active
+high synchronous, and should reset the counter to 0.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a ( 3 bits)
+ - output q (16 bits)
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a     q
+  0ns   x     x
+  5ns   x     x
+  10ns  x     x
+  15ns  0  1232
+  20ns  1  aee0
+  25ns  2  27d4
+  30ns  3  5a0e
+  35ns  4  2066
+  40ns  5  64ce
+  45ns  6  c526
+  50ns  7  2f19
+  55ns  0  1232
+  60ns  1  aee0
+  65ns  2  27d4
+  70ns  4  2066
+  75ns  1  aee0
+  80ns  1  aee0
+  85ns  3  5a0e
+  90ns  5  64ce
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in
+ - input  state (2 bits)
+ - output next_state (2 bits)
+ - output out
+
+The module should implement the following is the state transition table
+for a Moore state machine with one input, one output, and four states.
+Use the following state encoding: A=2'b00, B=2'b01, C=2'b10,
+D=2'b11.Implement only the state transition logic and output logic (the
+combinational logic portion) for this state machine. Given the current
+state (state), compute the next_state and output (out) based on the state
+transition table.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output out (8 bits)
+
+The module should reverse the bit ordering of the input port and write
+the result to the output port.

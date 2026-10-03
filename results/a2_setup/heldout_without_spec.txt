@@ -1,0 +1,24 @@
+code_1     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 48/103  tb side 55/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_2     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 19/103  tb side 84/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_3     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 34/103  tb side 69/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_4     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 0/103  tb side 103/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_5     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 22/103  tb side 81/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_6     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 34/103  tb side 69/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_1     a2_gemini_cases    104/206 (50%)  reweighted 50%  design side 35/103  tb side 69/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 16/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_2     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 0/103  tb side 103/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_3     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 39/103  tb side 64/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_4     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 17/103  tb side 86/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_5     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 41/103  tb side 62/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_6     a2_gemini_cases    103/206 (50%)  reweighted 50%  design side 0/103  tb side 103/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_1     a2_same_cases      60/120 (50%)  reweighted 50%  design side 8/60  tb side 52/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+code_2     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+code_3     a2_same_cases      60/120 (50%)  reweighted 50%  design side 6/60  tb side 54/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+code_4     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+code_5     a2_same_cases      60/120 (50%)  reweighted 50%  design side 2/60  tb side 58/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+code_6     a2_same_cases      60/120 (50%)  reweighted 50%  design side 6/60  tb side 54/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_1     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_2     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_3     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_4     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_5     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_6     a2_same_cases      60/120 (50%)  reweighted 50%  design side 0/60  tb side 60/60  CAS 2/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34

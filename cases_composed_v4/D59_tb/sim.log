@@ -1,0 +1,13 @@
+Mismatch at time 45. Inputs reset=0, block1_in=24, block2_in_hi=00895e818484d609b1f0566306b97b0d46df998db2c284658937521200f3e301, block4_state_hi=1, block5_in_hi=36, block6_in_hi=5, block7_in_hi=1462df78c7cfde9f9e33724c6, block8_in_hi=5d513d2aa72aff7e5bbd27277. Got block6_pos=0, block8_out=772725eed3f7faa72aa5e455d. Expected block6_pos=0, block8_out=f72725eed3f7faa72aa5e455d.
+Mismatch at time 60. Inputs reset=0, block1_in=8f, block2_in_hi=393069f2e77696cef4007ae8e2ca4ec52e58495cde8e28bd96ab582db2a72665, block4_state_hi=1, block5_in_hi=0a, block6_in_hi=0, block7_in_hi=0557845aacecccc9dcb203e96, block8_in_hi=386bc380da9a7d653359fdd6b. Got block6_pos=0, block8_out=eb5dfcd66535f2cad80e1eb0e. Expected block6_pos=0, block8_out=6b5dfcd66535f2cad80e1eb0e.
+Mismatch at time 95. Inputs reset=0, block1_in=86, block2_in_hi=071a0c8ece2ff29c7d3599fa937dbc2639961773d18bb4a39799a82fd9d292b3, block4_state_hi=1, block5_in_hi=04, block6_in_hi=7, block7_in_hi=1f3091ae62d28db5a14cfc129, block8_in_hi=5ed536cdab29fb665da8ae2b5. Got block6_pos=0, block8_out=56a3a8add336fca6ad9b655bd. Expected block6_pos=0, block8_out=d6a3a8add336fca6ad9b655bd.
+Mismatch at time 100. Inputs reset=0, block1_in=86, block2_in_hi=071a0c8ece2ff29c7d3599fa937dbc2639961773d18bb4a39799a82fd9d292b3, block4_state_hi=1, block5_in_hi=04, block6_in_hi=7, block7_in_hi=1f3091ae62d28db5a14cfc129, block8_in_hi=5ed536cdab29fb665da8ae2b5. Got block6_pos=0, block8_out=56a3a8add336fca6ad9b655bd. Expected block6_pos=0, block8_out=d6a3a8add336fca6ad9b655bd.
+Mismatch at time 105. Inputs reset=0, block1_in=79, block2_in_hi=2231ff44e8740cd015090b2a55f6adab076fcf0e6e5daddccd5ebc9afedf72fd, block4_state_hi=1, block5_in_hi=16, block6_in_hi=6, block7_in_hi=18531340a5b6fb9b69c0e8a38, block8_in_hi=1dc2bc4b84a74bf9449c65d93. Got block6_pos=0, block8_out=e4dd31c914fe97290e91ea1dc. Expected block6_pos=0, block8_out=64dd31c914fe97290e91ea1dc.
+tb.sv:66: $finish called at 30042 (1ps)
+Hint: Output 'block6_pos' has no mismatches.
+Hint: Output 'block8_out' has 1518 mismatches. First mismatch occurred at time 45.
+Hint: Total mismatched samples is 1518 out of 6008 samples
+
+SIMULATION FAILED - 1518 MISMATCHES DETECTED, FIRST AT TIME 45
+Simulation finished at 30042 ps
+Mismatches: 1518 in 6008 samples

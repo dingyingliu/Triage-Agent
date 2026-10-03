@@ -1,0 +1,13 @@
+Mismatch at time 45. Inputs reset=0, block1_sel=4, block1_data0=1, block1_data1=9, block1_data2=3, block1_data3=d, block1_data4=d, block1_data5=5, block2_d_hi=2, block3_in_hi=0f3e30106d7cd0d3b23f176, block4_c=3d, block4_d=ed, block6_in_hi=0, block7_bump_right=1, block8_in2=0, block9_in_hi=45. Got block8_out=0, block9_out=ffffff8a. Expected block8_out=0, block9_out=0000008a.
+Mismatch at time 50. Inputs reset=0, block1_sel=4, block1_data0=1, block1_data1=9, block1_data2=3, block1_data3=d, block1_data4=d, block1_data5=5, block2_d_hi=2, block3_in_hi=0f3e30106d7cd0d3b23f176, block4_c=3d, block4_d=ed, block6_in_hi=0, block7_bump_right=1, block8_in2=0, block9_in_hi=45. Got block8_out=0, block9_out=ffffff8a. Expected block8_out=0, block9_out=0000008a.
+Mismatch at time 55. Inputs reset=0, block1_sel=5, block1_data0=7, block1_data1=2, block1_data2=f, block1_data3=2, block1_data4=e, block1_data5=8, block2_d_hi=5, block3_in_hi=e58495cde8e28bd96ab582d, block4_c=65, block4_d=63, block6_in_hi=2, block7_bump_right=0, block8_in2=0, block9_in_hi=2a. Got block8_out=0, block9_out=00000054. Expected block8_out=0, block9_out=ffffff54.
+Mismatch at time 60. Inputs reset=0, block1_sel=5, block1_data0=7, block1_data1=2, block1_data2=f, block1_data3=2, block1_data4=e, block1_data5=8, block2_d_hi=5, block3_in_hi=e58495cde8e28bd96ab582d, block4_c=65, block4_d=63, block6_in_hi=2, block7_bump_right=0, block8_in2=0, block9_in_hi=2a. Got block8_out=0, block9_out=00000054. Expected block8_out=0, block9_out=ffffff54.
+Mismatch at time 65. Inputs reset=0, block1_sel=6, block1_data0=3, block1_data1=d, block1_data2=3, block1_data3=b, block1_data4=5, block1_data5=2, block2_d_hi=e, block3_in_hi=effe91de7c572cf11844923, block4_c=0a, block4_d=ca, block6_in_hi=0, block7_bump_right=0, block8_in2=0, block9_in_hi=41. Got block8_out=0, block9_out=ffffff82. Expected block8_out=0, block9_out=00000082.
+tb.sv:98: $finish called at 30042 (1ps)
+Hint: Output 'block8_out' has no mismatches.
+Hint: Output 'block9_out' has 3044 mismatches. First mismatch occurred at time 45.
+Hint: Total mismatched samples is 3044 out of 6008 samples
+
+SIMULATION FAILED - 3044 MISMATCHES DETECTED, FIRST AT TIME 45
+Simulation finished at 30042 ps
+Mismatches: 3044 in 6008 samples

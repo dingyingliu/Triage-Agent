@@ -1,0 +1,65 @@
+marks of the new kinds already in clean modules (they cancel out): {('modules_v3', 'never read'): 3, ('modules_v3', 'output read inside'): 5, ('modules_v3_gemini', 'output read inside'): 11}
+wrong-signal edits in the 56 Sonnet modules: 294 pass the lint: 52 in 21 modules
+  rejected for: input or input bit no longer read 87
+  rejected for: an operand repeated by the change 81
+  rejected for: output newly read inside the module 66
+  rejected for: a name that differs from its sibling lines 39
+  rejected for: signal never read 31
+  rejected for: a name repeated among sibling lines 25
+  rejected for: signal used above its declaration 9
+  rejected for: a signal and its inverse in one AND term 7
+  rejected for: a target assigned differently 2
+  rejected for: identical branches 1
+the edits that pass:
+   020_mt2015_eq2.sv  | assign z = ~(diff_bits[1] | diff_bits[0]);                   -> assign z = ~(A[1] | diff_bits[0]);
+   020_mt2015_eq2.sv  | assign z = ~(diff_bits[1] | diff_bits[0]);                   -> assign z = ~(diff_bits[1] | B[0]);
+   027_fadd.sv        | assign sum  = axb ^ cin;                                     -> assign sum  = axb ^ a;
+   030_popcount255.sv | total = total + part[j];                                     -> total = v + part[j];
+   030_popcount255.sv | assign out = total;                                          -> assign out = v;
+   033_ece241_2014_q1 | assign s = total;                                            -> assign s = a;
+   052_gates100.sv    | acc = acc + {6'd0, in[idx]};                                 -> acc = ones_count + {6'd0, in[idx]};
+   052_gates100.sv    | assign out_and = (ones_count == 7'd100);                     -> assign out_and = (acc == 7'd100);
+   052_gates100.sv    | assign out_or  = (ones_count != 7'd0);                       -> assign out_or  = (acc != 7'd0);
+   052_gates100.sv    | assign out_xor = ones_count[0];                              -> assign out_xor = acc[0];
+   055_conditional.sv | wire [7:0] lo_ab = (b < a) ? b : a;                          -> wire [7:0] lo_ab = (c < a) ? b : a;
+   055_conditional.sv | wire [7:0] lo_cd = (d < c) ? d : c;                          -> wire [7:0] lo_cd = (a < c) ? d : c;
+   055_conditional.sv | wire [7:0] lo_cd = (d < c) ? d : c;                          -> wire [7:0] lo_cd = (d < lo_ab) ? d : c;
+   055_conditional.sv | wire [7:0] lo_cd = (d < c) ? d : c;                          -> wire [7:0] lo_cd = (d < c) ? lo_ab : c;
+   055_conditional.sv | assign min = (lo_cd < lo_ab) ? lo_cd : lo_ab;                -> assign min = (d < lo_ab) ? lo_cd : lo_ab;
+   055_conditional.sv | assign min = (lo_cd < lo_ab) ? lo_cd : lo_ab;                -> assign min = (lo_cd < c) ? lo_cd : lo_ab;
+   055_conditional.sv | assign min = (lo_cd < lo_ab) ? lo_cd : lo_ab;                -> assign min = (lo_cd < lo_ab) ? c : lo_ab;
+   057_kmap2.sv       | assign out = (~c & ~b) | (~d & ~a) | (a & c & d) | (b & c &  -> assign out = (~r & ~b) | (~d & ~a) | (a & c & d) | (b & c & 
+   057_kmap2.sv       | assign out = (~c & ~b) | (~d & ~a) | (a & c & d) | (b & c &  -> assign out = (~c & ~b) | (~r & ~a) | (a & c & d) | (b & c & 
+   058_alwaysblock2.s | out_always_ff <= diff;                                       -> out_always_ff <= b;
+   072_thermostat.sv  | wire [1:0] sel = {mode, 1'b0};                               -> wire [1:0] sel = {too_cold, 1'b0};
+   072_thermostat.sv  | case (mode)                                                  -> case (too_hot)
+   072_thermostat.sv  | assign heater = h_r;                                         -> assign heater = fan_on;
+   072_thermostat.sv  | assign fan = h_r | a_r | fan_on;                             -> assign fan = mode | a_r | fan_on;
+   074_ece241_2014_q4 | wire nxt_x  = xr ^ x;                                        -> wire nxt_x  = ar ^ x;
+   074_ece241_2014_q4 | wire nxt_a  = x & ~ar;                                       -> wire nxt_a  = orr & ~ar;
+   074_ece241_2014_q4 | wire nxt_a  = x & ~ar;                                       -> wire nxt_a  = x & ~xr;
+   074_ece241_2014_q4 | wire nxt_o  = x | ~orr;                                      -> wire nxt_o  = nxt_a | ~orr;
+   074_ece241_2014_q4 | wire nxt_o  = x | ~orr;                                      -> wire nxt_o  = x | ~nxt_x;
+   074_ece241_2014_q4 | assign z = ~(xr | ar | orr);                                 -> assign z = ~(xr | nxt_o | orr);
+   074_ece241_2014_q4 | assign z = ~(xr | ar | orr);                                 -> assign z = ~(xr | ar | nxt_x);
+   092_gatesv100.sv   | assign out_any[g] = in[g] | in[g-1];                         -> assign out_any[g] = in[g] | up_shift[g-1];
+   118_history_shift. | 2'b01:        nxt = {predict_history[30:0], predict_taken};  -> 2'b01:        nxt = {train_history[30:0], predict_taken};
+   118_history_shift. | default:      nxt = predict_history;                         -> default:      nxt = train_history;
+   119_fsm3.sv        | assign out = &cur;                                           -> assign out = &nxt;
+   120_fsm3s.sv       | case ({cur, in})                                             -> case ({nxt, in})
+   120_fsm3s.sv       | assign out = &cur;                                           -> assign out = &nxt;
+   124_rule110.sv     | wire [511:0] nxt = ~((lft & q & rgt) | (~q & ~rgt));         -> wire [511:0] nxt = ~((lft & data & rgt) | (~q & ~rgt));
+   127_lemmings1.sv   | facing_right <= facing_right ^ flip;                         -> facing_right <= bump_right ^ flip;
+   128_fsm_ps2.sv     | assign done = oh[3];                                         -> assign done = nxt[3];
+   142_lemmings2.sv   | fall <= ~ground;                                             -> fall <= ~dir;
+   142_lemmings2.sv   | if (ground && !fall) begin                                   -> if (bump_right && !fall) begin
+   142_lemmings2.sv   | if (ground && !fall) begin                                   -> if (ground && !dir) begin
+   142_lemmings2.sv   | else if (dir == 1'b1 && bump_right) dir <= 1'b0;             -> else if (ground == 1'b1 && bump_right) dir <= 1'b0;
+   147_circuit10.sv   | assign state = mem;                                          -> assign state = b;
+   152_lemmings3.sv   | nd = dir;                                                    -> nd = ground;
+   152_lemmings3.sv   | case (mode)                                                  -> case (nm)
+   152_lemmings3.sv   | else if (dir ? bump_right : bump_left) begin                 -> else if (nd ? bump_right : bump_left) begin
+   152_lemmings3.sv   | nd = ~dir;                                                   -> nd = ~dig;
+   155_lemmings4.sv   | case (cur)                                                   -> case (nxt)
+   155_lemmings4.sv   | if (falling) begin                                           -> if (bump_left) begin
+   155_lemmings4.sv   | assign aaah = falling;                                       -> assign aaah = ground;

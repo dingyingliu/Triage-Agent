@@ -1,0 +1,13 @@
+Mismatch at time 45. Inputs reset=0, block1_in1=0, block1_in2=1, block1_in3=1, block2_in_hi=3, block3_d_hi=0d, block6_mode=1, block6_too_cold=1, block6_too_hot=0, block7_A_hi=1, block7_B_hi=1, block8_c=0. Got block5_out_always_comb=1, block8_q=0. Expected block5_out_always_comb=1, block8_q=1.
+Mismatch at time 55. Inputs reset=0, block1_in1=1, block1_in2=0, block1_in3=1, block2_in_hi=2, block3_d_hi=05, block6_mode=0, block6_too_cold=1, block6_too_hot=1, block7_A_hi=0, block7_B_hi=1, block8_c=0. Got block5_out_always_comb=1, block8_q=0. Expected block5_out_always_comb=1, block8_q=1.
+Mismatch at time 60. Inputs reset=0, block1_in1=1, block1_in2=0, block1_in3=1, block2_in_hi=2, block3_d_hi=05, block6_mode=0, block6_too_cold=1, block6_too_hot=1, block7_A_hi=0, block7_B_hi=1, block8_c=0. Got block5_out_always_comb=1, block8_q=0. Expected block5_out_always_comb=1, block8_q=1.
+Mismatch at time 70. Inputs reset=0, block1_in1=0, block1_in2=1, block1_in3=0, block2_in_hi=1, block3_d_hi=2d, block6_mode=1, block6_too_cold=1, block6_too_hot=0, block7_A_hi=0, block7_B_hi=0, block8_c=0. Got block5_out_always_comb=1, block8_q=1. Expected block5_out_always_comb=1, block8_q=0.
+Mismatch at time 85. Inputs reset=0, block1_in1=0, block1_in2=0, block1_in3=0, block2_in_hi=2, block3_d_hi=01, block6_mode=0, block6_too_cold=0, block6_too_hot=1, block7_A_hi=1, block7_B_hi=0, block8_c=0. Got block5_out_always_comb=1, block8_q=0. Expected block5_out_always_comb=1, block8_q=1.
+tb.sv:82: $finish called at 30042 (1ps)
+Hint: Output 'block5_out_always_comb' has no mismatches.
+Hint: Output 'block8_q' has 1088 mismatches. First mismatch occurred at time 45.
+Hint: Total mismatched samples is 1088 out of 6008 samples
+
+SIMULATION FAILED - 1088 MISMATCHES DETECTED, FIRST AT TIME 45
+Simulation finished at 30042 ps
+Mismatches: 1088 in 6008 samples

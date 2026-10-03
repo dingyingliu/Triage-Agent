@@ -1,0 +1,19 @@
+prompt characters per case in cases_composed_v4: median 26512, largest 38478
+model                  weights tier      main run        cost at main-run answer length  at twice that
+ grok-4.7              closed  frontier  99% Easy     $                         2.57 $         3.10
+*gemini-3.1-pro        closed  frontier  98% Easy     $                         2.21 $         2.63
+*gemini-3.8-flash      closed  mid       96% Easy     $                         0.81 $         0.95
+ gpt-6-astra           closed  frontier  96% Easy     $                         9.42 $        10.13
+*glm-5.3               open    mid       95% Easy     $                         1.05 $         1.11
+*gpt-6.1-sol           closed  frontier  95% Easy     $                         1.88 $         2.01
+*mimo-v2.6-pro         open    mid       92% Unclear  $                         0.36 $         0.38
+*qwen3.8-27b           open    mid       88% Unclear  $                         0.48 $         0.62
+*gpt-6-luna            closed  cheap     86% Unclear  $                         0.09 $         0.10
+ qwen3.8-flash         open    cheap     80% Gap      $                         0.15 $         0.17
+*minimax-m3            open    mid       79% Gap      $                         0.26 $         0.30
+ kimi-k3               open    frontier  78% Gap      $                         2.15 $         2.40
+ deepseek-v4.1-flash   open    cheap     71% Gap      $                         0.24 $         0.26
+*glm-5.3-flash         open    cheap     71% Gap      $                         0.12 $         0.13
+ kimi-k2.6             open    mid       70% Gap      $                         1.14 $         1.62
+*deepseek-v4-pro       open    cheap     66% Gap      $                         0.16 $         0.17
+chosen 10 models, 40 pairs (80 cases): $7.42 at the main run's answer lengths, $8.39 at twice those

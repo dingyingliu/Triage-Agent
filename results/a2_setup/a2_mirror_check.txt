@@ -1,0 +1,4 @@
+cases_composed_v4: 40 pairs, logs that are not exact mirror images: 1 ['D55']
+work/a2_cands: 112 pairs, logs that are not exact mirror images: 2 ['D55', 'D147']
+work/a2_gemini_cases: 110 pairs, logs that are not exact mirror images: 6 ['D06', 'D16', 'D28', 'D33', 'D38', 'D67']
+work/a2_same_cases: 97 pairs, logs that are not exact mirror images: 4 ['D42', 'D62', 'D72', 'D103']

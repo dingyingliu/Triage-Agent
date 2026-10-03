@@ -1,0 +1,13 @@
+Mismatch at time 80. Inputs reset=0, block1_a=cf, block1_b=23, block1_c=0a, block1_d=ca, block2_a=0, block3_p1a=0, block3_p1b=0, block3_p1f=1, block3_p2c=0, block4_in_hi=0, block5_d_hi=09, block8_in_hi=3, block9_a=0, block10_a_hi=2. Got block9_sum=0, block10_q=2066. Expected block9_sum=1, block10_q=2066.
+Mismatch at time 135. Inputs reset=0, block1_a=c3, block1_b=56, block1_c=4e, block1_d=67, block2_a=0, block3_p1a=0, block3_p1b=0, block3_p1f=1, block3_p2c=0, block4_in_hi=4, block5_d_hi=13, block8_in_hi=4, block9_a=1, block10_a_hi=3. Got block9_sum=1, block10_q=c526. Expected block9_sum=0, block10_q=2f19.
+Mismatch at time 140. Inputs reset=0, block1_a=c3, block1_b=56, block1_c=4e, block1_d=67, block2_a=0, block3_p1a=0, block3_p1b=0, block3_p1f=1, block3_p2c=0, block4_in_hi=4, block5_d_hi=13, block8_in_hi=4, block9_a=1, block10_a_hi=3. Got block9_sum=1, block10_q=c526. Expected block9_sum=0, block10_q=2f19.
+Mismatch at time 295. Inputs reset=0, block1_a=ed, block1_b=52, block1_c=f8, block1_d=8d, block2_a=0, block3_p1a=0, block3_p1b=0, block3_p1f=0, block3_p2c=0, block4_in_hi=7, block5_d_hi=6a, block8_in_hi=4, block9_a=0, block10_a_hi=0. Got block9_sum=0, block10_q=1232. Expected block9_sum=1, block10_q=1232.
+Mismatch at time 300. Inputs reset=0, block1_a=ed, block1_b=52, block1_c=f8, block1_d=8d, block2_a=0, block3_p1a=0, block3_p1b=0, block3_p1f=0, block3_p2c=0, block4_in_hi=7, block5_d_hi=6a, block8_in_hi=4, block9_a=0, block10_a_hi=0. Got block9_sum=0, block10_q=1232. Expected block9_sum=1, block10_q=1232.
+tb.sv:94: $finish called at 30042 (1ps)
+Hint: Output 'block9_sum' has 307 mismatches. First mismatch occurred at time 80.
+Hint: Output 'block10_q' has 145 mismatches. First mismatch occurred at time 135.
+Hint: Total mismatched samples is 307 out of 6008 samples
+
+SIMULATION FAILED - 307 MISMATCHES DETECTED, FIRST AT TIME 80
+Simulation finished at 30042 ps
+Mismatches: 307 in 6008 samples

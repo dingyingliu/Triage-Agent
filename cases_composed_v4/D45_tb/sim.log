@@ -1,0 +1,15 @@
+Mismatch at time 80. Inputs reset=0, block1_in=0557845aacecccc9dcb203e96, block3_b=1, block3_c=1, block3_d=1, block5_b=1, block6_x2=1, block7_b=0. Got block8_walk_left=1, block8_walk_right=0, block8_aaah=0, block8_digging=0. Expected block8_walk_left=0, block8_walk_right=1, block8_aaah=0, block8_digging=0.
+Mismatch at time 85. Inputs reset=0, block1_in=de7c572cf118449230509650a, block3_b=0, block3_c=0, block3_d=0, block5_b=0, block6_x2=1, block7_b=0. Got block8_walk_left=1, block8_walk_right=0, block8_aaah=0, block8_digging=0. Expected block8_walk_left=0, block8_walk_right=1, block8_aaah=0, block8_digging=0.
+Mismatch at time 120. Inputs reset=0, block1_in=7cfc4569fae7d945cadcbc05b, block3_b=1, block3_c=1, block3_d=0, block5_b=1, block6_x2=1, block7_b=0. Got block8_walk_left=1, block8_walk_right=0, block8_aaah=0, block8_digging=0. Expected block8_walk_left=0, block8_walk_right=1, block8_aaah=0, block8_digging=0.
+Mismatch at time 125. Inputs reset=0, block1_in=26457edc8bb825a771ef2ed3d, block3_b=0, block3_c=0, block3_d=1, block5_b=1, block6_x2=1, block7_b=1. Got block8_walk_left=1, block8_walk_right=0, block8_aaah=0, block8_digging=0. Expected block8_walk_left=0, block8_walk_right=1, block8_aaah=0, block8_digging=0.
+Mismatch at time 210. Inputs reset=0, block1_in=35d7199ba2f3ab35e7d4779fa, block3_b=1, block3_c=0, block3_d=1, block5_b=1, block6_x2=0, block7_b=0. Got block8_walk_left=1, block8_walk_right=0, block8_aaah=0, block8_digging=0. Expected block8_walk_left=0, block8_walk_right=1, block8_aaah=0, block8_digging=0.
+tb.sv:72: $finish called at 30042 (1ps)
+Hint: Output 'block8_walk_left' has 98 mismatches. First mismatch occurred at time 80.
+Hint: Output 'block8_walk_right' has 98 mismatches. First mismatch occurred at time 80.
+Hint: Output 'block8_aaah' has no mismatches.
+Hint: Output 'block8_digging' has no mismatches.
+Hint: Total mismatched samples is 98 out of 6008 samples
+
+SIMULATION FAILED - 98 MISMATCHES DETECTED, FIRST AT TIME 80
+Simulation finished at 30042 ps
+Mismatches: 98 in 6008 samples

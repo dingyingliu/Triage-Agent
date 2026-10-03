@@ -1,0 +1,13 @@
+Mismatch at time 4940. Inputs reset=0, block1_in=7a, block2_a=0, block3_a=1, block4_sel=3, block4_data0=9, block4_data1_hi=6, block4_data2_hi=0, block4_data3_hi=2, block4_data4_hi=0, block4_data5_hi=1, block5_code_hi=4, block6_c=0, block7_in1=0, block7_in2=0, block8_a=1. Got block8_out_assign=0, block8_out_alwaysblock=0. Expected block8_out_assign=1, block8_out_alwaysblock=1.
+Mismatch at time 23315. Inputs reset=0, block1_in=59, block2_a=7, block3_a=1, block4_sel=1, block4_data0=2, block4_data1_hi=2, block4_data2_hi=7, block4_data3_hi=6, block4_data4_hi=1, block4_data5_hi=0, block5_code_hi=4, block6_c=0, block7_in1=1, block7_in2=0, block8_a=1. Got block8_out_assign=1, block8_out_alwaysblock=1. Expected block8_out_assign=0, block8_out_alwaysblock=0.
+Mismatch at time 23320. Inputs reset=0, block1_in=59, block2_a=7, block3_a=1, block4_sel=1, block4_data0=2, block4_data1_hi=2, block4_data2_hi=7, block4_data3_hi=6, block4_data4_hi=1, block4_data5_hi=0, block5_code_hi=4, block6_c=0, block7_in1=1, block7_in2=0, block8_a=1. Got block8_out_assign=1, block8_out_alwaysblock=1. Expected block8_out_assign=0, block8_out_alwaysblock=0.
+Mismatch at time 23885. Inputs reset=0, block1_in=80, block2_a=0, block3_a=0, block4_sel=1, block4_data0=f, block4_data1_hi=2, block4_data2_hi=7, block4_data3_hi=0, block4_data4_hi=0, block4_data5_hi=1, block5_code_hi=4, block6_c=0, block7_in1=0, block7_in2=0, block8_a=1. Got block8_out_assign=0, block8_out_alwaysblock=0. Expected block8_out_assign=1, block8_out_alwaysblock=1.
+Mismatch at time 23890. Inputs reset=0, block1_in=80, block2_a=0, block3_a=0, block4_sel=1, block4_data0=f, block4_data1_hi=2, block4_data2_hi=7, block4_data3_hi=0, block4_data4_hi=0, block4_data5_hi=1, block5_code_hi=4, block6_c=0, block7_in1=0, block7_in2=0, block8_a=1. Got block8_out_assign=0, block8_out_alwaysblock=0. Expected block8_out_assign=1, block8_out_alwaysblock=1.
+tb.sv:98: $finish called at 30042 (1ps)
+Hint: Output 'block8_out_assign' has 9 mismatches. First mismatch occurred at time 4940.
+Hint: Output 'block8_out_alwaysblock' has 9 mismatches. First mismatch occurred at time 4940.
+Hint: Total mismatched samples is 9 out of 6008 samples
+
+SIMULATION FAILED - 9 MISMATCHES DETECTED, FIRST AT TIME 4940
+Simulation finished at 30042 ps
+Mismatches: 9 in 6008 samples

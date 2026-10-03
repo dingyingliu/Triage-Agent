@@ -1,0 +1,16 @@
+Mismatch at time 180. Inputs reset=0, block1_in=b, block2_in_hi=2, block4_in_hi=2, block5_x=1, block6_bump_left=1, block7_a=2, block7_b_hi=1, block8_a_hi=1. Got block6_aaah=0, block7_out_or_bitwise=2, block7_out_or_logical=1, block7_out_not=2d, block8_q=5a0e. Expected block6_aaah=0, block7_out_or_bitwise=3, block7_out_or_logical=1, block7_out_not=25, block8_q=27d4.
+Mismatch at time 185. Inputs reset=0, block1_in=9, block2_in_hi=0, block4_in_hi=0, block5_x=0, block6_bump_left=1, block7_a=6, block7_b_hi=0, block8_a_hi=2. Got block6_aaah=0, block7_out_or_bitwise=6, block7_out_or_logical=1, block7_out_not=39, block8_q=64ce. Expected block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=31, block8_q=2066.
+Mismatch at time 200. Inputs reset=0, block1_in=3, block2_in_hi=2, block4_in_hi=2, block5_x=1, block6_bump_left=0, block7_a=6, block7_b_hi=0, block8_a_hi=1. Got block6_aaah=0, block7_out_or_bitwise=6, block7_out_or_logical=1, block7_out_not=39, block8_q=5a0e. Expected block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=31, block8_q=27d4.
+Mismatch at time 205. Inputs reset=0, block1_in=4, block2_in_hi=3, block4_in_hi=0, block5_x=1, block6_bump_left=1, block7_a=5, block7_b_hi=1, block8_a_hi=1. Got block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=2a, block8_q=5a0e. Expected block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=22, block8_q=27d4.
+Mismatch at time 210. Inputs reset=0, block1_in=4, block2_in_hi=3, block4_in_hi=0, block5_x=1, block6_bump_left=1, block7_a=5, block7_b_hi=1, block8_a_hi=1. Got block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=2a, block8_q=5a0e. Expected block6_aaah=0, block7_out_or_bitwise=7, block7_out_or_logical=1, block7_out_not=22, block8_q=27d4.
+tb.sv:79: $finish called at 30042 (1ps)
+Hint: Output 'block6_aaah' has no mismatches.
+Hint: Output 'block7_out_or_bitwise' has 711 mismatches. First mismatch occurred at time 180.
+Hint: Output 'block7_out_or_logical' has 45 mismatches. First mismatch occurred at time 435.
+Hint: Output 'block7_out_not' has 1462 mismatches. First mismatch occurred at time 180.
+Hint: Output 'block8_q' has 1462 mismatches. First mismatch occurred at time 180.
+Hint: Total mismatched samples is 1462 out of 6008 samples
+
+SIMULATION FAILED - 1462 MISMATCHES DETECTED, FIRST AT TIME 180
+Simulation finished at 30042 ps
+Mismatches: 1462 in 6008 samples

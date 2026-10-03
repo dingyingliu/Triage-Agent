@@ -1,0 +1,3 @@
+112 candidate faults, both taggers on model claude-opus-5-5. Agreement 111 of 112, Cohen's kappa 0.98
+disagree: [('D132', 'Claude Code behavioural', 'second literal')]
+literal by both: 66 behavioural by both: 45

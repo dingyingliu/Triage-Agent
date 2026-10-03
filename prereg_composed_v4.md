@@ -134,3 +134,32 @@ Grok 4.7, which screened the modules for spec problems, is not among the judged 
 
 Budget. The estimate for 80 cases and 10 models is $7.82 to $8.78 (work/model_set_estimate.txt), redone on the final
 set before the run. The run stops by itself at $10.
+
+Added 3 October 2026, 10.30 UTC, before the hunt and before any judge call. One rule and the facts of the built sets.
+
+Mirror logs. Checking the chosen pairs showed one (D55) whose design-side log shows an unknown value under Expected
+that its twin does not, because the canonical reference leaves a value unknown where the rewritten design sets it. A
+pair is now used only if its two logs are exact mirror images, with Got and Expected swapped on every mismatch line
+and everything else identical. select_a2.py leaves such a design out, and score_rules.py leaves such a pair out of
+scoring. In the real set D102 took the place of D55.
+
+The built sets.
+- Candidates (work/a2_cands). 112 of the 150 designs have a usable fault, in 32 modules.
+- Tags (results/tags_v4/). Claude Code and the second tagger, both on model claude-opus-5-5, agree on 111 of the 112
+  faults (Cohen's kappa 0.98). The one they disagree on (D132) is left out. Claude Code's tags were committed before
+  the second tagger started, and the second tagger got the definition above and nothing else.
+- Real set (cases_composed_v4/, chosen by select_a2.py, decisions in selection.csv). 40 pairs in 25 modules, no
+  module with more than two faults, 3 modules with a fault in each half. Behavioural half, 13 wrong signals, 2
+  deleted case arms, 2 index changes, 1 changed constant, 1 reset value and 1 arithmetic operator. Literal half, 13
+  changed constants, 4 wrong signals, 1 deleted case arm, 1 index change and 1 negation. Designs have 6 to 12 modules
+  and 150 to 417 lines. All 40 pairs have logs that are exact mirror images.
+- Gemini-pool held-out set (work/a2_gemini_cases). 110 pairs in 40 modules, 103 used (6 without mirror logs, 1
+  sharing a fault with the real set). The module popcount255 has no fault in it, because Yosys cannot read its
+  Gemini rewrite for the loop check. Above 60% means at least 124 of 206 cases right. A rule that flips a coin
+  reaches that about 2 times in 1,000.
+- Same-pool held-out set (work/a2_same_cases). 97 pairs in 32 modules, 60 used (4 without mirror logs, 34 sharing a
+  fault with the real set, 1 of them both).
+- The 12 frozen rules on these sets (work/score_a2/). With the spec removed every rule scores 50% on all three
+  sets. With the spec, spec_2 scores 68% on the real set (it names 14 of the 40 design-side cases and no
+  testbench-side case), 57% on the Gemini-pool set and 74% on the same-pool set.
+- Cost on the final 80 cases with the 10 models, $7.42 to $8.39 (work/model_set_estimate_final.txt).

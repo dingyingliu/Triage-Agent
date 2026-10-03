@@ -1,0 +1,14 @@
+Mismatch at time 50. Inputs reset=0, block1_x=4, block2_b=1, block3_a=d609, block3_b=5663, block3_c_hi=7b0d, block3_d_hi=198d, block3_e_hi=0465, block3_f_hi=5212, block3_g=e301, block3_h_hi=4d0d, block3_i_hi=7176, block3_sel=d, block4_x=1, block5_in_hi=0, block6_state=1, block7_d=0, block8_a=1, block9_in_hi=272aff7e5bbd272778932d612. Got block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=1. Expected block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=0.
+Mismatch at time 55. Inputs reset=0, block1_x=2, block2_b=0, block3_a=7ae8, block3_b=4ec5, block3_c_hi=495c, block3_d_hi=28bd, block3_e_hi=582d, block3_f_hi=2665, block3_g=6263, block3_h_hi=070a, block3_i_hi=2280, block3_sel=0, block4_x=0, block5_in_hi=1, block6_state=2, block7_d=1, block8_a=1, block9_in_hi=3359fdd6beaa62ad581174a02. Got block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=1. Expected block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=0.
+Mismatch at time 60. Inputs reset=0, block1_x=2, block2_b=0, block3_a=7ae8, block3_b=4ec5, block3_c_hi=495c, block3_d_hi=28bd, block3_e_hi=582d, block3_f_hi=2665, block3_g=6263, block3_h_hi=070a, block3_i_hi=2280, block3_sel=0, block4_x=0, block5_in_hi=1, block6_state=2, block7_d=1, block8_a=1, block9_in_hi=3359fdd6beaa62ad581174a02. Got block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=1. Expected block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=0.
+Mismatch at time 65. Inputs reset=0, block1_x=d, block2_b=1, block3_a=4923, block3_b=650a, block3_c_hi=0aca, block3_d_hi=4c3c, block3_e_hi=3df2, block3_f_hi=618a, block3_g=b341, block3_h_hi=34d8, block3_i_hi=7378, block3_sel=9, block4_x=1, block5_in_hi=2, block6_state=2, block7_d=0, block8_a=0, block9_in_hi=285d79a0bb897be7142f24185. Got block8_out_assign=1, block8_out_always_comb=1, block9_out_xor=1. Expected block8_out_assign=1, block8_out_always_comb=1, block9_out_xor=0.
+Mismatch at time 80. Inputs reset=0, block1_x=b, block2_b=0, block3_a=327e, block3_b=4b15, block3_c_hi=1bf1, block3_d_hi=4bd9, block3_e_hi=0762, block3_f_hi=7b4c, block3_g=559f, block3_h_hi=218f, block3_i_hi=29f8, block3_sel=7, block4_x=1, block5_in_hi=0, block6_state=3, block7_d=1, block8_a=1, block9_in_hi=0ebfec0d7a8c7fc514b212f96. Got block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=0. Expected block8_out_assign=0, block8_out_always_comb=0, block9_out_xor=1.
+tb.sv:113: $finish called at 30042 (1ps)
+Hint: Output 'block8_out_assign' has no mismatches.
+Hint: Output 'block8_out_always_comb' has no mismatches.
+Hint: Output 'block9_out_xor' has 2992 mismatches. First mismatch occurred at time 50.
+Hint: Total mismatched samples is 2992 out of 6008 samples
+
+SIMULATION FAILED - 2992 MISMATCHES DETECTED, FIRST AT TIME 50
+Simulation finished at 30042 ps
+Mismatches: 2992 in 6008 samples

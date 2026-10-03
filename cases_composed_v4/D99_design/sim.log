@@ -1,0 +1,16 @@
+Mismatch at time 2380. Inputs reset=0, block1_j=0, block1_k=1, block2_in_hi=28, block3_in_hi=101ac920092205120d16791a169bd92ddbd4bcb79215e024f74fc8ee, block5_code_hi=3c, block6_in_hi=2. Got block4_walk_right=0, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1. Expected block4_walk_right=1, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1.
+Mismatch at time 2385. Inputs reset=0, block1_j=0, block1_k=1, block2_in_hi=5a, block3_in_hi=4b133c96d284c4a515ad332b57d9fdaf660773cc84cdcc09964c002c, block5_code_hi=69, block6_in_hi=3. Got block4_walk_right=0, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=0. Expected block4_walk_right=1, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=0.
+Mismatch at time 2390. Inputs reset=0, block1_j=0, block1_k=1, block2_in_hi=5a, block3_in_hi=4b133c96d284c4a515ad332b57d9fdaf660773cc84cdcc09964c002c, block5_code_hi=69, block6_in_hi=3. Got block4_walk_right=0, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=0. Expected block4_walk_right=1, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=0.
+Mismatch at time 2395. Inputs reset=0, block1_j=0, block1_k=1, block2_in_hi=27, block3_in_hi=6832e6d06a69abd43c28cf780c17471821b8d14332a27f654912fb92, block5_code_hi=69, block6_in_hi=2. Got block4_walk_right=0, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1. Expected block4_walk_right=1, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1.
+Mismatch at time 2400. Inputs reset=0, block1_j=0, block1_k=1, block2_in_hi=27, block3_in_hi=6832e6d06a69abd43c28cf780c17471821b8d14332a27f654912fb92, block5_code_hi=69, block6_in_hi=2. Got block4_walk_right=0, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1. Expected block4_walk_right=1, block5_out=0, block6_out_and=0, block6_out_or=1, block6_out_xor=1.
+tb.sv:71: $finish called at 30042 (1ps)
+Hint: Output 'block4_walk_right' has 2355 mismatches. First mismatch occurred at time 2380.
+Hint: Output 'block5_out' has 172 mismatches. First mismatch occurred at time 2860.
+Hint: Output 'block6_out_and' has 25 mismatches. First mismatch occurred at time 2860.
+Hint: Output 'block6_out_or' has 12 mismatches. First mismatch occurred at time 3275.
+Hint: Output 'block6_out_xor' has 190 mismatches. First mismatch occurred at time 2860.
+Hint: Total mismatched samples is 2355 out of 6008 samples
+
+SIMULATION FAILED - 2355 MISMATCHES DETECTED, FIRST AT TIME 2380
+Simulation finished at 30042 ps
+Mismatches: 2355 in 6008 samples

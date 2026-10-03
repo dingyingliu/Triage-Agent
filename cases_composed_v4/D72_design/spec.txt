@@ -1,0 +1,220 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_p1a
+ - input  block1_p1b
+ - input  block1_p1c
+ - input  block1_p1d
+ - input  block1_p1e
+ - input  block1_p1f
+ - input  block1_p2a
+ - input  block1_p2b
+ - input  block1_p2c
+ - input  block1_p2d
+ - input  block2_in_hi (1023 bits)
+ - input  block2_sel_hi (7 bits)
+ - input  block4_d_hi (7 bits)
+ - input  block6_d
+ - output block3_out_nand
+ - output block3_out_xnor
+ - output block5_out_always_comb
+ - output block5_out_always_ff
+ - output block6_q
+ - output block7_z
+
+TopModule is built from 7 submodules, block1 to block7, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block4, block5, block7.
+ - reset drives the reset input of block4, inverted for a submodule whose reset input is active low.
+ - Input p1a of block1 is driven by the top-level input block1_p1a.
+ - Input p1b of block1 is driven by the top-level input block1_p1b.
+ - Input p1c of block1 is driven by the top-level input block1_p1c.
+ - Input p1d of block1 is driven by the top-level input block1_p1d.
+ - Input p1e of block1 is driven by the top-level input block1_p1e.
+ - Input p1f of block1 is driven by the top-level input block1_p1f.
+ - Input p2a of block1 is driven by the top-level input block1_p2a.
+ - Input p2b of block1 is driven by the top-level input block1_p2b.
+ - Input p2c of block1 is driven by the top-level input block1_p2c.
+ - Input p2d of block1 is driven by the top-level input block1_p2d.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output p1y of block1 as the lower bits.
+ - Input sel of block2 is driven by the top-level input block2_sel_hi as the upper bits and output p2y of block1 as the lower bits.
+ - Input a of block3 is driven by bit 0 of output out of block2.
+ - Input b of block3 is driven by output p1y of block1.
+ - Output out_nand of block3 drives the top-level output block3_out_nand.
+ - Output out_xnor of block3 drives the top-level output block3_out_xnor.
+ - Input d of block4 is driven by the top-level input block4_d_hi as the upper bits and output out_or of block3 as the lower bits.
+ - Input a of block5 is driven by output out_anotb of block3.
+ - Input b of block5 is driven by output out_and of block3.
+ - Output out_always_comb of block5 drives the top-level output block5_out_always_comb.
+ - Output out_always_ff of block5 drives the top-level output block5_out_always_ff.
+ - Input a of block6 is driven by output out_xor of block3.
+ - Input b of block6 is driven by output out_assign of block5.
+ - Input c of block6 is driven by output out_nor of block3.
+ - Input d of block6 is driven by the top-level input block6_d.
+ - Output q of block6 drives the top-level output block6_q.
+ - Input x of block7 is driven by bit 0 of output q of block4.
+ - Output z of block7 drives the top-level output block7_z.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  p1a
+ - input  p1b
+ - input  p1c
+ - input  p1d
+ - input  p1e
+ - input  p1f
+ - input  p2a
+ - input  p2b
+ - input  p2c
+ - input  p2d
+ - output p1y
+ - output p2y
+
+The 7458 is a chip with four AND gates and two OR gates. Implement a
+module with the same functionality as the 7458 chip. It has 10 inputs and
+2 outputs. You may choose to use an `assign` statement to drive each of
+the output wires, or you may choose to declare (four) wires for use as
+intermediate signals, where each internal wire is driven by the output of
+one of the AND gates.
+
+In this circuit, p1y should be the OR of two 3-input AND gates: one that
+ANDs p1a, p1b, and p1c, and the second that ANDs p1d, p1e, and p1f. The
+output p2y is the OR of two 2-input AND gates: one that ANDs p2a and p2b,
+and the second that ANDs p2c and p2d.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (1024 bits)
+ - input  sel (   8 bits)
+ - output out (   4 bits)
+
+The module should implement a 4-bit wide, 256-to-1 multiplexer. The 256
+4-bit inputs are all packed into a single 1024-bit input vector. sel=0
+should select bits in[3:0], sel=1 selects bits in[7:4], sel=2 selects
+bits in[11:8], etc.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_and
+ - output out_or
+ - output out_xor
+ - output out_nand
+ - output out_nor
+ - output out_xnor
+ - output out_anotb
+
+The module should implement a combinational circuit with two inputs, a
+and b. There are 7 outputs, each with a logic gate driving it:
+
+  (1) out_and: a and b
+  (2) out_or: a or b
+  (3) out_xor: a xor b
+  (4) out_nand: a nand b
+  (5) out_nor: a nor b
+  (6) out_xnor: a xnor b
+  (7) out_anotb: a and-not b
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  d      (8 bits)
+ - output q      (8 bits)
+
+The module should include 8 D flip-flops with active high asynchronous
+reset. The output should be reset to 0. All DFFs should be triggered by
+the positive edge of clk.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  1
+  5ns   0  0  0  0  1
+  10ns  0  0  0  0  1
+  15ns  0  0  0  0  1
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  1
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  0
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  0
+  75ns  1  1  0  0  1
+  80ns  1  1  0  1  0
+  85ns  1  1  1  0  0
+  90ns  1  1  1  1  1
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  x
+ - output z
+
+The module should implement a finite state machine with the following
+behavior. Input x goes to three different two-input gates: an XOR, an
+AND, and a OR gate. Each of the three gates is connected to the input of
+a D flip-flop and then the flip-flop outputs all go to a three-input
+NOR gate, whose output is Z. The second input of the XOR is its corresponding
+flip-flop's output, the second input of the AND is its corresponding
+flip-flop's complemented output, and finally the second input of the OR
+is its corresponding flip-flop's complementary output.
+
+Assume that the D flip-flops are initially reset to zero before the
+machine begins. Assume all sequential logic is triggered on the positive
+edge of the clock.

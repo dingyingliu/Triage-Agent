@@ -1,0 +1,13 @@
+Mismatch at time 85. Inputs reset=0, block1_mode=0, block1_too_cold=0, block1_too_hot=0, block1_fan_on=0, block2_in_hi=41, block3_a=0, block4_d_hi=78, block5_d=1, block6_c=1, block6_d=0, block7_in_hi=46. Got block6_out_n=0, block7_pos=0. Expected block6_out_n=1, block7_pos=2.
+Mismatch at time 130. Inputs reset=0, block1_mode=1, block1_too_cold=1, block1_too_hot=1, block1_fan_on=0, block2_in_hi=5b, block3_a=1, block4_d_hi=3f, block5_d=0, block6_c=0, block6_d=0, block7_in_hi=0e. Got block6_out_n=1, block7_pos=2. Expected block6_out_n=0, block7_pos=0.
+Mismatch at time 170. Inputs reset=0, block1_mode=0, block1_too_cold=1, block1_too_hot=0, block1_fan_on=1, block2_in_hi=5b, block3_a=1, block4_d_hi=59, block5_d=1, block6_c=0, block6_d=0, block7_in_hi=36. Got block6_out_n=0, block7_pos=0. Expected block6_out_n=1, block7_pos=2.
+Mismatch at time 175. Inputs reset=0, block1_mode=0, block1_too_cold=0, block1_too_hot=1, block1_fan_on=1, block2_in_hi=34, block3_a=0, block4_d_hi=28, block5_d=1, block6_c=1, block6_d=0, block7_in_hi=08. Got block6_out_n=0, block7_pos=0. Expected block6_out_n=1, block7_pos=4.
+Mismatch at time 210. Inputs reset=0, block1_mode=0, block1_too_cold=1, block1_too_hot=1, block1_fan_on=1, block2_in_hi=7a, block3_a=1, block4_d_hi=17, block5_d=1, block6_c=0, block6_d=0, block7_in_hi=75. Got block6_out_n=0, block7_pos=0. Expected block6_out_n=1, block7_pos=1.
+tb.sv:82: $finish called at 30042 (1ps)
+Hint: Output 'block6_out_n' has 1152 mismatches. First mismatch occurred at time 85.
+Hint: Output 'block7_pos' has 1141 mismatches. First mismatch occurred at time 85.
+Hint: Total mismatched samples is 1152 out of 6008 samples
+
+SIMULATION FAILED - 1152 MISMATCHES DETECTED, FIRST AT TIME 85
+Simulation finished at 30042 ps
+Mismatches: 1152 in 6008 samples

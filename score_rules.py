@@ -6,7 +6,8 @@ files the judge sees (spec.txt, sim.log, TopModule.sv, tb.sv). The true side and
 case's meta.json. Prints, per rule and cases folder, the share right overall, per side and per operator, and the share
 reweighted to the real set's mix of operators. Without --exclude-faults-of that mix is version 3's (12 changed
 constants against 8 others, Cowork R8.2). With it, pairs that share a fault with the real set are left out and the
-mix is that real set's share of every operator (Cowork R15.5). With --no-spec, each submodule's spec paragraph is
+mix is that real set's share of every operator (Cowork R15.5). A pair whose two logs are not exact mirror images is
+always left out. With --no-spec, each submodule's spec paragraph is
 left empty in the copy the rules see, which measures what a rule gets from the code alone (Cowork R12.1).
 """
 import collections, glob, importlib.util, json, os, random, re, shutil, sys
@@ -25,6 +26,19 @@ def faults(cases):
     return {fault_of(d) for d in glob.glob(f"{cases}/D*_design")}
 
 
+def logs_mirror(cases, design):
+    """True if the pair's two logs are exact mirror images: Got and Expected swapped on every mismatch line and
+    everything else identical. Otherwise something in the log, such as an unknown value, could tell the sides apart."""
+    lines = []
+    for l in open(f"{cases}/{design}_design/sim.log").read().split("\n"):
+        if l.startswith("Mismatch at time"):
+            head, rest = l.split(" Got ", 1)
+            got, exp = rest.split(". Expected ", 1)
+            l = f"{head} Got {exp.rstrip('.')}. Expected {got}."
+        lines.append(l)
+    return "\n".join(lines) == open(f"{cases}/{design}_tb/sim.log").read()
+
+
 def without_spec(text):
     """The spec with every submodule paragraph left empty. The top module's ports and connections stay."""
     return re.sub(r"^(Submodule block\d+\n).*?(?=^Submodule block\d+\n|\Z)", r"\1\n", text, flags=re.S | re.M)
@@ -35,7 +49,8 @@ def mirror(cases, skip=frozenset(), no_spec=False):
     a shuffled order, so neither a folder's name nor its neighbours give the side away (version 3 code review)."""
     out = f"work/mirror_{os.path.basename(os.path.normpath(cases))}" + ("_nospec" if no_spec else "")
     shutil.rmtree(out, ignore_errors=True)
-    dirs = [d for d in sorted(glob.glob(f"{cases}/D*_*")) if fault_of(d) not in skip]  # pairs sharing a real-set fault
+    dirs = [d for d in sorted(glob.glob(f"{cases}/D*_*")) if fault_of(d) not in skip  # pairs sharing a real-set fault
+            and logs_mirror(cases, os.path.basename(d).split("_")[0])]  # and pairs whose logs are not mirror images
     random.Random(7).shuffle(dirs)
     labels = {}
     for k, d in enumerate(dirs):

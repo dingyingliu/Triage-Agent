@@ -4,11 +4,13 @@ python select_a2.py <candidates folder> <tags 1 .csv> <tags 2 .jsonl> <out folde
 Going through the designs in build order, a design whose fault both taggers call behavioural joins the behavioural
 half until it has 20 pairs. Then, again in build order, a design whose fault both call literal joins the literal half
 until the set has 40 pairs. If literal faults run short, further behavioural faults fill the set. No module holds
-more than two faults. A fault the taggers disagree on is left out.
+more than two faults. A fault the taggers disagree on is left out, and so is a pair whose two logs are not exact
+mirror images.
 --drop names designs whose label a checker did not confirm. The script stops if it reaches a design without tags
 from both taggers before the set is full, so the choice never depends on which faults happen to be tagged.
 """
 import collections, csv, json, os, shutil, sys
+from score_rules import logs_mirror
 
 HALF, TOTAL, PER_MODULE = 20, 40, 2
 
@@ -30,7 +32,8 @@ def main():
                 continue
             if d not in t1 or d not in t2:
                 sys.exit(f"{d} has no tags from both taggers yet, tag further before selecting")
-            why = ("label not confirmed" if d in drop else "taggers disagree" if t1[d] != t2[d] else "other half" if t1[d] != half
+            why = ("label not confirmed" if d in drop else "logs are not mirror images" if not logs_mirror(cands, d)
+                   else "taggers disagree" if t1[d] != t2[d] else "other half" if t1[d] != half
                    else "module already holds two" if per_module[rows[d]["problem"]] >= PER_MODULE else None)
             if why is None:
                 chosen[d] = half

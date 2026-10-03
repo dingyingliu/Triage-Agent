@@ -1,0 +1,259 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a (16 bits)
+ - input  block1_b (16 bits)
+ - input  block1_c (16 bits)
+ - input  block1_d (16 bits)
+ - input  block1_e (16 bits)
+ - input  block1_f (16 bits)
+ - input  block1_g (16 bits)
+ - input  block1_h (16 bits)
+ - input  block1_i (16 bits)
+ - input  block1_sel (4 bits)
+ - input  block2_ground
+ - input  block3_x
+ - input  block4_train_history_hi (31 bits)
+ - input  block5_c
+ - input  block6_in_hi (254 bits)
+ - input  block7_a
+ - output block5_out_n
+ - output block7_q
+ - output block7_state
+
+TopModule is built from 7 submodules, block1 to block7, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block2, block4, block7.
+ - reset drives the reset input of block2, block4, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input c of block1 is driven by the top-level input block1_c.
+ - Input d of block1 is driven by the top-level input block1_d.
+ - Input e of block1 is driven by the top-level input block1_e.
+ - Input f of block1 is driven by the top-level input block1_f.
+ - Input g of block1 is driven by the top-level input block1_g.
+ - Input h of block1 is driven by the top-level input block1_h.
+ - Input i of block1 is driven by the top-level input block1_i.
+ - Input sel of block1 is driven by the top-level input block1_sel.
+ - Input bump_left of block2 is driven by bit 0 of output out of block1.
+ - Input bump_right of block2 is driven by bit 0 of output out of block1.
+ - Input ground of block2 is driven by the top-level input block2_ground.
+ - Input x of block3 is driven by the top-level input block3_x.
+ - Input y of block3 is driven by output aaah of block2.
+ - Input predict_valid of block4 is driven by output walk_right of block2.
+ - Input predict_taken of block4 is driven by output walk_left of block2.
+ - Input train_mispredicted of block4 is driven by output z of block3.
+ - Input train_taken of block4 is driven by output walk_right of block2.
+ - Input train_history of block4 is driven by the top-level input block4_train_history_hi as the upper bits and output walk_left of block2 as the lower bits.
+ - Input a of block5 is driven by bit 0 of output predict_history of block4.
+ - Input b of block5 is driven by output walk_left of block2.
+ - Input c of block5 is driven by the top-level input block5_c.
+ - Input d of block5 is driven by bit 0 of output out of block1.
+ - Output out_n of block5 drives the top-level output block5_out_n.
+ - Input in of block6 is driven by the top-level input block6_in_hi as the upper bits and output out of block5 as the lower bits.
+ - Input a of block7 is driven by the top-level input block7_a.
+ - Input b of block7 is driven by bit 0 of output out of block6.
+ - Output q of block7 drives the top-level output block7_q.
+ - Output state of block7 drives the top-level output block7_state.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (16 bits)
+ - input  b   (16 bits)
+ - input  c   (16 bits)
+ - input  d   (16 bits)
+ - input  e   (16 bits)
+ - input  f   (16 bits)
+ - input  g   (16 bits)
+ - input  h   (16 bits)
+ - input  i   (16 bits)
+ - input  sel ( 4 bits)
+ - output out (16 bits)
+
+The module should implement a 16-bit wide, 9-to-1 multiplexer. sel=0
+chooses a, sel=1 chooses b, etc. For the unused cases (sel=9 to 15), set
+all output bits to '1'.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - output walk_left
+ - output walk_right
+ - output aaah
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say "aaah!". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  x
+ - input  y
+ - output z
+
+The module should implement the boolean function z = (x^y) & x.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  predict_valid
+ - input  predict_taken
+ - input  train_mispredicted
+ - input  train_taken
+ - input  train_history   (32 bits)
+ - output predict_history (32 bits)
+
+The module should implement a 32-bit global history shift register,
+including support for rolling back state in response to a pipeline flush
+caused by a branch misprediction. When a branch prediction is made
+(predict_valid = 1), shift in predict_taken from the LSB side to update
+the branch history for the predicted branch. (predict_history[0] is the
+direction of the youngest branch.) When a branch misprediction occurs
+(train_mispredicted = 1), load the branch history register with the
+history after the completion of the mispredicted branch. This is the
+history before the mispredicted branch (train_history) concatenated with
+the actual result of the branch (train_taken). If both a prediction and
+misprediction occur at the same time, the misprediction takes precedence,
+because the pipeline flush will also flush out the branch that is
+currently making a prediction. predict_history is the value of the branch
+history register. areset is a positive edge triggered asynchronous reset
+that resets the history counter to zero. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+ - output out_n
+
+The module should implement the following circuit. Create two
+intermediate wires (named anything you want) to connect the AND and OR
+gates together. Note that the wire that feeds the NOT gate is really wire
+`out`, so you do not necessarily need to declare a third wire here.
+Notice how wires are driven by exactly one source (output of a gate), but
+can feed multiple inputs.
+
+The circuit is composed of two layers. The first layer, counting from the
+input, is two AND gates: one whose input is connected to a and b, and the
+second is connected to c and d. The second layer there is an OR gate to
+OR the two AND outputs, connected the output 'out'. Additionally, there
+is an inverted output 'out_n'.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (255 bits)
+ - output out (  8 bits)
+
+A "population count" circuit counts the number of '1's in an input
+vector. The module should implement a population count circuit for a
+255-bit input vector.
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output q
+ - output state
+
+The module should implement a sequential circuit. The circuit consists of
+combinational logic and one bit of memory (i.e., one flip-flop). The
+output of the flip-flop has been made observable through the output
+state. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+Read the simulation waveforms to determine what the circuit does, then
+implement it.
+
+  time   clk a   b   state q
+  0ns    0   1   x   x     x
+  5ns    1   1   x   x     x
+  10ns   0   0   0   x     x
+  15ns   1   0   0   0     0
+  20ns   0   0   0   0     0
+  25ns   1   0   0   0     0
+  30ns   0   0   0   0     0
+  35ns   1   0   0   0     0
+  40ns   0   0   0   0     0
+  45ns   1   0   1   0     1
+  50ns   0   0   1   0     1
+  55ns   1   1   0   0     1
+  60ns   0   1   0   0     1
+  65ns   1   1   1   0     0
+  70ns   0   1   1   0     0
+  75ns   1   0   0   1     1
+  80ns   0   0   0   1     1
+  85ns   1   1   1   0     0
+  90ns   0   1   1   0     0
+  95ns   1   1   1   1     1
+  100ns  0   1   1   1     1
+  105ns  1   1   1   1     1
+  110ns  0   1   1   1     1
+  115ns  1   1   0   1     0
+  120ns  0   1   0   1     0
+  125ns  1   0   1   1     0
+  130ns  0   0   1   1     0
+  135ns  1   0   0   1     1
+  140ns  0   0   0   1     1
+  145ns  1   0   0   0     0
+  150ns  0   0   0   0     0
+  155ns  1   0   0   0     0
+  160ns  0   0   0   0     0
+  165ns  1   0   0   0     0
+  170ns  0   0   0   0     0
+  175ns  1   0   0   0     0
+  180ns  0   0   0   0     0
+  185ns  1   0   0   0     0
+  190ns  0   0   0   0     0

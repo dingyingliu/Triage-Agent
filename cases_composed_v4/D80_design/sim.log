@@ -1,0 +1,15 @@
+Mismatch at time 110. Inputs reset=0, block1_in=7, block2_in_hi=0adcbc05b44de3789a4ae3249, block5_a_hi=50, block5_b_hi=57, block5_c_hi=11, block5_d_hi=16, block6_bump_left=0, block6_bump_right=0, block8_d_hi=48. Got block6_walk_right=0, block6_aaah=0, block6_digging=0, block8_q=90. Expected block6_walk_right=0, block6_aaah=0, block6_digging=1, block8_q=90.
+Mismatch at time 115. Inputs reset=0, block1_in=5, block2_in_hi=2bf05007e36e5816d1cd9e739, block5_a_hi=1f, block5_b_hi=53, block5_c_hi=05, block5_d_hi=78, block6_bump_left=1, block6_bump_right=1, block8_d_hi=3f. Got block6_walk_right=0, block6_aaah=0, block6_digging=0, block8_q=90. Expected block6_walk_right=0, block6_aaah=0, block6_digging=1, block8_q=90.
+Mismatch at time 130. Inputs reset=0, block1_in=0, block2_in_hi=2c71a0c8ece2ff29c7d3599fa, block5_a_hi=26, block5_b_hi=73, block5_c_hi=23, block5_d_hi=2f, block6_bump_left=1, block6_bump_right=1, block8_d_hi=44. Got block6_walk_right=0, block6_aaah=1, block6_digging=0, block8_q=88. Expected block6_walk_right=0, block6_aaah=0, block6_digging=0, block8_q=88.
+Mismatch at time 135. Inputs reset=0, block1_in=3, block2_in_hi=22d28db5a14cfc129f682e2ed, block5_a_hi=5a, block5_b_hi=65, block5_c_hi=35, block5_d_hi=5f, block6_bump_left=1, block6_bump_right=0, block8_d_hi=50. Got block6_walk_right=0, block6_aaah=1, block6_digging=0, block8_q=88. Expected block6_walk_right=0, block6_aaah=0, block6_digging=0, block8_q=88.
+Mismatch at time 140. Inputs reset=0, block1_in=3, block2_in_hi=22d28db5a14cfc129f682e2ed, block5_a_hi=5a, block5_b_hi=65, block5_c_hi=35, block5_d_hi=5f, block6_bump_left=1, block6_bump_right=0, block8_d_hi=50. Got block6_walk_right=0, block6_aaah=0, block6_digging=0, block8_q=a0. Expected block6_walk_right=1, block6_aaah=0, block6_digging=0, block8_q=a0.
+tb.sv:80: $finish called at 30042 (1ps)
+Hint: Output 'block6_walk_right' has 1382 mismatches. First mismatch occurred at time 140.
+Hint: Output 'block6_aaah' has 1646 mismatches. First mismatch occurred at time 130.
+Hint: Output 'block6_digging' has 1511 mismatches. First mismatch occurred at time 110.
+Hint: Output 'block8_q' has 430 mismatches. First mismatch occurred at time 490.
+Hint: Total mismatched samples is 3157 out of 6008 samples
+
+SIMULATION FAILED - 3157 MISMATCHES DETECTED, FIRST AT TIME 110
+Simulation finished at 30042 ps
+Mismatches: 3157 in 6008 samples

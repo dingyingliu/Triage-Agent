@@ -1,0 +1,15 @@
+Mismatch at time 5. Inputs reset=1, block1_x=0, block2_x3=0, block2_x2=0, block3_a=0, block5_in_hi=0000000000000000000000000, block6_predict_valid=0, block6_train_mispredicted=0, block6_train_history_hi=00000000, block7_c=0, block8_bump_left=0, block8_dig=0, block10_in_hi=00, block11_in_hi=00000000000000000000000000000000000000000000000000000000000000. Got block8_walk_right=0, block8_aaah=1, block9_z=1, block11_out=00. Expected block8_walk_right=0, block8_aaah=0, block9_z=1, block11_out=00.
+Mismatch at time 10. Inputs reset=1, block1_x=0, block2_x3=0, block2_x2=0, block3_a=0, block5_in_hi=0000000000000000000000000, block6_predict_valid=0, block6_train_mispredicted=0, block6_train_history_hi=00000000, block7_c=0, block8_bump_left=0, block8_dig=0, block10_in_hi=00, block11_in_hi=00000000000000000000000000000000000000000000000000000000000000. Got block8_walk_right=0, block8_aaah=1, block9_z=0, block11_out=00. Expected block8_walk_right=0, block8_aaah=0, block9_z=0, block11_out=00.
+Mismatch at time 15. Inputs reset=1, block1_x=0, block2_x3=0, block2_x2=0, block3_a=0, block5_in_hi=0000000000000000000000000, block6_predict_valid=0, block6_train_mispredicted=0, block6_train_history_hi=00000000, block7_c=0, block8_bump_left=0, block8_dig=0, block10_in_hi=00, block11_in_hi=00000000000000000000000000000000000000000000000000000000000000. Got block8_walk_right=0, block8_aaah=1, block9_z=0, block11_out=00. Expected block8_walk_right=0, block8_aaah=0, block9_z=0, block11_out=00.
+Mismatch at time 20. Inputs reset=1, block1_x=0, block2_x3=0, block2_x2=0, block3_a=0, block5_in_hi=0000000000000000000000000, block6_predict_valid=0, block6_train_mispredicted=0, block6_train_history_hi=00000000, block7_c=0, block8_bump_left=0, block8_dig=0, block10_in_hi=00, block11_in_hi=00000000000000000000000000000000000000000000000000000000000000. Got block8_walk_right=0, block8_aaah=1, block9_z=0, block11_out=00. Expected block8_walk_right=0, block8_aaah=0, block9_z=0, block11_out=00.
+Mismatch at time 25. Inputs reset=1, block1_x=0, block2_x3=0, block2_x2=0, block3_a=0, block5_in_hi=0000000000000000000000000, block6_predict_valid=0, block6_train_mispredicted=0, block6_train_history_hi=00000000, block7_c=0, block8_bump_left=0, block8_dig=0, block10_in_hi=00, block11_in_hi=00000000000000000000000000000000000000000000000000000000000000. Got block8_walk_right=0, block8_aaah=1, block9_z=0, block11_out=00. Expected block8_walk_right=0, block8_aaah=0, block9_z=0, block11_out=00.
+tb.sv:96: $finish called at 30042 (1ps)
+Hint: Output 'block8_walk_right' has no mismatches.
+Hint: Output 'block8_aaah' has 4485 mismatches. First mismatch occurred at time 5.
+Hint: Output 'block9_z' has no mismatches.
+Hint: Output 'block11_out' has no mismatches.
+Hint: Total mismatched samples is 4485 out of 6008 samples
+
+SIMULATION FAILED - 4485 MISMATCHES DETECTED, FIRST AT TIME 5
+Simulation finished at 30042 ps
+Mismatches: 4485 in 6008 samples

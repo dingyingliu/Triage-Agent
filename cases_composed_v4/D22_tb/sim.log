@@ -1,0 +1,13 @@
+Mismatch at time 145. Inputs reset=0, block1_a=1, block1_b=1, block1_c=1, block1_d=1, block2_in_hi=722290d447bf8fdf7e59b36cb, block4_a_hi=2, block6_in_hi=5a. Got block5_next_state=2, block6_out=ad. Expected block5_next_state=1, block6_out=ad.
+Mismatch at time 150. Inputs reset=0, block1_a=1, block1_b=1, block1_c=1, block1_d=1, block2_in_hi=722290d447bf8fdf7e59b36cb, block4_a_hi=2, block6_in_hi=5a. Got block5_next_state=0, block6_out=2d. Expected block5_next_state=1, block6_out=2d.
+Mismatch at time 205. Inputs reset=0, block1_a=1, block1_b=0, block1_c=0, block1_d=0, block2_in_hi=58d24f61adcf000b91b876137, block4_a_hi=2, block6_in_hi=40. Got block5_next_state=2, block6_out=01. Expected block5_next_state=1, block6_out=01.
+Mismatch at time 210. Inputs reset=0, block1_a=1, block1_b=0, block1_c=0, block1_d=0, block2_in_hi=58d24f61adcf000b91b876137, block4_a_hi=2, block6_in_hi=40. Got block5_next_state=0, block6_out=01. Expected block5_next_state=3, block6_out=01.
+Mismatch at time 255. Inputs reset=0, block1_a=0, block1_b=0, block1_c=1, block1_d=0, block2_in_hi=43fbb3b7fc33390867d6df5fa, block4_a_hi=2, block6_in_hi=32. Got block5_next_state=0, block6_out=26. Expected block5_next_state=3, block6_out=26.
+tb.sv:66: $finish called at 30042 (1ps)
+Hint: Output 'block5_next_state' has 822 mismatches. First mismatch occurred at time 145.
+Hint: Output 'block6_out' has no mismatches.
+Hint: Total mismatched samples is 822 out of 6008 samples
+
+SIMULATION FAILED - 822 MISMATCHES DETECTED, FIRST AT TIME 145
+Simulation finished at 30042 ps
+Mismatches: 822 in 6008 samples

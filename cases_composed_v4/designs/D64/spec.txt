@@ -1,0 +1,168 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_a
+ - input  block1_b
+ - input  block2_a_hi (15 bits)
+ - input  block2_b_hi (15 bits)
+ - input  block2_c_hi (15 bits)
+ - input  block2_d_hi (15 bits)
+ - input  block2_e_hi (15 bits)
+ - input  block2_f_hi (15 bits)
+ - input  block2_g_hi (15 bits)
+ - input  block2_h_hi (15 bits)
+ - input  block2_i (16 bits)
+ - input  block2_sel_hi (3 bits)
+ - input  block3_in_hi (84 bits)
+ - input  block4_data2 (4 bits)
+ - input  block4_data5 (4 bits)
+ - output block5_out_always_comb
+ - output block6_walk_left
+ - output block6_walk_right
+
+TopModule is built from 6 submodules, block1 to block6, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block5, block6.
+ - reset drives the reset input of block6, inverted for a submodule whose reset input is active low.
+ - Input a of block1 is driven by the top-level input block1_a.
+ - Input b of block1 is driven by the top-level input block1_b.
+ - Input a of block2 is driven by the top-level input block2_a_hi as the upper bits and output out_assign of block1 as the lower bits.
+ - Input b of block2 is driven by the top-level input block2_b_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input c of block2 is driven by the top-level input block2_c_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input d of block2 is driven by the top-level input block2_d_hi as the upper bits and output out_assign of block1 as the lower bits.
+ - Input e of block2 is driven by the top-level input block2_e_hi as the upper bits and output out_assign of block1 as the lower bits.
+ - Input f of block2 is driven by the top-level input block2_f_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input g of block2 is driven by the top-level input block2_g_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input h of block2 is driven by the top-level input block2_h_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input i of block2 is driven by the top-level input block2_i.
+ - Input sel of block2 is driven by the top-level input block2_sel_hi as the upper bits and output out_alwaysblock of block1 as the lower bits.
+ - Input in of block3 is driven by the top-level input block3_in_hi as the upper bits and output out of block2 as the lower bits.
+ - Input sel of block4 is driven by bits [2:0] of output out of block3.
+ - Input data0 of block4 is driven by bits [3:0] of output out of block3.
+ - Input data1 of block4 is driven by bits [3:0] of output out of block2.
+ - Input data2 of block4 is driven by the top-level input block4_data2.
+ - Input data3 of block4 is driven by bits [3:0] of output out of block2.
+ - Input data4 of block4 is driven by bits [3:0] of output out of block2.
+ - Input data5 of block4 is driven by the top-level input block4_data5.
+ - Input a of block5 is driven by bit 0 of output out of block4.
+ - Input b of block5 is driven by output out_alwaysblock of block1.
+ - Output out_always_comb of block5 drives the top-level output block5_out_always_comb.
+ - Input bump_left of block6 is driven by output out_assign of block5.
+ - Input bump_right of block6 is driven by output out_always_ff of block5.
+ - Output walk_left of block6 drives the top-level output block6_walk_left.
+ - Output walk_right of block6 drives the top-level output block6_walk_right.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_alwaysblock
+
+The module should implement an AND gate using both an assign statement
+and a combinational always block.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (16 bits)
+ - input  b   (16 bits)
+ - input  c   (16 bits)
+ - input  d   (16 bits)
+ - input  e   (16 bits)
+ - input  f   (16 bits)
+ - input  g   (16 bits)
+ - input  h   (16 bits)
+ - input  i   (16 bits)
+ - input  sel ( 4 bits)
+ - output out (16 bits)
+
+The module should implement a 16-bit wide, 9-to-1 multiplexer. sel=0
+chooses a, sel=1 chooses b, etc. For the unused cases (sel=9 to 15), set
+all output bits to '1'.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (100 bits)
+ - output out (100 bits)
+
+The module should reverse the bit ordering of the input and write to the
+output.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  sel   (3 bits)
+ - input  data0 (4 bits)
+ - input  data1 (4 bits)
+ - input  data2 (4 bits)
+ - input  data3 (4 bits)
+ - input  data4 (4 bits)
+ - input  data5 (4 bits)
+ - output out   (4 bits)
+);
+
+The module should implement a 6-to-1 multiplexer. When sel is between 0
+and 5, choose the corresponding data input. Otherwise, output 0. The data
+inputs and outputs are all 4 bits wide.
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - output walk_left
+ - output walk_right
+
+The module should implement a simple game called Lemmings which involves
+critters with fairly simple brains. So simple that we are going to model
+it using a finite state machine. In the Lemmings' 2D world, Lemmings can
+be in one of two states: walking left (walk_left is 1) or walking right
+(walk_right is 1). It will switch directions if it hits an obstacle. In
+particular, if a Lemming is bumped on the left (by receiving a 1 on
+bump_left), it will walk right. If it's bumped on the right (by receiving
+a 1 on bump_right), it will walk left. If it's bumped on both sides at
+the same time, it will still switch directions.
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output (internal to the module) that models this
+behaviour. areset is positive edge triggered asynchronous resetting the
+Lemming machine to walk left. Assume all sequential logic is triggered on
+the positive edge of the clock.

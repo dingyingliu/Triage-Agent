@@ -1,0 +1,14 @@
+Mismatch at time 45. Inputs reset=0, block1_a=0, block1_b=1, block2_a_hi=5609, block2_b_hi=5663, block2_c_hi=7b0d, block2_d_hi=198d, block2_e_hi=0465, block2_f_hi=5212, block2_g_hi=6301, block2_h_hi=4d0d, block2_i=f176, block2_sel_hi=5, block3_in_hi=457ed462df78c7cfde9f9, block4_data2=6, block4_data5=5. Got block5_out_always_comb=1, block6_walk_left=1, block6_walk_right=0. Expected block5_out_always_comb=0, block6_walk_left=1, block6_walk_right=0.
+Mismatch at time 50. Inputs reset=0, block1_a=0, block1_b=1, block2_a_hi=5609, block2_b_hi=5663, block2_c_hi=7b0d, block2_d_hi=198d, block2_e_hi=0465, block2_f_hi=5212, block2_g_hi=6301, block2_h_hi=4d0d, block2_i=f176, block2_sel_hi=5, block3_in_hi=457ed462df78c7cfde9f9, block4_data2=6, block4_data5=5. Got block5_out_always_comb=1, block6_walk_left=0, block6_walk_right=1. Expected block5_out_always_comb=0, block6_walk_left=1, block6_walk_right=0.
+Mismatch at time 55. Inputs reset=0, block1_a=1, block1_b=1, block2_a_hi=5612, block2_b_hi=5b8f, block2_c_hi=69f2, block2_d_hi=16ce, block2_e_hi=7ae8, block2_f_hi=4ec5, block2_g_hi=495c, block2_h_hi=28bd, block2_i=582d, block2_sel_hi=5, block3_in_hi=f62630573870ac03b2280, block4_data2=0, block4_data5=a. Got block5_out_always_comb=1, block6_walk_left=0, block6_walk_right=1. Expected block5_out_always_comb=1, block6_walk_left=1, block6_walk_right=0.
+Mismatch at time 60. Inputs reset=0, block1_a=1, block1_b=1, block2_a_hi=5612, block2_b_hi=5b8f, block2_c_hi=69f2, block2_d_hi=16ce, block2_e_hi=7ae8, block2_f_hi=4ec5, block2_g_hi=495c, block2_h_hi=28bd, block2_i=582d, block2_sel_hi=5, block3_in_hi=f62630573870ac03b2280, block4_data2=0, block4_data5=a. Got block5_out_always_comb=1, block6_walk_left=1, block6_walk_right=0. Expected block5_out_always_comb=1, block6_walk_left=0, block6_walk_right=1.
+Mismatch at time 65. Inputs reset=0, block1_a=0, block1_b=1, block2_a_hi=380d, block2_b_hi=5653, block2_c_hi=5d6b, block2_d_hi=2ad5, block2_e_hi=4a02, block2_f_hi=3eae, block2_g_hi=691d, block2_h_hi=72cf, block2_i=4923, block2_sel_hi=2, block3_in_hi=30aca9e314c3c7968bdf2, block4_data2=a, block4_data5=1. Got block5_out_always_comb=0, block6_walk_left=1, block6_walk_right=0. Expected block5_out_always_comb=0, block6_walk_left=0, block6_walk_right=1.
+tb.sv:101: $finish called at 30042 (1ps)
+Hint: Output 'block5_out_always_comb' has 2070 mismatches. First mismatch occurred at time 45.
+Hint: Output 'block6_walk_left' has 1835 mismatches. First mismatch occurred at time 50.
+Hint: Output 'block6_walk_right' has 1835 mismatches. First mismatch occurred at time 50.
+Hint: Total mismatched samples is 2802 out of 6008 samples
+
+SIMULATION FAILED - 2802 MISMATCHES DETECTED, FIRST AT TIME 45
+Simulation finished at 30042 ps
+Mismatches: 2802 in 6008 samples

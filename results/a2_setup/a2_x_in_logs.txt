@@ -1,0 +1,4 @@
+cases_composed_v4 40 pairs: {'design side shows x in Expected only': 1, 'tb side shows x in Got only': 0, 'x in both Got and Expected, either side': 1, 'pairs where the two sides differ in which column shows x': 1}
+work/a2_cands 112 pairs: {'design side shows x in Expected only': 2, 'tb side shows x in Got only': 0, 'x in both Got and Expected, either side': 4, 'pairs where the two sides differ in which column shows x': 2}
+work/a2_gemini_cases 110 pairs: {'design side shows x in Expected only': 3, 'tb side shows x in Got only': 0, 'x in both Got and Expected, either side': 6, 'pairs where the two sides differ in which column shows x': 3}
+work/a2_same_cases 97 pairs: {'design side shows x in Expected only': 2, 'tb side shows x in Got only': 0, 'x in both Got and Expected, either side': 4, 'pairs where the two sides differ in which column shows x': 2}

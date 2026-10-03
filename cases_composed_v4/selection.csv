@@ -1,0 +1,113 @@
+design,problem,operator,tagger_1,tagger_2,decision
+D02,Prob118_history_shift,SIG,behavioural,behavioural,behavioural
+D03,Prob072_thermostat,SIG,literal,literal,literal
+D04,Prob120_fsm3s,CON,literal,literal,literal
+D05,Prob119_fsm3,SIG,behavioural,behavioural,behavioural
+D06,Prob124_rule110,NEG,literal,literal,literal
+D07,Prob027_fadd,SIG,behavioural,behavioural,behavioural
+D09,Prob119_fsm3,CON,literal,literal,literal
+D11,Prob114_bugs_case,CON,literal,literal,literal
+D12,Prob055_conditional,SIG,behavioural,behavioural,behavioural
+D14,Prob119_fsm3,CON,literal,literal,module already holds two
+D16,Prob120_fsm3s,CON,literal,literal,literal
+D17,Prob071_always_casez,CON,literal,literal,literal
+D18,Prob087_gates,CAS,behavioural,behavioural,behavioural
+D20,Prob124_rule110,SIG,behavioural,behavioural,behavioural
+D22,Prob126_circuit6,CON,literal,literal,literal
+D23,Prob128_fsm_ps2,RST,behavioural,behavioural,behavioural
+D24,Prob023_vector100r,ARI,behavioural,behavioural,behavioural
+D25,Prob042_vector4,IDX,literal,literal,literal
+D26,Prob087_gates,CAS,behavioural,behavioural,behavioural
+D27,Prob155_lemmings4,SIG,behavioural,behavioural,behavioural
+D28,Prob087_gates,CON,behavioural,behavioural,module already holds two
+D29,Prob050_kmap1,CON,literal,literal,literal
+D30,Prob152_lemmings3,SIG,behavioural,behavioural,behavioural
+D31,Prob114_bugs_case,CAS,literal,literal,literal
+D32,Prob058_alwaysblock2,SIG,behavioural,behavioural,behavioural
+D33,Prob055_conditional,SIG,behavioural,behavioural,behavioural
+D34,Prob119_fsm3,CON,literal,literal,module already holds two
+D35,Prob092_gatesv100,CON,literal,literal,literal
+D39,Prob152_lemmings3,NEG,literal,literal,module already holds two
+D40,Prob120_fsm3s,CON,literal,literal,module already holds two
+D42,Prob055_conditional,SIG,behavioural,behavioural,module already holds two
+D44,Prob074_ece241_2014_q4,SIG,literal,literal,literal
+D45,Prob100_fsm3comb,CON,literal,literal,literal
+D46,Prob114_bugs_case,CON,literal,literal,module already holds two
+D47,Prob119_fsm3,CON,literal,literal,module already holds two
+D48,Prob142_lemmings2,SIG,behavioural,behavioural,behavioural
+D49,Prob126_circuit6,CON,literal,literal,literal
+D51,Prob120_fsm3s,CON,literal,literal,module already holds two
+D52,Prob152_lemmings3,CON,behavioural,behavioural,behavioural
+D53,Prob114_bugs_case,CON,literal,literal,module already holds two
+D54,Prob119_fsm3,CON,literal,literal,module already holds two
+D55,Prob056_ece241_2013_q7,CON,literal,literal,logs are not mirror images
+D56,Prob152_lemmings3,CON,behavioural,behavioural,module already holds two
+D57,Prob119_fsm3,CON,literal,literal,module already holds two
+D58,Prob055_conditional,SIG,behavioural,behavioural,module already holds two
+D59,Prob100_fsm3comb,CON,literal,literal,literal
+D63,Prob152_lemmings3,CON,behavioural,behavioural,module already holds two
+D64,Prob023_vector100r,IDX,behavioural,behavioural,behavioural
+D65,Prob100_fsm3comb,CON,literal,literal,module already holds two
+D66,Prob119_fsm3,CON,literal,literal,module already holds two
+D68,Prob152_lemmings3,CON,behavioural,behavioural,module already holds two
+D69,Prob114_bugs_case,CON,literal,literal,module already holds two
+D71,Prob128_fsm_ps2,SIG,behavioural,behavioural,behavioural
+D72,Prob074_ece241_2014_q4,SIG,literal,literal,literal
+D73,Prob142_lemmings2,SIG,behavioural,behavioural,behavioural
+D75,Prob120_fsm3s,CON,literal,literal,module already holds two
+D78,Prob092_gatesv100,SIG,literal,literal,literal
+D79,Prob114_bugs_case,CON,literal,literal,module already holds two
+D80,Prob052_gates100,IDX,behavioural,behavioural,behavioural
+D81,Prob072_thermostat,SIG,behavioural,behavioural,behavioural
+D82,Prob074_ece241_2014_q4,SIG,literal,literal,module already holds two
+D83,Prob126_circuit6,CON,literal,literal,module already holds two
+D84,Prob114_bugs_case,CON,literal,literal,module already holds two
+D85,Prob033_ece241_2014_q1c,SIG,behavioural,behavioural,not needed
+D88,Prob126_circuit6,CON,literal,literal,module already holds two
+D89,Prob114_bugs_case,CON,literal,literal,module already holds two
+D90,Prob119_fsm3,CON,literal,literal,module already holds two
+D91,Prob072_thermostat,SIG,literal,literal,module already holds two
+D92,Prob120_fsm3s,CON,literal,literal,module already holds two
+D93,Prob120_fsm3s,CON,literal,literal,module already holds two
+D98,Prob074_ece241_2014_q4,SIG,literal,literal,module already holds two
+D99,Prob056_ece241_2013_q7,CON,literal,literal,literal
+D100,Prob058_alwaysblock2,CON,behavioural,behavioural,not needed
+D101,Prob055_conditional,SIG,behavioural,behavioural,not needed
+D102,Prob097_mux9to1v,CON,literal,literal,literal
+D103,Prob100_fsm3comb,CON,literal,literal,not needed
+D106,Prob058_alwaysblock2,CON,behavioural,behavioural,not needed
+D107,Prob152_lemmings3,CON,behavioural,behavioural,not needed
+D108,Prob142_lemmings2,SIG,literal,literal,not needed
+D110,Prob126_circuit6,CON,literal,literal,not needed
+D111,Prob010_mt2015_q4a,CON,behavioural,behavioural,not needed
+D114,Prob100_fsm3comb,CON,literal,literal,not needed
+D115,Prob127_lemmings1,SIG,behavioural,behavioural,not needed
+D116,Prob114_bugs_case,CON,literal,literal,not needed
+D117,Prob126_circuit6,CON,literal,literal,not needed
+D118,Prob100_fsm3comb,CON,literal,literal,not needed
+D119,Prob147_circuit10,SIG,literal,literal,not needed
+D120,Prob057_kmap2,SIG,behavioural,behavioural,not needed
+D122,Prob126_circuit6,CON,literal,literal,not needed
+D123,Prob087_gates,CAS,behavioural,behavioural,not needed
+D124,Prob114_bugs_case,CON,literal,literal,not needed
+D125,Prob155_lemmings4,SIG,behavioural,behavioural,not needed
+D126,Prob074_ece241_2014_q4,SIG,literal,literal,not needed
+D127,Prob128_fsm_ps2,IDX,behavioural,behavioural,not needed
+D129,Prob120_fsm3s,SIG,behavioural,behavioural,not needed
+D130,Prob120_fsm3s,CON,literal,literal,not needed
+D131,Prob100_fsm3comb,CON,literal,literal,not needed
+D132,Prob152_lemmings3,NEG,behavioural,literal,not needed
+D133,Prob057_kmap2,SIG,behavioural,behavioural,not needed
+D134,Prob055_conditional,SIG,behavioural,behavioural,not needed
+D135,Prob046_dff8p,CON,literal,literal,not needed
+D137,Prob114_bugs_case,CAS,literal,literal,not needed
+D138,Prob118_history_shift,SIG,literal,literal,not needed
+D139,Prob026_alwaysblock1,CON,behavioural,behavioural,not needed
+D141,Prob074_ece241_2014_q4,SIG,literal,literal,not needed
+D142,Prob152_lemmings3,SIG,behavioural,behavioural,not needed
+D143,Prob055_conditional,SIG,behavioural,behavioural,not needed
+D144,Prob114_bugs_case,CON,literal,literal,not needed
+D145,Prob087_gates,CON,behavioural,behavioural,not needed
+D146,Prob100_fsm3comb,CON,literal,literal,not needed
+D147,Prob042_vector4,CON,behavioural,behavioural,not needed
+D149,Prob126_circuit6,CON,literal,literal,not needed

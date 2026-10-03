@@ -1,0 +1,14 @@
+Mismatch at time 80. Inputs reset=0, block1_bump_left=0, block1_bump_right=1, block2_d_hi=5c, block3_c=1, block5_too_cold=1, block5_fan_on=1, block6_in_hi=63. Got block5_aircon=0, block5_fan=1, block6_pos=0. Expected block5_aircon=0, block5_fan=1, block6_pos=1.
+Mismatch at time 170. Inputs reset=0, block1_bump_left=1, block1_bump_right=1, block2_d_hi=05, block3_c=0, block5_too_cold=1, block5_fan_on=1, block6_in_hi=3f. Got block5_aircon=0, block5_fan=1, block6_pos=1. Expected block5_aircon=0, block5_fan=1, block6_pos=0.
+Mismatch at time 200. Inputs reset=0, block1_bump_left=1, block1_bump_right=1, block2_d_hi=5a, block3_c=1, block5_too_cold=1, block5_fan_on=1, block6_in_hi=79. Got block5_aircon=0, block5_fan=1, block6_pos=0. Expected block5_aircon=0, block5_fan=1, block6_pos=1.
+Mismatch at time 340. Inputs reset=0, block1_bump_left=0, block1_bump_right=1, block2_d_hi=12, block3_c=0, block5_too_cold=1, block5_fan_on=0, block6_in_hi=7a. Got block5_aircon=0, block5_fan=0, block6_pos=2. Expected block5_aircon=0, block5_fan=1, block6_pos=0.
+Mismatch at time 380. Inputs reset=0, block1_bump_left=0, block1_bump_right=1, block2_d_hi=6c, block3_c=0, block5_too_cold=1, block5_fan_on=0, block6_in_hi=41. Got block5_aircon=0, block5_fan=0, block6_pos=1. Expected block5_aircon=0, block5_fan=1, block6_pos=0.
+tb.sv:69: $finish called at 30042 (1ps)
+Hint: Output 'block5_aircon' has no mismatches.
+Hint: Output 'block5_fan' has 190 mismatches. First mismatch occurred at time 340.
+Hint: Output 'block6_pos' has 390 mismatches. First mismatch occurred at time 80.
+Hint: Total mismatched samples is 392 out of 6008 samples
+
+SIMULATION FAILED - 392 MISMATCHES DETECTED, FIRST AT TIME 80
+Simulation finished at 30042 ps
+Mismatches: 392 in 6008 samples
