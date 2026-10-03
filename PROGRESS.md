@@ -489,3 +489,7 @@
 ## 2026-10-03 15.11 UTC, smoke test done, judge run started
 - Smoke test (results/composed_20261003_150614Z). D02 and D03, both sides, all 10 models, 40 calls, $0.40. Every call used the 6,000-token limit. 6 of the 40 answers are invalid (MiMo V2.6 Pro 2, MiniMax M3 2, Qwen 3.8 27B 2, by truncation, an empty answer or unparseable JSON), which count as wrong as pre-registered.
 - The full run started, 80 cases with the 10 models, with a stop at $10. From the smoke test the cost should be near $8.
+
+## 2026-10-03 15.23 UTC, Review 23 weighed, one point goes to Sara
+- Review 23 (15.21 UTC) read, written while the judge run was at 462 of 800 calls. Reviews read up to Review 23.
+- R23.1, invalid answers fall mostly on the testbench side (28 of 225 against 5 of 237 so far), almost all from hitting the 6,000-token limit, and GLM 5.3 and MiniMax M3 lose about one answer in five. Counting them as wrong stays the main reading. Two extras are fixed now, before any accuracy is read. First, invalid answers are reported by model and side. Taken up. Second, each invalid call is sent once more with a larger limit under its own small cost cap, and accuracy with those answers filled in is reported beside the pre-registered numbers. That spends money beyond the planned run, so it waits for Sara's go.
