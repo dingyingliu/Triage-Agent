@@ -34,7 +34,7 @@ What version 4 adds, and the shortcut each step closes.
 - Wrong-signal faults (inject.py, operator SIG, Cowork R15.1). A signal that is read is replaced by another declared
   signal of the same width, never the one being assigned, a clock or a reset. This is a common real bug, and the
   spec seldom writes the right signal for that place, so it adds behavioural faults. The same filters apply.
-- Marks a wrong signal can leave (added 3 October 08.45 UTC, before any fault was tagged). The lint also rejects a
+- Marks a wrong signal can leave (added 3 October 08.37 UTC and 08.40 UTC, before any fault was tagged). The lint also rejects a
   fault after which an internal signal is no longer read anywhere, a signal is read above the line that declares it,
   an output is read inside its module that was not read before, or a name breaks a column among sibling lines (it
   differs where the siblings agree, or repeats where they were all different, and a line and its mirror with one

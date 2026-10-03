@@ -404,4 +404,4 @@
 ## 2026-10-03 08.40 UTC, two more marks closed, builds restarted
 - Reading the wrong-signal edits that passed the first tightened lint showed two more marks. A fault could read a signal above the line that declares it, which clean code never does. And a line and its mirror that differ only by a negation (walk_left and walk_right) were not treated as sibling lines, so a wrong name in one of them slipped through. The lint now covers both, and the pre-registration says so, still before any tagging.
 - On the 56 Sonnet modules, 52 of 294 wrong-signal edits now pass the lint, in 21 modules (work/a2_lint_sig.txt lists the counts per reason and every edit that passes).
-- The rebuild started at 08.47 UTC was stopped after a few minutes and all three sets were started again with the final lint (08.55 UTC). No tag has been recorded.
+- The rebuild started at about 08.35 UTC was stopped after a few minutes and all three sets were started again with the final lint at 08.39 UTC. (An earlier version of this line gave wrong times, written from memory instead of the clock.) No tag has been recorded.
