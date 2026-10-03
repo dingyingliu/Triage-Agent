@@ -117,7 +117,8 @@ def main():
             results[f"{name} on {cases}" + (" without spec" if no_spec else "")] = dict(
                 right=right, n=n, share=round(right / n, 3), reweighted=round(rw, 3), by_operator=dict(sorted(hit.items())),
                 design_side=by_side["design"], tb_side=by_side["tb"], errors=errors)
-            print(f"{name:10s} {os.path.basename(cases):18s} {right}/{n} ({100 * right / n:.0f}%)  reweighted {100 * rw:.0f}%"
+            mix = "reweighted" if REAL_SHARE else "reweighted to version 3's mix"  # only a held-out set needs the real set's mix
+            print(f"{name:10s} {os.path.basename(cases):18s} {right}/{n} ({100 * right / n:.0f}%)  {mix} {100 * rw:.0f}%"
                   f"  design side {by_side['design'][0]}/{by_side['design'][1]}  tb side {by_side['tb'][0]}/{by_side['tb'][1]}  "
                   + " ".join(f"{op} {h[0]}/{h[1]}" for op, h in sorted(hit.items())) + (f"  {errors} errors" if errors else ""))
     json.dump(results, open(f"{rules_dir}/scores" + ("_nospec" if no_spec else "") + ".json", "w"), indent=1)

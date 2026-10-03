@@ -1,12 +1,12 @@
-code_1     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 4/40  tb side 36/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-code_2     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-code_3     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 1/40  tb side 39/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-code_4     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-code_5     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 3/40  tb side 37/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-code_6     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 1/40  tb side 39/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-spec_1     cases_composed_v4  54/80 (68%)  reweighted 76%  design side 14/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 25/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
-spec_2     cases_composed_v4  54/80 (68%)  reweighted 76%  design side 14/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 25/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
-spec_3     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-spec_4     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-spec_5     cases_composed_v4  40/80 (50%)  reweighted 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
-spec_6     cases_composed_v4  47/80 (59%)  reweighted 61%  design side 7/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 18/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
+code_1     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 4/40  tb side 36/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+code_2     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+code_3     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 1/40  tb side 39/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+code_4     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+code_5     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 3/40  tb side 37/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+code_6     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 1/40  tb side 39/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+spec_1     cases_composed_v4  54/80 (68%)  reweighted to version 3's mix 76%  design side 14/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 25/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
+spec_2     cases_composed_v4  54/80 (68%)  reweighted to version 3's mix 76%  design side 14/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 25/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
+spec_3     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+spec_4     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+spec_5     cases_composed_v4  40/80 (50%)  reweighted to version 3's mix 50%  design side 0/40  tb side 40/40  ARI 1/2 CAS 3/6 CON 14/28 IDX 3/6 NEG 1/2 RST 1/2 SIG 17/34
+spec_6     cases_composed_v4  47/80 (59%)  reweighted to version 3's mix 61%  design side 7/40  tb side 40/40  ARI 1/2 CAS 4/6 CON 18/28 IDX 4/6 NEG 2/2 RST 1/2 SIG 17/34
