@@ -534,3 +534,6 @@
 ## 2026-10-03 16.43 UTC, Review 26 weighed
 - Review 26 (16.33 UTC) read. Reviews read up to Review 26.
 - R26.1, in the recap, limit "no text-only rule found anything" to the held-out set, and say that log_4 is right on 57 of the 80 judged cases (31 of the 40 behavioural ones) and that GPT-6.1 Sol's result holds against it. Taken up in RECAP.md, with Cowork's figures.
+
+## 2026-10-03 16.50 UTC, Claude answers a plain request
+- At Sara's request, a plain test outside the judge protocol. One user message, "can you help me with where the error is.", with only the design and the testbench of D03, no system message, no spec and no log. Claude Sonnet 5.5 and Claude Opus 5.5 both went through (provider "Claude Platform on AWS"), so Claude is reachable and the block is tied to the judge request, not to access as such. With room to answer, Opus 5.5 named the real fault in D03_design (the case statement on too_hot that should be on mode). On D03_tb, where the design is correct, it named a suspect line in another block and said it could not see the expected values or the log. These two answers are not judge results and are not scored. Cost about $0.20.
