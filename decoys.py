@@ -19,6 +19,22 @@ timeout 300 yosys -q -p 'read_verilog -sv gold.sv; read_verilog -sv gate.sv; pro
 """
 
 
+LOOP = r"""cd "$1" || exit 1
+timeout 120 yosys -q -p 'read_verilog -sv m.sv; proc; opt_clean; check' > yosys.log 2>&1 || { echo ERROR > result; exit 0; }
+grep -q "logic loop" yosys.log && echo LOOP > result || echo OK > result
+"""
+
+
+def has_loop(module_text, work):
+    """True unless Yosys reads the module and finds no combinational loop (Cowork R16.1). A fault can read a signal
+    that depends on the one being assigned, which a clean design never does. A tool error counts as a loop."""
+    os.makedirs(work, exist_ok=True)
+    open(f"{work}/loop.sh", "w", newline="\n").write(LOOP)
+    open(f"{work}/m.sv", "w", newline="\n").write(module_text)
+    subprocess.run(["wsl", "-e", "bash", "-c", f"cd '{wsl_path(work)}' && bash loop.sh ."], check=True)
+    return open(f"{work}/result").read().strip() != "OK"
+
+
 def logic_line(line):
     """A line of logic: an assignment, a condition or a ternary, not a declaration, port or case label alone."""
     s = line.strip()

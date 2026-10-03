@@ -378,3 +378,10 @@
 - score_rules.py now splits by every operator and reweights to the real set's share of each (R15.5). Without a real set it keeps version 3's mix, and it reproduces the recorded version 3 scores (156, 166 and 117 of 180 for code_1, spec_1 and spec_2, reweighted 0.844, 0.917 and 0.678).
 - tag_items.py writes what a tagger sees for each candidate fault. select_a2.py applies the selection rule of the pre-registration, and stops if it would have to pass a design that is not tagged by both taggers.
 - hunt_v4_instructions.md has the changes of R15.5 and R15.3 (wrong-signal faults in the list of fault kinds, the worked mismatch and two checkers for behavioural faults, the reviewer's Yosys check).
+
+## 2026-10-03 08.02 UTC, Review 16 weighed, loop check added before any tagging
+- Review 16 (07.56 UTC) read. Reviews read up to Review 16.
+- R16.1, keep wrong-signal faults from making a combinational loop, and check it before tagging. Taken up at once. The builds started at 07.47 UTC were stopped before any pair was written. decoys.py has has_loop, which asks Yosys (proc, then check) whether the faulty module has a logic loop, and a tool error counts as a loop. compose_expected.py --v4 now drops any fault, of any kind, whose module fails that check. Tested on three small modules (a clean one passes, a case statement on its own next state fails, a loop through two assigns fails) and on text Yosys cannot read (fails). The rule is in the pre-registration, which was amended before any fault was tagged.
+- R16.2, say in the caveats that the halves also differ in fault kind, and report wrong-signal faults apart from the other behavioural faults. Taken up in the pre-registration and in analyze_composed.py.
+- The candidate build was restarted with the loop check (work/a2_cands). The held-out sets follow once it is done.
+- A slip to note. Stopping the first build left its child processes running, and one of them went on to start the next step. All were found and stopped before the restart, and the partly written folders are overwritten by the new build.

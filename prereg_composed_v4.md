@@ -34,6 +34,9 @@ What version 4 adds, and the shortcut each step closes.
 - Wrong-signal faults (inject.py, operator SIG, Cowork R15.1). A signal that is read is replaced by another declared
   signal of the same width, never the one being assigned, a clock or a reset. This is a common real bug, and the
   spec seldom writes the right signal for that place, so it adds behavioural faults. The same filters apply.
+- No combinational loop (Cowork R16.1). A fault of any kind is kept only if Yosys reads its faulty module and reports
+  no logic loop, and a tool error counts as a loop. Closes a mark that a clean design never has, which a wrong
+  signal could leave by reading a signal that depends on the one being assigned.
 
 Which fault a design carries. 150 designs are built with the default seed. Each design carries the first fault, in
 the builder's seeded order over all fault kinds together, that passes every filter (the lint, identical mismatches
@@ -102,10 +105,14 @@ Reading.
   reading otherwise.
 
 Reported splits, not used for the reading. Each side by literal against behavioural half, by operator, by module
-and by design size (6 to 8, 9 to 10, 11 to 12 modules).
+and by design size (6 to 8, 9 to 10, 11 to 12 modules). Within the behavioural half, wrong-signal faults against
+the other behavioural faults, where there are enough of each to show (Cowork R16.2).
 
 Caveats stated in advance. The build uses the version 3 rules, so their 50% on these cases is by construction and
-says nothing. Only the new hunt measures what is left. The mix of 20 and 20 is designed. With 40 pairs one answer
+says nothing. Only the new hunt measures what is left. The mix of 20 and 20 is designed. The two halves also differ
+in fault kind, the literal half being mostly changed constants and the behavioural half mostly wrong signals, so a
+difference between the halves can come from the fault kind as much as from literal against behavioural, and 40 pairs
+cannot separate the two (Cowork R16.2). With 40 pairs one answer
 moves a side by 2.5 points, and a side of one half by 5. The tags come from two taggers made by the maker of the
 module rewriter. The Gemini-pool set may hold a different mix of fault kinds than the real set, which is why scores
 are also reweighted and given per operator. Each module's spec is a verbatim VerilogEval prompt that models may know.

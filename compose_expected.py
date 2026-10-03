@@ -560,6 +560,11 @@ def main():
                 ok = False
             if ok and V4:
                 ok = match(d, n, p, ld, lt, rules, stats)
+            if ok and V4:  # no fault may leave a combinational loop in its module (Cowork R16.1)
+                name = dd["blocks"][c["block"]]["name"]
+                if DC.has_loop(re.search(rf"^module {name}\b.*?^endmodule", top, re.S | re.M).group(0), p + "/loop"):
+                    stats["fault_makes_a_loop"] += 1
+                    ok = False
             if ok:
                 d["pick"] = n
                 used_faults.add(key)

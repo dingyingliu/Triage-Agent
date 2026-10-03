@@ -67,7 +67,8 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
             elif r["prediction"] is None and not r["content"].strip():
                 r["invalid_reason"] = "empty or refusal"
         c = idx[r["case_id"]]
-        r.update(side=c["side"], kind=c["kind"], op=c["operator"], half=c["half"], module=c["problem"], size=size_bin(c["n_modules"]))
+        r.update(side=c["side"], kind=c["kind"], op=c["operator"], half=c["half"], module=c["problem"], size=size_bin(c["n_modules"]),
+                 behavioural="" if c["half"] != "behavioural" else "wrong signal" if c["operator"] == "SIG" else "other kinds")
         r["correct"] = r["prediction"] is not None and r["prediction"] == (r["side"] == "tb")
     D, T = [r for r in R if r["side"] == "design"], [r for r in R if r["side"] == "tb"]
     kd, kt = sum(r["correct"] for r in D), sum(r["correct"] for r in T)
@@ -90,8 +91,8 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
                         pilot_overall=pilot[slot]["acc_overall"] if slot in pilot else "", pilot_reading=pilot[slot]["reading"] if slot in pilot else "",
                         reading=reading(kd / len(D), kt / len(T), share),
                         surface="more than surface reading" if low > ceiling else "no better than surface reading"))
-    for dim in ("half", "op", "module", "size"):
-        for v in sorted({r[dim] for r in R}):
+    for dim in ("half", "behavioural", "op", "module", "size"):
+        for v in sorted({r[dim] for r in R} - {""}):
             for side in ("design", "tb"):
                 S = [r for r in R if r[dim] == v and r["side"] == side]
                 breakdown.append(dict(slot=slot, dimension=dim, value=v, side=side, correct=sum(r["correct"] for r in S), n=len(S)))
@@ -139,12 +140,15 @@ ops = sorted({x["value"] for x in breakdown if x["dimension"] == "op"})
 L += ["", "## Splits", "", "Correct answers by half (literal against behavioural), by operator "
       f"({', '.join(ops)}) and by design size (6-8, 9-10, 11-12 modules). Not used for the reading. Results by module are in "
       "`results/composed_breakdown.csv`.", "",
-      "| Model | Design side, literal / behavioural | Testbench side, literal / behavioural | Design side by operator | Testbench side by operator | "
-      "Design side by size | Testbench side by size |", "|---|---|---|---|---|---|---|"]
+      "| Model | Design side, literal / behavioural | Testbench side, literal / behavioural | Behavioural half, wrong signal / other kinds "
+      "(design side, testbench side) | Design side by operator | Testbench side by operator | "
+      "Design side by size | Testbench side by size |", "|---|---|---|---|---|---|---|---|"]
 for s in summary:
     b = {(x["dimension"], x["value"], x["side"]): f"{x['correct']}/{x['n']}" for x in breakdown if x["slot"] == s["slot"]}
     L.append(f"| {s['slot']} | {b.get(('half', 'literal', 'design'))} / {b.get(('half', 'behavioural', 'design'))} | "
              f"{b.get(('half', 'literal', 'tb'))} / {b.get(('half', 'behavioural', 'tb'))} | "
+             f"{b.get(('behavioural', 'wrong signal', 'design'))} / {b.get(('behavioural', 'other kinds', 'design'))}, "
+             f"{b.get(('behavioural', 'wrong signal', 'tb'))} / {b.get(('behavioural', 'other kinds', 'tb'))} | "
              f"{', '.join(f'{o} ' + b.get(('op', o, 'design'), '') for o in ops)} | "
              f"{', '.join(f'{o} ' + b.get(('op', o, 'tb'), '') for o in ops)} | "
              f"{', '.join(b.get(('size', v, 'design'), '') for v in ('6-8', '9-10', '11-12'))} | "
