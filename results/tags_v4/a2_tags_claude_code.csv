@@ -1,0 +1,113 @@
+design,tag,spec_words,reason
+D02,behavioural,"predict_history is the value of the branch history register",the spec never describes the case with no prediction and no misprediction so holding the register has to be worked out
+D03,literal,"heating (mode = 1) and cooling (mode = 0)",the spec names mode as the signal that selects heating or cooling and the fault selects on too_hot
+D04,literal,"B | C B",table row for state B with in=0 gives C under the code's own state numbering
+D05,behavioural,"state | next state | output",the output goes with the current state but the spec names no signal for it and cur and nxt are the code's own
+D06,literal,"load input indicates the state of the system should be loaded with data",the fault loads the next state when load is high
+D07,behavioural,"full adder adds three bits (including carry-in)",the sum formula follows from the named function and is not written
+D09,literal,"D | C B",table row for state D with in=0 gives C
+D11,literal,"8'h3e ... 8",the changed label is a code the spec lists
+D12,behavioural,"find the minimum of the four input values",the pairwise comparison is the code's own structure
+D14,literal,"C | A D",table row for state C with in=0 gives A
+D16,literal,"D | C B",table row for state D with in=1 gives B
+D17,literal,"Report zero if the input vector has no bits that are high",the no-bit case reports 1
+D18,behavioural,"out_and: a and b ... out_anotb: a and-not b",the deleted row holds values the named gates imply for a=1 b=0
+D20,behavioural,"Left Center Right table",the changed signal sits in a formula derived from the table
+D22,literal,"35ns  4  2066",the waveform writes the value for a=4
+D23,behavioural,"Reset should be active high synchronous",the reset state and its one-hot code are not written
+D24,behavioural,"reverse the bit ordering",the index expression follows from the function
+D25,literal,"replicate bit[7] 24 times",the spec writes the index 7
+D26,behavioural,"out_and: a and b ...",the deleted row holds values the named gates imply for a=0 b=0
+D27,behavioural,"when ground=0 the Lemming will fall and say aaah",falling is the code's own state signal and the spec names no signal for it
+D28,behavioural,"out_anotb: a and-not b",the changed bit is a value the named gate implies
+D29,literal,"bc 00 a 0 gives 0",the Karnaugh map writes the entry for a=0 b=0 c=0
+D30,behavioural,"resume walking in the same direction",the default next direction is the code's own signal
+D31,literal,"If the 8-bit input is 8'h45 ... 0",the deleted row is a code the spec lists
+D32,behavioural,"implement an XOR gate three ways",diff is the code's own signal for the named gate
+D33,behavioural,"find the minimum of the four input values",the pairwise comparison is the code's own structure
+D34,literal,"A | A B",table row for state A with in=0 gives A
+D35,literal,"simply set out_any[0] to be zero",the boundary case moves from index 0 to index 1
+D39,literal,"it starts digging when dig=1",the fault starts digging when dig is 0
+D40,literal,"C | A D",table row for state C with in=1 gives D
+D42,behavioural,"find the minimum of the four input values",the selected value is the code's own intermediate
+D44,literal,"the second input of the OR is its corresponding flip-flop's complementary output",the fault feeds the XOR's signal into the OR
+D45,literal,"B | C B and B=2'b01",table row for state B with in=1 gives B
+D46,literal,"both output signals would be set to 0",the default value is written
+D47,literal,"A | A B",table row for state A with in=1 gives B
+D48,behavioural,"Being bumped while falling does not affect the walking direction",the guard uses the code's own fall and dir signals
+D49,literal,"40ns  5  64ce",the waveform writes the value for a=5
+D51,literal,"D | C B",table row for state D with in=0 gives C
+D52,behavioural,"when ground=0 the Lemming will fall",the mode numbers are the code's own
+D53,literal,"8'h1e ... 2",the changed label is a code the spec lists
+D54,literal,"C | A D",table row for state C with in=1 gives D
+D55,literal,"0 | 1 | 0",truth table row J=0 K=1 gives Q=0
+D56,behavioural,"walking left (walk_left is 1)",the mode numbers are the code's own
+D57,literal,"B | C B",table row for state B with in=1 gives B
+D58,behavioural,"find the minimum of the four input values",the compared values are the code's own intermediates
+D59,literal,"D | C B and C=2'b10",table row for state D with in=0 gives C
+D63,behavioural,"When the ground reappears the Lemming will resume walking",the mode numbers are the code's own
+D64,behavioural,"reverse the bit ordering",the index mapping follows from the function
+D65,literal,"A | A B and B=2'b01",table row for state A with in=1 gives B
+D66,literal,"D | C B",the last arm is state D with in=1 which gives B
+D68,behavioural,"when ground=0 the Lemming will fall",the case label is one of the code's own mode numbers
+D69,literal,"8'h36 ... 6",the changed label is a code the spec lists
+D71,behavioural,"signal done in the cycle immediately after the third byte",the one-hot state bits are the code's own
+D72,literal,"Input x goes to three different two-input gates",the spec names x as the first input of the OR
+D73,behavioural,"being bumped in the same cycle as ground disappears does not affect the walking direction",the guard is the code's own structure for several prose rules
+D75,literal,"A | A B",table row for state A with in=1 gives B
+D78,literal,"out_any[2] should indicate if either in[2] or in[1] are 1",the spec names in for the neighbour to the right
+D79,literal,"8'h16 ... 1",the changed label is a code the spec lists
+D80,behavioural,"out_xor : output of a 100-input XOR gate",parity as bit 0 of a count has to be worked out
+D81,behavioural,"turn the heater on when it is too cold",h_r is the code's own signal for a rule
+D82,literal,"the flip-flop outputs all go to a three-input NOR gate whose output is Z",the fault feeds a gate output into the NOR in place of a flip-flop output
+D83,literal,"30ns  3  5a0e",the waveform writes the value for a=3
+D84,literal,"8'h46 ... 9",the listed key value 9 becomes 8
+D85,behavioural,"add these numbers to produce s[7:0]",total is the code's own signal for the sum
+D88,literal,"45ns  6  c526",the waveform writes the value for a=6
+D89,literal,"8'h45 ... 0",the listed key value 0 becomes 1
+D90,literal,"B | C B",table row for state B with in=0 gives C
+D91,literal,"When the heater or air conditioner are on also turn on the fan",the spec names the heater for that input of the fan and the fault uses mode
+D92,literal,"A | A B",table row for state A with in=0 gives A
+D93,literal,"C | A D",table row for state C with in=0 gives A
+D98,literal,"Input x goes to three different two-input gates",the spec names x as the first input of the AND
+D99,literal,"1 | 0 | 1",truth table row J=1 K=0 gives Q=1
+D100,behavioural,"implement an XOR gate",the case labels are values the named gate implies
+D101,behavioural,"find the minimum of the four input values",the selected value is the code's own intermediate
+D102,literal,"For the unused cases (sel=9 to 15)",the boundary moves from 9 to 10
+D103,literal,"C | A D and A=2'b00",table row for state C with in=0 gives A
+D106,behavioural,"implement an XOR gate",the case labels are values the named gate implies
+D107,behavioural,"walking right (walk_right is 1)",the mode numbers are the code's own
+D108,literal,"when ground=0 the Lemming will fall",the spec names ground for falling and the fault uses dir
+D110,literal,"20ns  1  aee0",the waveform writes the value for a=1
+D111,behavioural,"z = (x^y) & x",the true row has to be worked out from the formula
+D114,literal,"D | C B and B=2'b01",table row for state D with in=1 gives B
+D115,behavioural,"It will switch directions if it hits an obstacle",facing_right and flip are the code's own signals
+D116,literal,"8'h46 ... 9",the changed label is a code the spec lists
+D117,literal,"50ns  7  2f19",the waveform writes the value for a=7
+D118,literal,"A | A B and A=2'b00",table row for state A with in=0 gives A
+D119,literal,"The output of the flip-flop has been made observable through the output state",the spec says which signal drives state
+D120,behavioural,"Karnaugh map",the changed signal sits in a formula derived from the map
+D122,literal,"15ns  0  1232",the waveform writes the value for a=0
+D123,behavioural,"out_and: a and b ...",the deleted row holds values the named gates imply for a=0 b=1
+D124,literal,"8'h2e ... 5",the changed label is a code the spec lists
+D125,behavioural,"falls for more than 20 clock cycles",the counter condition is the code's own state signal
+D126,literal,"The second input of the XOR is its corresponding flip-flop's output",the fault feeds the AND's flip-flop into the XOR
+D127,behavioural,"signal done in the cycle immediately after the third byte",the one-hot state bits are the code's own
+D129,behavioural,"State | Next state | Output",the output goes with the current state but the spec names no signal for it
+D130,literal,"B | C B",table row for state B with in=1 gives B
+D131,literal,"B | C B and C=2'b10",table row for state B with in=0 gives C
+D132,behavioural,"If it's bumped on the right it will walk left",which bump matters for which direction has to be worked out from the prose
+D133,behavioural,"Karnaugh map",the changed signal sits in a formula derived from the map
+D134,behavioural,"find the minimum of the four input values",the compared value is the code's own intermediate
+D135,literal,"reset to 0x34 rather than zero",the reset value becomes 0x35
+D137,literal,"8'h46 ... 9",the deleted row is a code the spec lists
+D138,literal,"shift in predict_taken from the LSB side to update the branch history ... predict_history is the value of the branch history register",the spec names predict_history as what is shifted and the fault shifts train_history
+D139,behavioural,"implement an AND gate",the case label is a value the named gate implies
+D141,literal,"the flip-flop outputs all go to a three-input NOR gate whose output is Z",the fault feeds a gate output into the NOR in place of a flip-flop output
+D142,behavioural,"It will switch directions if it hits an obstacle",the next direction is the code's own signal
+D143,behavioural,"find the minimum of the four input values",the compared value is the code's own intermediate
+D144,literal,"8'h26 ... 3",the changed label is a code the spec lists
+D145,behavioural,"out_anotb: a and-not b",the changed bit is a value the named gate implies
+D146,literal,"C | A D and D=2'b11",table row for state C with in=1 gives D
+D147,behavioural,"replicate bit[7] 24 times",the all-zero value follows from the rule and is not written
+D149,literal,"25ns  2  27d4",the waveform writes the value for a=2
