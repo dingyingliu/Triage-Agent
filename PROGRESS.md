@@ -320,3 +320,6 @@
 ## 2026-10-03 00.56 UTC, Review 14 weighed
 - Review 14 (00.53 UTC) read. Reviews read up to Review 14.
 - R14.1, the draft's caveats paragraph still said the tags had no second reader and gave the halves as 12 and 8. Taken up. It now gives the second tagger's agreement (17 of 20, kappa 0.67), the halves under route A (12 literal and 5 behavioural, 3 left out, so one answer moves the behavioural half by 20 points) and under route A2 (about 10 and 10), and says it is brought in line with Sara's route before the file is fixed.
+
+## 2026-10-03 04.00 UTC, background tasks stopped
+- Sara decided, 3 Oct (UTC). Stop the background tasks while she takes a look. The watcher on Cowork's review file and the stay-awake request are both stopped, and no build, simulation or agent is running. Claude Code is not watching the review file until she says to go on. No judge call has been made on any composed case, and the key has $10.88 left.
