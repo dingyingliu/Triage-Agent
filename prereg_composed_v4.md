@@ -107,7 +107,8 @@ refused) count as wrong and are also reported separately.
 Reading.
 - Per model, as in prereg_composed.md. Easy is at least 90% on both sides. Gap is below 75% on either side, or
   naming the testbench in fewer than 35% or more than 65% of valid answers. Unclear is anything else.
-- Against surface reading (Cowork R15.4). The ceiling is the highest score any handed-in rule reaches on the
+- Against surface reading (Cowork R15.4, replaced by the addition of 3 October 13.36 UTC at the end of this file,
+  which reads the test on the behavioural half). The ceiling is the highest score any handed-in rule reaches on the
   Gemini-pool set, with or without the spec, plain or reweighted. A judge counts as doing more than surface reading
   only when the 95% interval of its overall accuracy lies wholly above that ceiling, and as no better than surface
   reading otherwise.
@@ -163,3 +164,18 @@ The built sets.
   sets. With the spec, spec_2 scores 68% on the real set (it names 14 of the 40 design-side cases and no
   testbench-side case), 57% on the Gemini-pool set and 74% on the same-pool set.
 - Cost on the final 80 cases with the 10 models, $7.42 to $8.39 (work/model_set_estimate_final.txt).
+
+Added 3 October 2026, 13.36 UTC, before any judge call. Sara's decision on Cowork R19.1.
+
+Reading against surface rules. The literal half was chosen so that the spec writes the correct value. A reader who
+only compares the values the spec writes with the code, and names the testbench when they agree, is then right on
+all 40 literal cases and on the 20 testbench-side behavioural cases, 75% overall, without working out any behaviour.
+The spec-only rule of version 3 (spec_2) reaches 54 of 80 on the real set this way. On the behavioural half that
+comparison is worth 50%. So the test is read on the behavioural half. A judge counts as doing more than surface
+reading only when the 95% interval of its accuracy on the 40 behavioural cases lies wholly above the ceiling, and as
+no better than surface reading otherwise. The ceiling stays as defined above. The overall accuracy against the
+ceiling is still reported, with the 68% of spec_2 and the 75% of a full comparison beside it.
+
+Label checks, done. All 40 faults were confirmed by the checkers (results/a2_setup/label_checks.json), the 20
+behavioural faults by two independent checkers each and the 20 literal faults by one, 60 answers of yes, each with a
+logged mismatch worked through the spec. No fault is replaced.

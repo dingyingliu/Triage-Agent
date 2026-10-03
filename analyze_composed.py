@@ -81,6 +81,8 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
               else "both_design" if not p["design"] and not p["tb"] else "both_tb" if p["design"] and p["tb"] else "both_wrong"] += 1
     inv = collections.Counter(r["invalid_reason"] for r in R if r["prediction"] is None)
     low = interval(kd + kt, len(R))[0]
+    B = [r for r in R if r["half"] == "behavioural"]  # the surface-reading test is read on this half (Cowork R19.1)
+    kb = sum(r["correct"] for r in B)
     summary.append(dict(slot=slot, model=R[0]["model"], acc_overall=(kd + kt) / len(R), acc_overall_ci=wilson(kd + kt, len(R)),
                         acc_design=kd / len(D), acc_design_ci=wilson(kd, len(D)), acc_tb=kt / len(T), acc_tb_ci=wilson(kt, len(T)),
                         tb_share_valid=round(share, 3), invalid=json.dumps(dict(inv)), **{f"pair_{k}": pairs[k] for k in
@@ -90,7 +92,8 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
                         median_latency_s=statistics.median(r.get("latency_s") or 0 for r in R),
                         pilot_overall=pilot[slot]["acc_overall"] if slot in pilot else "", pilot_reading=pilot[slot]["reading"] if slot in pilot else "",
                         reading=reading(kd / len(D), kt / len(T), share),
-                        surface="more than surface reading" if low > ceiling else "no better than surface reading"))
+                        acc_behavioural_ci=wilson(kb, len(B)), overall_above_ceiling="yes" if low > ceiling else "no",
+                        surface="more than surface reading" if interval(kb, len(B))[0] > ceiling else "no better than surface reading"))
     for dim in ("half", "behavioural", "op", "module", "size"):
         for v in sorted({r[dim] for r in R} - {""}):
             for side in ("design", "tb"):
@@ -128,14 +131,18 @@ L = ["# Bigger designs, version 4 (route A2): report", "", "## What was run", ""
      "- Judge. MAGE's judge prompt verbatim (MAGE commit 90c9636), one call per case, each model's reasoning setting from the "
      "main run, answer limit 6,000 tokens. Pre-registration `prereg_composed_v4.md`.",
      f"- Runs. {', '.join(runs + retries)}.", "", "## Main results", "",
-     f"Accuracy with 95% Wilson intervals, {n_side} cases per side. Invalid answers count as wrong. The last column compares the "
-     f"lower end of the overall interval with {100 * ceiling:.0f}%, the best score a shortcut rule reached on the held-out set.", "",
-     "| Model | Overall | Design side | Testbench side | Names tb (valid) | Invalid | Pairs right / both design / both tb | Reading | Pilot overall, reading | Against shortcut rules | Cost |",
-     "|---|---|---|---|---|---|---|---|---|---|---|"]
+     f"Accuracy with 95% Wilson intervals, {n_side} cases per side. Invalid answers count as wrong. The ceiling is {100 * ceiling:.0f}%, "
+     "the best score a shortcut rule reached on the held-out set. A judge counts as doing more than surface reading only when the "
+     f"whole interval of its accuracy on the {n_side} behavioural cases lies above the ceiling. On the literal half, comparing the "
+     "values the spec writes with the code is enough, which is worth up to 75% overall (the old spec-only rule reaches 68% on these "
+     "cases), so the overall score against the ceiling is shown only for reference.", "",
+     "| Model | Overall | Design side | Testbench side | Names tb (valid) | Invalid | Pairs right / both design / both tb | Reading | Pilot overall, reading | Behavioural half | Against shortcut rules | Overall above the ceiling | Cost |",
+     "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for s in summary:
     L.append(f"| {s['slot']} | {s['acc_overall_ci']} | {s['acc_design_ci']} | {s['acc_tb_ci']} | {100 * s['tb_share_valid']:.0f}% | "
              f"{sum(json.loads(s['invalid']).values())} | {s['pair_both_right']} / {s['pair_both_design']} / {s['pair_both_tb']} | "
-             f"{s['reading']} | {pct(s['pilot_overall'])}, {s['pilot_reading']} | {s['surface']} | ${s['cost_usd']:.2f} |")
+             f"{s['reading']} | {pct(s['pilot_overall'])}, {s['pilot_reading']} | {s['acc_behavioural_ci']} | {s['surface']} | "
+             f"{s['overall_above_ceiling']} | ${s['cost_usd']:.2f} |")
 ops = sorted({x["value"] for x in breakdown if x["dimension"] == "op"})
 L += ["", "## Splits", "", "Correct answers by half (literal against behavioural), by operator "
       f"({', '.join(ops)}) and by design size (6-8, 9-10, 11-12 modules). Not used for the reading. Results by module are in "
