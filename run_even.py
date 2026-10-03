@@ -144,7 +144,7 @@ def main():
         rec = dict(case_id=case_id, slot=slot, model=base["model"], prompt_version=PROMPT_VERSION, variant=a.variant, tb_first=first[d], pinned=tag)
         r, err = None, None
         with sem[slot]:
-            for attempt in range(5):
+            for attempt in range(8):
                 if spent[0] >= a.budget:
                     return None
                 t0 = time.time()
@@ -158,6 +158,9 @@ def main():
                     err = f"{e.status_code}: {str(e)[:300]}"
                     if e.status_code == 400 and "temperature" in base:  # setting rejected with reasoning on: send without it
                         del base["temperature"]
+                        continue
+                    if e.status_code == 402:  # credits tied up by in-flight requests: wait and try again
+                        time.sleep(120)
                         continue
                     if e.status_code not in (408, 429) and e.status_code < 500:
                         break
