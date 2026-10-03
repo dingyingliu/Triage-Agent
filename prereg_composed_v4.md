@@ -193,3 +193,13 @@ Kinds of rule. Each handed-in rule is sorted by what its decision uses, from its
   set. These are code_1, code_2, code_3, spec_1, spec_3, log_1, log_2 and log_3.
 All three kinds count for the 60% bar, and its result is given for each kind. The label checkers and both taggers
 all ran on claude-opus-5-5, so two checkers of one fault are two runs of one model (Cowork R20.2).
+
+Added 3 October 2026, 15.05 UTC, before any score was read and before any judge call. Sara's decision on Cowork R22.1,
+and R22.2.
+
+The ceiling for the behavioural-half test. Each surface rule's Gemini-set score is also reweighted to the
+behavioural half's mix of operators (13 wrong signals, 2 deleted case arms, 2 index changes, 1 changed constant, 1
+reset value, 1 arithmetic operator). The ceiling is the highest of all these numbers, with or without the spec,
+plain or reweighted either way. A rule that crashes on a case counts as half right there, and crashes are reported
+per rule and set. For each judge the accuracy on the cases where the surface rule log_4 is wrong is also reported.
+The judge run does not wait for the scores, since version 4 is judged whatever the bar says.
