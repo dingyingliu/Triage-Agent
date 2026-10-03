@@ -203,3 +203,51 @@ reset value, 1 arithmetic operator). The ceiling is the highest of all these num
 plain or reweighted either way. A rule that crashes on a case counts as half right there, and crashes are reported
 per rule and set. For each judge the accuracy on the cases where the surface rule log_4 is wrong is also reported.
 The judge run does not wait for the scores, since version 4 is judged whatever the bar says.
+
+Added 3 October 2026, 18.55 UTC, before any call with the even-handed prompt. Sara's decisions of 3 October 2026 (UTC) and
+Cowork Reviews 29 to 31.
+
+A second condition beside MAGE's prompt, exploratory. The prompt was shaped after seeing results on the pairs D02 to
+D06, so the 35 pairs from D07 on are the main test and D02 to D06 are shown apart.
+
+Prompt. One user message, no system message, built by run_even.py (prompt version even_v1). It says that the
+testbench compares the design's outputs against expected values recorded from a separate reference model that is not
+shown, that the expected values count as part of the testbench, and that exactly one of two things is wrong. DESIGN
+means the design has a bug and the expected values are right. TESTBENCH means the reference model had a bug, so the
+expected values are wrong and the design is right. It says neither is more likely, asks the model to use the spec,
+explain its reasoning and end with one line that says only DESIGN or TESTBENCH, shows the four files in MAGE's tagged
+blocks with MAGE's line numbers, and repeats the last instruction after the files. Within each half, pairs are
+sorted by design number and every second pair shows the TESTBENCH option first. Both cases of a pair get the same
+order. If Claude is blocked by the tagged blocks in the smoke test, every model gets plain headers without line
+numbers.
+
+Models, 15. GPT-6.1 Sol, GPT-6 Luna, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash, Qwen 3.8 27B, MiniMax
+M3, DeepSeek V4 Pro, MiMo V2.6 Pro, Grok 4.7, Nemotron 3 Ultra, Kimi K3, Claude Sonnet 5.5, Claude Opus 5.5.
+
+Reasoning. High for all, except xhigh for Qwen 3.8 27B (it has no high) and on for MiniMax M3 and MiMo V2.6 Pro
+(they only have on and off). Answer limit 32,000 tokens, raised before the main send for any model that hits it in
+the smoke test. Temperature 0 where the model accepts it together with reasoning.
+
+Providers, fallbacks off. DeepSeek V4 Pro streamlake/fp8, GLM 5.3 wafer, GLM 5.3 Flash relace, Qwen 3.8 27B
+ionstream/fp8, MiniMax M3 minimax/fp8, MiMo V2.6 Pro gmicloud/bf16, Nemotron 3 Ultra baseten/fp4, Kimi K3 morph/fp8,
+both Claude models claude-on-aws. If a pinned provider keeps failing, all of that model's cases move to one other
+provider and the move is recorded.
+
+Scoring. The last non-empty line. Strict, the line with everything but letters removed is exactly DESIGN or
+TESTBENCH. Loose, the line names exactly one of the two words in capitals. An answer cut off at the token limit, an
+empty answer or a last line that fits neither rule is unusable and counts as wrong, with the reason shown. The raw
+last line is saved, and the number of answers that needed the loose rule is reported. The rule may be changed once
+after the smoke answers and before the main send, and then stays.
+
+Measures. Main measure per model, pairs right (both cases right) on the 35 main pairs. Lean, pairs answered design
+twice and pairs answered testbench twice. Also the version 4 reading as before (Easy, Gap, Unclear, the
+behavioural-half test against the 56.8% ceiling, results by half, accuracy where log_4 is wrong) and results by
+option order. The comparison with MAGE's results is read as prompt and reasoning level together, since the reasoning
+level, the answer limit and the providers also changed.
+
+Smoke test. Pairs D02 and D03, all 15 models, run again under the final setup if anything changes after it.
+
+Side checks after the main run, on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash, all 80 cases. The same prompt at
+each model's lowest reasoning setting (as in the MAGE runs), and the prompt without the sentence "Neither possibility
+is more likely than the other.". Not done, a rerun of MAGE's prompt as a baseline, a Kimi K3 baseline under MAGE's
+prompt, a separate group for Claude and Grok, held-out pairs.
