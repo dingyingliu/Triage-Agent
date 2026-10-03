@@ -46,7 +46,9 @@ Check before the judge run (Cowork R10.1, R10.4).
 - Each rule is scored once on two held-out sets built the same way and never judged. The Gemini-pool set (modules
   rewritten by Gemini, seed 7704) gives the bar, since a judge sees each block once and knows nothing of the pool.
   The same-pool set (seed 4404) is reported as an upper bound. Pairs that share a fault with the real set are left
-  out.
+  out (score_rules.py --exclude-faults-of). That leaves 108 Gemini-pool pairs from 109, and 54 same-pool pairs from
+  73. On the Gemini-pool set a rule above 60% means more than 129 of 216 cases right. A rule that guesses at random
+  reaches that about 2 times in 1,000.
 - Bar. A rule fails the check if it scores above 60% on the Gemini-pool set, plain or reweighted to the real set's
   share of changed constants. Which rules count is Sara's choice below.
 
