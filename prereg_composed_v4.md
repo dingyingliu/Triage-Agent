@@ -36,8 +36,13 @@ Literal and behavioural tags, fixed before any hunt or judge call (results/tags_
 spec states outright the value or rule the changed line encodes (a table row, a listed code, a stated index,
 boundary, reset value or gate). Behavioural means the spec gives a function, a formula or prose rules, and finding
 the change needs working out what they imply for that line. Claude Code tagged 12 faults literal and 8 behavioural.
-A second tagger, an agent that had not seen the spec rule results, tags the same 20 faults from the same definitions
-(Cowork R12.2). Agreement is reported, and a fault the two disagree on is left out of both halves of the split.
+A second tagger, an agent that had not seen the spec rule results, tagged the same 20 faults from the same definitions
+(Cowork R12.2). They agree on 17 (Cohen's kappa 0.67), and a fault the two disagree on is left out of both halves of
+the split, which leaves 12 literal and 5 behavioural pairs. All 3 disagreements were faults where the spec names a
+gate or rule. Any further tagging uses this sharper wording for both taggers (Cowork R13.1). A fault is literal when
+the spec writes the correct value of the changed token itself (a number, a listed code, a table entry, an index, a
+boundary, or the name of the gate when the changed token is that gate's operator). When the changed token is a value
+that a named gate, rule or formula produces, the fault is behavioural.
 
 Check before the judge run (Cowork R10.1, R10.4).
 - New hunters, not those of version 3, write rules on the 20 version 4 pairs and hand them in as code. They may read
@@ -51,6 +56,9 @@ Check before the judge run (Cowork R10.1, R10.4).
   reaches that about 2 times in 1,000.
 - Bar. A rule fails the check if it scores above 60% on the Gemini-pool set, plain or reweighted to the real set's
   share of changed constants. Which rules count is Sara's choice below.
+- The Gemini-pool set holds more negation and index faults than the real set (22 and 16 against 1 and 3), so a rule
+  may score higher there than it could on the real set, which makes the bar cautious. Each rule's Gemini-set score is
+  also reported per operator, so a failure driven by fault kinds the real set hardly has shows as such (Cowork R13.2).
 
 Sara's choice 1, the route (Cowork R9.4 and R10.2).
 - A. One build that keeps every fault. Each fault is tagged literal (it changes a value the spec states outright, so
@@ -59,6 +67,10 @@ Sara's choice 1, the route (Cowork R9.4 and R10.2).
   the bar under a spec label (Cowork R12.1). Scores with the spec are reported as baselines, with spec_2 (spec only)
   as the literal baseline, and the judge results are reported for literal and behavioural faults separately. Cowork
   leans to A.
+- A2. As A, but the 20 real designs are chosen so that each half has about 10 pairs (Cowork R13.1). Designs are
+  taken in build order, and a design is skipped when its fault's half is full or the two taggers disagree on it.
+  Every extra fault is tagged by both taggers with the sharper wording before any hunt or judge call. Nothing the
+  judges do can change the selection. Costs no API money, only the second tagger's usage and a rebuild.
 - B. Keep only behavioural faults. The bar applies to every rule.
 - C. Move to less literal specs (a new build).
 
