@@ -179,3 +179,17 @@ ceiling is still reported, with the 68% of spec_2 and the 75% of a full comparis
 Label checks, done. All 40 faults were confirmed by the checkers (results/a2_setup/label_checks.json), the 20
 behavioural faults by two independent checkers each and the 20 literal faults by one, 60 answers of yes, each with a
 logged mismatch worked through the spec. No fault is replaced.
+
+Added 3 October 2026, 14.41 UTC, before any handed-in rule was scored on a held-out set. Sara's decision on Cowork R20.1
+and R21.1.
+
+Kinds of rule. Each handed-in rule is sorted by what its decision uses, from its code.
+- Surface rules decide from the four files without running the design and without anything from the build. Only they
+  set the ceiling for the surface-reading test. These are code_4, spec_4, spec_6, log_4 and log_5.
+- Mechanical checking. Rules that run the design against what the spec writes. They work out behaviour, as a judge
+  should, and are reported beside the judges. These are spec_2 and spec_5.
+- The generator's mark. Rules whose decision uses the build's own code or data, here a copy of inject.py's edit list
+  searched for the edit that reproduces the log. No judge has that list. They are reported as a flaw of this case
+  set. These are code_1, code_2, code_3, spec_1, spec_3, log_1, log_2 and log_3.
+All three kinds count for the 60% bar, and its result is given for each kind. The label checkers and both taggers
+all ran on claude-opus-5-5, so two checkers of one fault are two runs of one model (Cowork R20.2).
