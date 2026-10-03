@@ -1,17 +1,18 @@
-"""Score shortcut rules on a set of cases (prereg_composed.md, check before the judge run).
+"""Score shortcut rules on a set of cases (prereg_composed.md and prereg_composed_v4.md, check before the judge run).
 
 python score_rules.py <rules folder> <cases folder> [<cases folder> ...] [--exclude-faults-of <real cases folder>] [--no-spec]
 Each rule is a Python file defining rule(case_dir) -> "design" or "tb". A rule gets a folder holding only the four
 files the judge sees (spec.txt, sim.log, TopModule.sv, tb.sv). The true side and the fault operator come from each
-case's meta.json. Prints, per rule and cases folder, the share right overall, on changed constants (CON) and on the
-other operators, and the share reweighted to the real set's mix (12 CON against 8 others in version 3, Cowork R8.2, or
-the mix of the real set given with --exclude-faults-of). With --no-spec, each submodule's spec paragraph is left empty
-in the copy the rules see, which measures what a rule gets from the code alone (Cowork R12.1).
+case's meta.json. Prints, per rule and cases folder, the share right overall, per side and per operator, and the share
+reweighted to the real set's mix of operators. Without --exclude-faults-of that mix is version 3's (12 changed
+constants against 8 others, Cowork R8.2). With it, pairs that share a fault with the real set are left out and the
+mix is that real set's share of every operator (Cowork R15.5). With --no-spec, each submodule's spec paragraph is
+left empty in the copy the rules see, which measures what a rule gets from the code alone (Cowork R12.1).
 """
-import glob, importlib.util, json, os, random, re, shutil, sys
+import collections, glob, importlib.util, json, os, random, re, shutil, sys
 
 VISIBLE = ("spec.txt", "sim.log", "TopModule.sv", "tb.sv")
-REAL_CON_SHARE = 12 / 20
+REAL_SHARE = None  # operator -> share of the real set's faults, or None for version 3's mix
 
 
 def fault_of(case_dir):
@@ -46,21 +47,32 @@ def mirror(cases, skip=frozenset(), no_spec=False):
             text = open(f"{d}/spec.txt", encoding="utf-8").read()
             open(f"{out}/{cid}/spec.txt", "w", encoding="utf-8").write(without_spec(text))
         meta = json.load(open(f"{d}/meta.json"))
-        labels[cid] = (meta["side"], "CON" if meta["operator"] == "CON" else "other")
+        labels[cid] = (meta["side"], meta["operator"])
     return out, labels
 
 
+def reweighted(hit):
+    """Share right, reweighted to the real set's mix of operators. Operators the scored set lacks are left out."""
+    if REAL_SHARE is None:
+        other = [sum(v[k] for op, v in hit.items() if op != "CON") for k in (0, 1)]
+        groups = [(12 / 20, hit.get("CON", [0, 0])), (8 / 20, other)]
+    else:
+        groups = [(w, hit[op]) for op, w in REAL_SHARE.items() if op in hit]
+    groups = [(w, h) for w, h in groups if h[1]]
+    return sum(w * h[0] / h[1] for w, h in groups) / sum(w for w, _ in groups) if groups else float("nan")
+
+
 def main():
+    global REAL_SHARE
     args = sys.argv[1:]
     no_spec = "--no-spec" in args
     args = [x for x in args if x != "--no-spec"]
     skip = set()
     if "--exclude-faults-of" in args:
-        global REAL_CON_SHARE
         k = args.index("--exclude-faults-of")
         skip = faults(args[k + 1])
-        ops = [json.load(open(f))["operator"] for f in glob.glob(f"{args[k + 1]}/D*_design/meta.json")]
-        REAL_CON_SHARE = ops.count("CON") / len(ops)  # reweight to that real set's mix
+        ops = collections.Counter(json.load(open(f))["operator"] for f in glob.glob(f"{args[k + 1]}/D*_design/meta.json"))
+        REAL_SHARE = {op: n / sum(ops.values()) for op, n in ops.items()}
         args = args[:k] + args[k + 2:]
     rules_dir, sets = args[0], args[1:]
     rules = {}
@@ -73,27 +85,26 @@ def main():
     for cases in sets:
         out, labels = mirror(cases, skip, no_spec)
         for name, rule in rules.items():
-            hit = {"CON": [0, 0], "other": [0, 0]}
+            hit = collections.defaultdict(lambda: [0, 0])  # operator -> [right, cases]
             by_side = {"design": [0, 0], "tb": [0, 0]}
             errors = 0
-            for cid, (side, group) in labels.items():
+            for cid, (side, op) in labels.items():
                 try:
                     ok = rule(f"{out}/{cid}") == side
                 except Exception:
                     ok, errors = False, errors + 1
-                hit[group][0] += ok
-                hit[group][1] += 1
+                hit[op][0] += ok
+                hit[op][1] += 1
                 by_side[side][0] += ok
                 by_side[side][1] += 1
-            right, n = hit["CON"][0] + hit["other"][0], len(labels)
-            share = lambda g: hit[g][0] / hit[g][1] if hit[g][1] else float("nan")
-            reweighted = REAL_CON_SHARE * share("CON") + (1 - REAL_CON_SHARE) * share("other")
-            results[f"{name} on {cases}" + (" without spec" if no_spec else "")] = dict(right=right, n=n, share=round(right / n, 3), con=hit["CON"], other=hit["other"],
-                                                 reweighted=round(reweighted, 3), design_side=by_side["design"], tb_side=by_side["tb"],
-                                                 errors=errors)
-            print(f"{name:10s} {os.path.basename(cases):18s} {right}/{n} ({100 * right / n:.0f}%)  CON {hit['CON'][0]}/{hit['CON'][1]}"
-                  f"  other {hit['other'][0]}/{hit['other'][1]}  reweighted {100 * reweighted:.0f}%  design side {by_side['design'][0]}/{by_side['design'][1]}"
-                  f"  tb side {by_side['tb'][0]}/{by_side['tb'][1]}" + (f"  {errors} errors" if errors else ""))
+            right, n = sum(h[0] for h in hit.values()), len(labels)
+            rw = reweighted(hit)
+            results[f"{name} on {cases}" + (" without spec" if no_spec else "")] = dict(
+                right=right, n=n, share=round(right / n, 3), reweighted=round(rw, 3), by_operator=dict(sorted(hit.items())),
+                design_side=by_side["design"], tb_side=by_side["tb"], errors=errors)
+            print(f"{name:10s} {os.path.basename(cases):18s} {right}/{n} ({100 * right / n:.0f}%)  reweighted {100 * rw:.0f}%"
+                  f"  design side {by_side['design'][0]}/{by_side['design'][1]}  tb side {by_side['tb'][0]}/{by_side['tb'][1]}  "
+                  + " ".join(f"{op} {h[0]}/{h[1]}" for op, h in sorted(hit.items())) + (f"  {errors} errors" if errors else ""))
     json.dump(results, open(f"{rules_dir}/scores" + ("_nospec" if no_spec else "") + ".json", "w"), indent=1)
 
 

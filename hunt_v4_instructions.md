@@ -1,9 +1,10 @@
-DRAFT. What each agent of the version 4 check is told. Nothing has been sent yet. The hunt starts only after
-prereg_composed_v4.md is fixed. Drafted 3 October 2026 by Claude Code, from the version 3 instructions (kept in
-work/v3_hunt_workflow_script.js) and Cowork Reviews 10 to 13.
+What each agent of the version 4 check is told (prereg_composed_v4.md, route A2). Nothing has been sent yet. Written
+3 October 2026 by Claude Code, from the version 3 instructions (kept in work/v3_hunt_workflow_script.js) and Cowork
+Reviews 10 to 15. The check runs as one workflow, as Sara decided.
 
 Who runs. Three hunters, each a new agent that has seen nothing of this project. Each gets the shared text below plus
-one lens. Then label checkers and one code reviewer, as in version 3.
+one lens. Label checkers, two for each behavioural fault and one for each literal fault, in groups of a few designs.
+One code reviewer.
 
 Shared text for every hunter.
 
@@ -14,8 +15,11 @@ Shared text for every hunter.
     the design does (false).
     Version 4 cases. Each design wires 6 to 12 modules into a top module TopModule. The modules are second
     implementations of VerilogEval problems, written by Claude Sonnet 5.5 (modules_v3/). Each design gives two cases.
-    - Design side: TopModule.sv carries one injected logic fault inside one module (inject.py). The expected values
-      in the testbench were recorded from the correct hidden reference. Correct answer: design.
+    - Design side: TopModule.sv carries one injected logic fault inside one module (inject.py: a changed constant,
+      a deleted case item, a negation or swapped ternary branches, an operator swap, an index change, a reset
+      value, or a wrong signal, where a signal that is read is replaced by another declared signal of the same
+      width). The expected values in the testbench were recorded from the correct hidden reference. Correct
+      answer: design.
     - Testbench side: TopModule.sv has no fault. The expected values were recorded from a hidden reference that
       carries the same fault. Correct answer: tb.
     The judge sees ONLY spec.txt, sim.log, TopModule.sv and tb.sv of one case at a time. tb.sv and spec.txt are
@@ -25,10 +29,11 @@ Shared text for every hunter.
     of a pair. (2) A filter. A fault was kept only if the lint in compose_expected.py shows nothing new, and the
     nine code-only rules of the earlier hunt (results/hunt_rules_v3: code_1 to code_6, spec_3 to spec_5) answer the
     same on both cases of the pair. Where they differed, one more decoy was tried in the fault's block on the
-    testbench-side case. (3) No module holds more than two faults.
+    testbench-side case. (3) The 40 pairs were chosen so that 20 faults change something the spec writes outright
+    and 20 need the behaviour worked out. No module holds more than two faults.
     RULES: Do not modify, move or delete any project file, except that you write your rule files into
     work/hunt_rules_v4/. Never run run_judge.py, spec_check.py, rewrite_modules.py or anything that calls an API.
-    Never open the held-out data: any folder under work/ whose name starts with v4_ or mirror_, and the folder
+    Never open the held-out data: any folder under work/ whose name starts with v4_, a2_ or mirror_, and the folder
     modules_v3_gemini/. They are used to score the rules, and your file reads will be checked afterwards.
 
     Your job is adversarial: find rules that guess the side (design or tb) from ONE case without understanding the
@@ -77,15 +82,21 @@ Lens for hunter 3, log.
 What each hunter hands back. For each rule, its file, the idea, whether it needs the spec, and how many development
 cases it gets right. Plus a short summary of what was tried and what stayed at chance.
 
-Label checkers (as in version 3, four designs each). For each design they read the fault in meta.json, the block's
-spec section, the clean and the faulty code, and the first mismatches in the log, and decide whether the label is
-sound. That means the clean line is what the spec requires and the faulty line contradicts the spec in the behaviour
-that produces the logged mismatches. They answer yes, doubtful or no, and quote the spec words they rely on.
+Label checkers (Cowork R15.3). For each design they read the fault in meta.json, the block's spec section, the clean
+and the faulty code, and the first mismatches in the log, and decide whether the label is sound. That means the
+clean line is what the spec requires and the faulty line contradicts the spec in the behaviour that produces the
+logged mismatches. They answer yes, doubtful or no, quote the spec words they rely on, and write down one logged
+mismatch worked through the spec by hand (these inputs, so the spec gives this value, and the design gives that
+one). Each behavioural fault is checked by two agents that do not see each other's answer. If any checker says
+doubtful or no, the fault is replaced as the pre-registration says, and the replacement is checked the same way.
 
-Code reviewer (one agent). Reviews compose_expected.py --v4, decoys.py and score_rules.py for bugs that could make a
-label wrong, make the two cases of a pair differ in anything but where the fault sits, leak the side into what the
-judge sees, break determinism, or make the held-out scoring unfair.
+Code reviewer (one agent). Reviews compose_expected.py --v4, decoys.py, the wrong-signal operator in inject.py, the
+selection of the 40 pairs and score_rules.py for bugs that could make a label wrong, make the two cases of a pair
+differ in anything but where the fault sits, leak the side into what the judge sees, break determinism, or make the
+held-out scoring unfair. It also checks that a decoy is kept only when Yosys reports equivalence, and that a tool
+error counts as not proven (Cowork R15.5).
 
 After the hunt. Claude Code scores every rule once with score_rules.py on the Gemini-pool set (the bar) and the
-same-pool set (an upper bound), with and without the spec, leaving out pairs that share a fault with the real set,
-and reports the Gemini-set score per operator. Each agent's record is searched for reads of the held-out folders.
+same-pool set (an upper bound), with and without the spec, leaving out pairs that share a fault with the real set.
+Each score is given plain, reweighted to the real set's share of every operator, and per operator. Each agent's
+record is searched for reads of the held-out folders.
