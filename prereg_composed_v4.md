@@ -135,7 +135,7 @@ Grok 4.7, which screened the modules for spec problems, is not among the judged 
 Budget. The estimate for 80 cases and 10 models is $7.82 to $8.78 (work/model_set_estimate.txt), redone on the final
 set before the run. The run stops by itself at $10.
 
-Added 3 October 2026, 10.30 UTC, before the hunt and before any judge call. One rule and the facts of the built sets.
+Added 3 October 2026, 10.29 UTC, before the hunt and before any judge call. One rule and the facts of the built sets.
 
 Mirror logs. Checking the chosen pairs showed one (D55) whose design-side log shows an unknown value under Expected
 that its twin does not, because the canonical reference leaves a value unknown where the rewritten design sets it. A

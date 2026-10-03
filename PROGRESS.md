@@ -438,3 +438,8 @@
 - The 12 frozen rules on the final sets (results/a2_setup/). With the spec removed, all score 50% on the real set and on both held-out sets. With the spec, spec_1 and spec_2 score 68% on the real set, 56% and 57% on the Gemini-pool set and 74% on the same-pool set.
 - Judge cost on the final 80 cases with the 10 models, $7.42 to $8.39 (results/a2_setup/model_set_estimate_final.txt).
 - Next. The check as a workflow (three hunters, label checkers, one code reviewer), then scoring, the smoke test and the judge run.
+
+## 2026-10-03 10.30 UTC, the check starts as a workflow
+- Sara opted in to a workflow for this check on 3 October. It has 19 agents. Three new hunters (code, spec and log lens) work on work/hunt_dev_v4, the 80 real cases under anonymous names with only the four judge-visible files and a list of the true sides, and write rules into work/hunt_rules_v4. Ten label checkers cover the 20 behavioural faults twice (five groups of four designs, two independent checkers per group), five cover the 20 literal faults once, and one agent reviews the code. Each checker writes one logged mismatch worked through the spec for every fault.
+- The instructions are those of hunt_v4_instructions.md. The held-out folders (work/a2_gemini_cases, work/a2_same_cases, their designs, the scorer's copies) and modules_v3_gemini/ are off limits to every agent, and the agents' records are searched for reads of them afterwards.
+- No API call is involved. The judge run comes only after the rules are scored once and the label checks are in.
