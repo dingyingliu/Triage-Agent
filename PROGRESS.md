@@ -570,3 +570,18 @@
 - Sara decided, 3 Oct (UTC). The fuller run will have 15 models. The ten already judged, plus Claude Opus 5.5, Claude Sonnet 5.5, Grok 4.7, Nemotron 3 Ultra and Kimi K3. No GPT-6 Astra. She will raise the answer token limit and the key limit.
 - Open. The reasoning effort for the run. So far every model ran with reasoning as low as it accepts (off for DeepSeek V4 Pro, GPT-6 Luna, MiMo V2.6 Pro, MiniMax M3, Qwen 3.8 27B and Nemotron 3 Ultra, minimal for GPT-6.1 Sol, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash and Grok 4.7).
 - Nothing sent. Rough cost 25 to 30 USD, firmer estimate before sending.
+
+## 2026-10-03 18.06 UTC, Reviews 29 and 30 weighed
+- Reviews 29 (17.53 UTC) and 30 (18.04 UTC) read. Reviews read up to Review 30. Review 30 passes on Sara's decisions on Review 29 as given to Cowork. Claude Code confirms them with her in chat before sending anything.
+- R29.1, pairs right per model as the main measure, with pairs answered design twice and testbench twice as the lean. Taken up.
+- R29.2, the 35 pairs from D07 on are the main test, D02 to D06 shown apart, and everything is pre-registered before sending. Taken up.
+- R29.3, pin one provider per open-weight model and rerun MAGE's prompt for those models with the same pins and the 16,000-token limit. Taken up. The Kimi K3 baseline under MAGE's prompt is left out (R30.2).
+- R29.4, same file blocks as MAGE's prompt (tags, line numbers), with plain headers for all models if Claude is blocked with them. Taken up.
+- R29.5, the two options made even, the order of the two options swapped for half of the pairs, the final instruction repeated after the files. Taken up in the revised prompt.
+- R29.6, "briefly" dropped. Taken up.
+- R29.7, each model keeps its main-run reasoning setting, Claude with thinking off, Kimi K3 at the lowest it accepts. Medium reasoning on all 80 cases for GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash. Taken up.
+- R29.8, the prompt without "Neither possibility is more likely than the other" on the same three models, all 80 cases. Taken up.
+- R29.9, same version 4 reading, plus a paired comparison of the two prompts. Taken up.
+- R29.10 and R29.12, rejected by Sara (R30.3, R30.4). Not done.
+- R29.11, smoke test on two pairs for all 15 models, a dry run, Sara's go recorded before the send, budget stop, resumable run, records tagged with prompt version and provider, Claude Opus last. Taken up.
+- Estimate given to Sara, about $45 to $55 of new spending, so about $80 to $90 in total on the key. Nothing sent.
