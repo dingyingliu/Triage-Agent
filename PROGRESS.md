@@ -530,3 +530,7 @@
 - Claude, why it gave no answer. Six free test calls to Claude Sonnet 5.5 through OpenRouter. The full judge request, and the same without the system message, came back blocked by a content filter. Four shorter variants, down to a plain hello, came back with "This model is not available in your region". So Claude cannot be reached reliably from here through this key right now, and rewording the prompt would not fix that. Not resolved.
 - The session ended again and the long scoring of the 10 search and mechanical rules was cut off with nothing written. It has to be started again. The five surface rules, which set the ceiling, were scored separately and are done.
 - Key, $30.42 used of $35 after this.
+
+## 2026-10-03 16.43 UTC, Review 26 weighed
+- Review 26 (16.33 UTC) read. Reviews read up to Review 26.
+- R26.1, in the recap, limit "no text-only rule found anything" to the held-out set, and say that log_4 is right on 57 of the 80 judged cases (31 of the 40 behavioural ones) and that GPT-6.1 Sol's result holds against it. Taken up in RECAP.md, with Cowork's figures.
