@@ -164,6 +164,7 @@ The answer limit does not explain the low testbench-side scores.
 | Model | Cases | Design side | Testbench side | Note |
 |---|---|---|---|---|
 | Grok 4.7 | all 80 | 40 of 40 | 25 of 40 | Literal 13 of 20, behavioural 12 of 20 on the testbench side. $3.94 |
+| NVIDIA Nemotron 3 Ultra (open weights) | all 80 | 38 of 40 | 2 of 40 | Literal 2 of 20, behavioural 0 of 20 on the testbench side. $0.51 |
 | GPT-6 Astra | 10 (designs D02 to D06) | 5 of 5 | 5 of 5 | Too few cases to measure. $1.33 |
 | Claude Opus 5.5 | 10 | no answer | no answer | The provider blocked every call |
 | Claude Sonnet 5.5 | 10 | no answer | no answer | The provider blocked every call |
@@ -180,8 +181,8 @@ Grok 4.7 sits between the two groups. It never misses a design fault and gets 25
 | Version 4 smoke test | $0.40 |
 | Version 4 judge run | $8.74 |
 | Unusable answers sent again | $1.38 |
-| Extra frontier models (Grok 4.7 on 80 cases, GPT-6 Astra on 10) | $5.27 |
-| Total | $29.91 of the $35 limit |
+| Extra models (Grok 4.7 on 80 cases, GPT-6 Astra on 10, Nemotron 3 Ultra on 80) | $5.78 |
+| Total | $30.42 of the $35 limit |
 
 ## What is still open
 

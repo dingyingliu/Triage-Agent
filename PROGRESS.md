@@ -524,3 +524,9 @@
 ## 2026-10-03 16.13 UTC, Grok 4.7 on all 80 cases, recap written
 - Grok 4.7 on the 70 cases it had not seen (results/smoke_20261003_155232Z, $3.41, so $3.94 with its first 10). Over all 80 cases, design side 40 of 40, testbench side 25 of 40 (literal 13 of 20, behavioural 12 of 20), 65 of 80, no invalid answer. It sits between GPT-6.1 Sol and the nine Gap models. An extra outside the pre-registration.
 - RECAP.md (new). One file with every table from the pilot to version 4, how each set of cases was built, and the cost. Answers that stayed unusable are counted wrong and marked in brackets, as Sara asked. It says, after R24.1, that the drop from the pilot has several causes these runs cannot separate.
+
+## 2026-10-03 16.36 UTC, Nemotron 3 Ultra, Claude diagnosis, rule scoring cut off
+- Sara asked to try NVIDIA's best model. Nemotron 3 Ultra (nvidia/nemotron-3-ultra-550b-a55b, open weights, added to config.json) on all 80 cases, an extra outside the pre-registration (results/smoke_20261003_163459Z and smoke_20261003_163516Z, $0.51). Design side 38 of 40, testbench side 2 of 40 (literal 2 of 20, behavioural 0 of 20), no invalid answer. It behaves like the nine Gap models. Added to RECAP.md.
+- Claude, why it gave no answer. Six free test calls to Claude Sonnet 5.5 through OpenRouter. The full judge request, and the same without the system message, came back blocked by a content filter. Four shorter variants, down to a plain hello, came back with "This model is not available in your region". So Claude cannot be reached reliably from here through this key right now, and rewording the prompt would not fix that. Not resolved.
+- The session ended again and the long scoring of the 10 search and mechanical rules was cut off with nothing written. It has to be started again. The five surface rules, which set the ceiling, were scored separately and are done.
+- Key, $30.42 used of $35 after this.

@@ -166,6 +166,14 @@
       "price_out": 0.87,
       "temperature_supported": true,
       "added": "2026-10-02, second batch"
+    },
+    {
+      "slot": "nemotron-3-ultra",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "tier": "frontier",
+      "price_in": 0.5,
+      "price_out": 2.2,
+      "temperature_supported": true
     }
   ]
 }
