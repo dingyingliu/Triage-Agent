@@ -519,3 +519,4 @@
 - R24.1, do not read the drop from the pilot as an effect of design size alone, since the reference is now hidden, the modules rewritten, decoys added and the fault mix designed. Taken up for the recap and the report. Counting how many wrong testbench-side answers give the testbench code itself as the reason is taken up with the error reading. A hidden-reference run on single modules, to separate size from testbench form, is Sara's call and goes to her.
 - R24.2, say that the verdicts do not depend on which pool sets the ceiling. Taken up for the report.
 - Review 25, the comparisons for the four-version repair test. A plan for the next stage, not approved yet. Noted for Sara.
+- Sara decided, 3 Oct (UTC). Review 25 is where the work picks up later. Nothing it suggests is done yet.
