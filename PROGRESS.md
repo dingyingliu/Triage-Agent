@@ -656,3 +656,12 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 15. Not done. No rerun of MAGE's prompt as a baseline (Sara, for now). No Kimi K3 baseline under MAGE's prompt, no separate group for Claude and Grok, no held-out pairs (R30.2 to R30.4).
 
 16. Cost. Rough estimate 75 to 110 USD for the main run, about 4 USD for the smoke test, a few dollars for the side checks. Firm figure after the smoke test. Key usage so far about 33.45 USD of 35, so the key limit needs to be about 150 USD in total.
+
+## 2026-10-03 18.40 UTC, Review 31 weighed
+- Review 31 (18.36 UTC) read. Reviews read up to Review 31. It finds the plan faithful to Reviews 29 and 30 and to Sara's decisions, and the prompt even. Five points, all taken up.
+- R31.1, the smoke test uses two of the pairs D02 to D06 (D02 and D03), so nothing fixed after it is tuned on the 35 main pairs. If anything changes after the smoke test, the smoke pairs are run again under the final setup.
+- R31.2, in the smoke test check per model that the pinned provider answered, that reasoning tokens show up at the level asked, and whether any answer stopped at the 32,000-token limit. A model that hits the limit gets a higher limit before the main send.
+- R31.3, the scoring rule in point 11 is loosened in form only. The answer is the last line that names exactly one of the two words. The raw last line is saved in every record, and the report says how many answers needed the looser rule. The rule is fixed after the smoke answers and before the main send.
+- R31.4, the comparison with MAGE's results is read as prompt and reasoning together. The side check at the lowest reasoning level on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash is kept even if money runs short.
+- R31.5, if a pinned provider keeps failing, all of that model's cases move to one other provider, and the move is recorded.
+- Still waiting for Sara's go and the raised key limit. Nothing sent.
