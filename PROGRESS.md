@@ -520,3 +520,7 @@
 - R24.2, say that the verdicts do not depend on which pool sets the ceiling. Taken up for the report.
 - Review 25, the comparisons for the four-version repair test. A plan for the next stage, not approved yet. Noted for Sara.
 - Sara decided, 3 Oct (UTC). Review 25 is where the work picks up later. Nothing it suggests is done yet.
+
+## 2026-10-03 16.13 UTC, Grok 4.7 on all 80 cases, recap written
+- Grok 4.7 on the 70 cases it had not seen (results/smoke_20261003_155232Z, $3.41, so $3.94 with its first 10). Over all 80 cases, design side 40 of 40, testbench side 25 of 40 (literal 13 of 20, behavioural 12 of 20), 65 of 80, no invalid answer. It sits between GPT-6.1 Sol and the nine Gap models. An extra outside the pre-registration.
+- RECAP.md (new). One file with every table from the pilot to version 4, how each set of cases was built, and the cost. Answers that stayed unusable are counted wrong and marked in brackets, as Sara asked. It says, after R24.1, that the drop from the pilot has several causes these runs cannot separate.
