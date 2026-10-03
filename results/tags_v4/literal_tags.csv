@@ -1,0 +1,21 @@
+design,problem,operator,tag,spec_words,reason
+D04,Prob026_alwaysblock1,CON,behavioural,"implement an AND gate",the spec names the function and the reader must work out its table
+D05,Prob052_gates100,IDX,behavioural,"out_xor : output of a 100-input XOR gate",the reader must see that parity is bit 0 of the ones count
+D06,Prob124_rule110,NEG,literal,"load input indicates the state of the system should be loaded with data",the line loads the next state when load is high
+D11,Prob114_bugs_case,CON,literal,"8'h3e ... set to ... 8",the changed label is a code the spec lists
+D12,Prob152_lemmings3,CON,behavioural,"when ground=0 the Lemming will fall",the reader must map the code's own mode numbers to the prose rules
+D13,Prob092_gatesv100,CON,literal,"simply set out_any[0] to be zero",the boundary case moves from index 0 to index 1
+D16,Prob046_dff8p,CON,literal,"reset to 0x34 rather than zero",the reset value becomes 0x35
+D23,Prob128_fsm_ps2,IDX,behavioural,"signal done in the cycle immediately after the third byte",the reader must map the one-hot state bits to the bytes
+D25,Prob042_vector4,CON,behavioural,"replicate bit[7] 24 times",the reader must derive the all-zero value from the rule
+D26,Prob126_circuit6,CON,literal,"50ns  7  2f19",the waveform states the value for a=7
+D29,Prob071_always_casez,CON,literal,"Report zero if the input vector has no bits that are high",the no-bit case reports 1
+D30,Prob097_mux9to1v,CON,literal,"For the unused cases (sel=9 to 15) set all output bits to 1",the boundary moves from 9 to 10
+D33,Prob087_gates,CON,behavioural,"out_anotb: a and-not b",the reader must compute the gate outputs for the default case
+D37,Prob056_ece241_2013_q7,CON,literal,"J 0 K 1 Q 0",the truth table row is stated
+D42,Prob023_vector100r,IDX,behavioural,"reverse the bit ordering",the reader must derive the index mapping
+D44,Prob074_ece241_2014_q4,LOG,literal,"an XOR an AND and a OR gate ... the second input of the OR",the OR gate becomes an AND
+D47,Prob119_fsm3,CON,literal,"A | A B",the table row is stated (the code's own state numbering)
+D48,Prob120_fsm3s,CON,literal,"C | A D",the table row is stated (the code's own state numbering)
+D49,Prob010_mt2015_q4a,CON,behavioural,"z = (x^y) & x",the reader must evaluate the formula
+D52,Prob100_fsm3comb,CON,literal,"C | A D and C=2'b10 D=2'b11",the table row and the encoding are stated

@@ -1,0 +1,4 @@
+agreement 17 of 20, Cohen's kappa 0.67
+disagree: [('D04', 'behavioural', 'literal'), ('D25', 'behavioural', 'literal'), ('D33', 'behavioural', 'literal')]
+literal, both: ['D06', 'D11', 'D13', 'D16', 'D26', 'D29', 'D30', 'D37', 'D44', 'D47', 'D48', 'D52']
+behavioural, both: ['D05', 'D12', 'D23', 'D42', 'D49']
