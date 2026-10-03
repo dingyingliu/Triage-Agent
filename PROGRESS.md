@@ -485,3 +485,7 @@
 ## 2026-10-03 15.05 UTC, Sara's choice on the ceiling, judge run to start
 - Sara decided, 3 Oct (UTC). Yes to R22.1. The ceiling for the behavioural-half test also takes each surface rule's Gemini-set score reweighted to the behavioural half's mix of operators, and is the highest of all these numbers. She also asked to get to the judge run soon, without waiting for everything to be perfect.
 - The judge run does not depend on the rule scores, since version 4 is judged whatever the bar says, so the smoke test starts now while the scoring runs. The scores are needed only for the analysis.
+
+## 2026-10-03 15.11 UTC, smoke test done, judge run started
+- Smoke test (results/composed_20261003_150614Z). D02 and D03, both sides, all 10 models, 40 calls, $0.40. Every call used the 6,000-token limit. 6 of the 40 answers are invalid (MiMo V2.6 Pro 2, MiniMax M3 2, Qwen 3.8 27B 2, by truncation, an empty answer or unparseable JSON), which count as wrong as pre-registered.
+- The full run started, 80 cases with the 10 models, with a stop at $10. From the smoke test the cost should be near $8.
