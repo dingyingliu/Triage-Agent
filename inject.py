@@ -3,6 +3,10 @@
 sites(text, seq) lists every mutation site in the module body.
 apply(text, site) returns (mutated_text, line_number, original_line, mutated_line).
 Never touches the module header, parameter/localparam/declaration ranges, comments or strings.
+
+sites(text, seq, wrong_signal=True) also lists wrong-signal sites (SIG, version 4 route A2, Cowork R15.1): a signal
+that is read is replaced by another declared signal of the same width, like a copy-and-paste slip. Off by default,
+so earlier builds stay as they were.
 """
 import re
 
@@ -65,10 +69,42 @@ def _match(toks, i, open_, close):
     return None
 
 
-def sites(text, seq=True):
+def signals(toks):
+    """Declared signals and their range text ('' for one bit), in declaration order. Arrays, parameters, integers,
+    genvars, clocks and resets are left out."""
+    sig = [t for t in toks if t[0] not in ("ws", "comment")]
+    out, i = {}, 0
+    while i < len(sig):
+        if sig[i][1] not in ("input", "output", "inout", "wire", "reg", "logic"):
+            i += 1
+            continue
+        i += 1
+        while i < len(sig) and sig[i][1] in ("wire", "reg", "logic", "signed", "unsigned"):
+            i += 1
+        width = ""
+        if i < len(sig) and sig[i][1] == "[":
+            j = next(k for k in range(i, len(sig)) if sig[k][1] == "]")
+            width = "".join(t[1] for t in sig[i:j + 1])
+            i = j + 1
+        while i < len(sig) and sig[i][0] == "id" and sig[i][1] not in DECL:
+            name = sig[i][1]
+            i += 1
+            if i < len(sig) and sig[i][1] == "[":  # an array
+                i = next(k for k in range(i, len(sig)) if sig[k][1] == "]") + 1
+            elif not (RESET_RE.search(name) or name.lower() in ("clk", "clock")):
+                out[name] = width
+            if i < len(sig) and sig[i][1] == ",":
+                i += 1
+                continue
+            break
+    return out
+
+
+def sites(text, seq=True, wrong_signal=False):
     toks = tokenize(text)
     sig = [i for i, t in enumerate(toks) if t[0] not in ("ws", "comment")]
     out = []
+    declared = signals(toks) if wrong_signal else {}
     # body starts after the first ';' at paren depth 0 following 'module'
     k, depth = 0, 0
     while toks[sig[k]][1] != "module":
@@ -131,13 +167,21 @@ def sites(text, seq=True):
             stmt_start = True
         n += 1
 
+    sens = set()  # tokens inside @( ... ), never a wrong-signal site
+    for n, ti in enumerate(body):
+        if toks[ti][1] == "@" and n + 1 < len(body) and toks[body[n + 1]][1] == "(":
+            j = _match(toks, body[n + 1], "(", ")")
+            sens.update(t for t in body[n:] if t <= j)
+
     # walk again to decide which '<=' are comparisons
-    paren, assigned = 0, False
+    paren, assigned, target = 0, False, set()  # target: the names the current statement assigns to
     for n, ti in enumerate(body):
         kind, v, _ = toks[ti]
         prev = toks[body[n - 1]][1] if n else ";"
         if prev in (";", "begin", "end", "else") or (prev == ":" and paren == 0):
-            assigned = False
+            assigned, target = False, set()
+        if kind == "id" and not assigned and paren == 0:
+            target.add(v)
         if v == "(":
             paren += 1
         elif v == ")":
@@ -175,6 +219,11 @@ def sites(text, seq=True):
             out.append(dict(tok=ti, op="NEG", new="if!"))
         elif kind == "id" and v in ("case", "casez", "casex"):
             out.extend(_case_items(text, toks, body, n))
+        elif (kind == "id" and v in declared and (assigned or paren > 0) and ti not in sens and prev != "."
+              and not (n + 1 < len(body) and toks[body[n + 1]][1] == "(")):
+            others = [s for s, w in declared.items() if w == declared[v] and s != v and s not in target]
+            if others:  # a signal that is read, replaced by another of the same width
+                out.append(dict(tok=ti, op="SIG", new=others[ti % len(others)]))
     for k, s in enumerate(out):
         s["id"] = k
     return out

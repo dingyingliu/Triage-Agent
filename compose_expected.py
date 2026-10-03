@@ -17,6 +17,7 @@ Version 4: python compose_expected.py --v4 --src designs_v3 --out <folder>
 Version 3 plus decoys (decoys.py, Cowork R10.3 and R10.5). Each design gets 1 to 3 decoys, shared by both cases of
 the pair. A fault that one of the frozen code-only rules (results/hunt_rules_v3) sees is kept only if a decoy in the
 same block, given to the testbench-side case, makes every one of those rules see the two cases alike.
+With --wrong-signal the candidate faults also include wrong-signal faults (route A2, Cowork R15.1).
 """
 import argparse, csv, importlib.util, json, os, random, re, shutil, collections
 import compose as C
@@ -454,6 +455,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--v3", action="store_true")
     ap.add_argument("--v4", action="store_true")
+    ap.add_argument("--wrong-signal", action="store_true", help="also use wrong-signal faults (route A2, Cowork R15.1)")
     ap.add_argument("--src", default="cases_composed")
     ap.add_argument("--out", default="cases_composed_v2")
     ap.add_argument("--rewrites", default="modules_v3")
@@ -468,6 +470,7 @@ def main():
     if V3:
         C.REWRITES = a.rewrites
         C.CAP_BLOCK = 10000  # every logic fault is a candidate, tried in order until one passes
+        C.WRONG_SIGNAL = a.wrong_signal
     info = json.load(open(f"{SRC}/designs.json"))
     shutil.rmtree(C.WORK, ignore_errors=True)
     shutil.rmtree(OUT, ignore_errors=True)

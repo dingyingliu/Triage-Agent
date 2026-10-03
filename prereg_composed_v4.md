@@ -1,101 +1,115 @@
-DRAFT pre-registration for version 4 of the bigger-design cases. Not fixed yet. Three choices are Sara's and are
-marked "Sara's choice". No hunt and no judge call happens before she has made them and this file is fixed.
-Drafted 2 October 2026, 23.30 UTC, by Claude Code, from Cowork Reviews 9 to 11.
+Pre-registration for version 4 of the bigger-design cases, route A2. Written 3 October 2026 by Claude Code from Sara's
+decisions and Cowork Reviews 9 to 15. The rules below were written before any fault was tagged for the selection,
+before the hunt and before any judge call. Facts about the built sets are added in dated sections at the end.
+
+Sara's decisions, 3 October 2026.
+- Route A2. 40 pairs, chosen so that 20 hold a behavioural fault and 20 a literal one.
+- 10 judged models, named below. GPT-6 Astra is not run.
+- If version 4 fails the hunt it is judged anyway, and the judges are read against the best rule (see "Reading").
+- The check before the judge run (hunters, label checkers, code reviewer) runs as a workflow.
+- The key limit is $35, which is to cover this run and one more experiment. Depending on how A2 does, route B (only
+  behavioural faults) or route C (less literal specs) may follow.
 
 Why a version 4. Version 3 failed its pre-registered bar. 10 of the 12 hunter rules scored above 60% on the held-out
 pairs, the best at 92%. On code from a different implementation pool the best rules fell to 61 to 65%, so most of
 their strength came from knowing the clean module texts.
 
-Cases. cases_composed_v4/ (written when this file is fixed), 20 designs of 6 to 12 VerilogEval modules, one
-design-side case and one testbench-side case each, built as in version 3 plus the steps below. The judge sees
-spec.txt, sim.log, TopModule.sv and tb.sv, never the reference or the expected values.
+Cases. cases_composed_v4/, 40 designs of 6 to 12 VerilogEval modules, one design-side case and one testbench-side
+case each, built as in version 3 (prereg_composed.md) plus the steps below. The judge sees spec.txt, sim.log,
+TopModule.sv and tb.sv, never the reference or the expected values.
 
 What version 4 adds, and the shortcut each step closes.
-- Changed constants keep the style of the constant they replace (base, digit count, underscores, letter case), and
-  the lint also rejects a case left with only its default, case arms all assigning the same value, a comparison
-  repeated in a ?: chain, a gap in a run of values among sibling lines, a signal and its inverse in one AND term,
-  & and | mixed in one group without parentheses, and a concatenation or compared part-select of the wrong width.
-  Closes the marks the version 3 code review listed.
+- Changed constants keep the style of the constant they replace, and the lint also rejects a case left with only
+  its default, case arms all assigning the same value, a comparison repeated in a ?: chain, a gap in a run of values
+  among sibling lines, a signal and its inverse in one AND term, & and | mixed in one group without parentheses, and
+  a concatenation or compared part-select of the wrong width. Closes the marks the version 3 code review listed.
 - Decoys (decoys.py). Each design gets 1 to 3 one-line edits in forms common in hand-written code, shared by both
   cases. They swap two signal operands of a commutative operator or a comparison, or write a sized constant in
-  another base. Yosys proves each one leaves its module unchanged. Closes "a clean design never shows anything odd".
+  another base. Yosys proves each one leaves its module unchanged, and a tool error counts as not proven. Closes "a
+  clean design never shows anything odd".
 - Frozen-rule filter. A fault is kept only if the 9 code-only rules of the version 3 hunt (code_1 to code_6, spec_3
   to spec_5) answer the same on both cases of its pair and code_1 finds the same marks in the same blocks. If they
   differ, one decoy in the fault's block is tried on the testbench-side case, and the fault is dropped if none makes
   them agree. Closes every code mark those rules know.
-- One fault per module (Cowork R11.2). The real set is the first 20 designs, in build order, with a usable fault in a
-  module no earlier design used. 52 designs were needed. In each held-out set no module holds more than a tenth of
-  the faults. Closes one module deciding a side's score.
+- Wrong-signal faults (inject.py, operator SIG, Cowork R15.1). A signal that is read is replaced by another declared
+  signal of the same width, never the one being assigned, a clock or a reset. This is a common real bug, and the
+  spec seldom writes the right signal for that place, so it adds behavioural faults. The same filters apply.
 
-The population this gives (Cowork R11.1). Faults that nine surface detectors cannot see, mostly changed entries in
-state tables and lookup tables and other changed constants. In the real set 15 of the 20 faults change a constant,
-3 an index, 1 is a negation and 1 a logic operator, each in a different module. The results speak to that kind of
-fault, not to typical bugs.
+Which fault a design carries. 150 designs are built with the default seed. Each design carries the first fault, in
+the builder's seeded order over all fault kinds together, that passes every filter (the lint, identical mismatches
+in both cases of the pair, no fault used by an earlier design, the frozen-rule filter). A design with no such fault
+is skipped.
 
-Literal and behavioural tags, fixed before any hunt or judge call (results/tags_v4/). Literal means the
-spec states outright the value or rule the changed line encodes (a table row, a listed code, a stated index,
-boundary, reset value or gate). Behavioural means the spec gives a function, a formula or prose rules, and finding
-the change needs working out what they imply for that line. Claude Code tagged 12 faults literal and 8 behavioural.
-A second tagger, an agent that had not seen the spec rule results, tagged the same 20 faults from the same definitions
-(Cowork R12.2). They agree on 17 (Cohen's kappa 0.67), and a fault the two disagree on is left out of both halves of
-the split, which leaves 12 literal and 5 behavioural pairs. All 3 disagreements were faults where the spec names a
-gate or rule. Any further tagging uses this sharper wording for both taggers (Cowork R13.1). A fault is literal when
-the spec writes the correct value of the changed token itself (a number, a listed code, a table entry, an index, a
-boundary, or the name of the gate when the changed token is that gate's operator). When the changed token is a value
-that a named gate, rule or formula produces, the fault is behavioural.
+Literal and behavioural tags. A fault is literal when the spec writes the correct value of the changed token itself.
+That is a number, a listed code, a table entry, an index, a boundary, the name of a gate when the changed token is
+that gate's operator, or the name of a signal when the spec names that signal for that place. When the changed token
+is a value or a signal that a named gate, a rule, a formula or a described behaviour implies, but the spec does not
+write it for that place, the fault is behavioural. Two taggers tag each fault, Claude Code and a separate agent that
+sees only these definitions and, for each fault, its module's spec section, the code around the line and the
+original and changed lines. Faults are tagged in build order, in batches, until the selection is complete. The tags
+made earlier for 20 faults (results/tags_v4/) used an older wording and are not used for the selection.
 
-Check before the judge run (Cowork R10.1, R10.4).
-- New hunters, not those of version 3, write rules on the 20 version 4 pairs and hand them in as code. They may read
-  the build code. They are asked to try the reversed rule "a mark in the block the log points to means testbench"
-  (Cowork R10.3).
-- Each rule is scored once on two held-out sets built the same way and never judged. The Gemini-pool set (modules
+Selection (Cowork R15.2). Going through the designs in build order, a design whose fault both taggers call
+behavioural joins the behavioural half, until that half has 20 pairs. Then, again in build order, a design whose
+fault both taggers call literal joins the literal half, until the set has 40 pairs. No module holds more than two
+faults of the set, counted in that order. A fault the taggers disagree on is left out. If fewer than 20 behavioural
+faults exist among the 150 designs, all of them are taken and the set is filled with literal faults up to 40.
+Nothing a hunter or a judge does can change the selection. The overall score therefore reflects a designed mix of
+fault kinds, not the mix the builder would give by itself, and the report says so.
+
+The population this gives (Cowork R11.1). Faults that nine surface detectors cannot see. The literal half is mostly
+changed entries in state tables and lookup tables and other changed constants. The behavioural half is mostly
+wrong-signal faults. The results speak to those kinds of fault, not to typical bugs.
+
+Check before the judge run (Cowork R10.1, R10.4, R15.3). It runs as one workflow.
+- Hunters. Three new agents, not those of version 3, with a code lens, a spec lens and a log lens
+  (hunt_v4_instructions.md). They write rules on the 40 real pairs and hand them in as code. They may read the build
+  code and the old rules, and are asked to try the reversed rule "a mark in the block the log points to means
+  testbench" (Cowork R10.3).
+- Held-out sets, built the same way with the wrong-signal faults and never judged. The Gemini-pool set (modules
   rewritten by Gemini, seed 7704) gives the bar, since a judge sees each block once and knows nothing of the pool.
-  The same-pool set (seed 4404) is reported as an upper bound. Pairs that share a fault with the real set are left
-  out (score_rules.py --exclude-faults-of). That leaves 108 Gemini-pool pairs from 109, and 54 same-pool pairs from
-  73. On the Gemini-pool set a rule above 60% means more than 129 of 216 cases right. A rule that guesses at random
-  reaches that about 2 times in 1,000.
-- Bar. A rule fails the check if it scores above 60% on the Gemini-pool set, plain or reweighted to the real set's
-  share of changed constants. Which rules count is Sara's choice below.
-- The Gemini-pool set holds more negation and index faults than the real set (22 and 16 against 1 and 3), so a rule
-  may score higher there than it could on the real set, which makes the bar cautious. Each rule's Gemini-set score is
-  also reported per operator, so a failure driven by fault kinds the real set hardly has shows as such (Cowork R13.2).
+  The same-pool set (seed 4404) is reported as an upper bound. In each, no module holds more than a tenth of the
+  faults. Pairs that share a fault with the real set are left out (score_rules.py --exclude-faults-of).
+- Scoring. Each rule is scored once, with the spec and with every submodule's spec paragraph left empty (Cowork
+  R12.1). Each score is given plain and reweighted to the real set's share of every operator (Cowork R15.5), and the
+  Gemini-set score is also given per operator (Cowork R13.2).
+- Bar. A rule fails the check if it scores above 60% on the Gemini-pool set with the spec removed, plain or
+  reweighted. Scores with the spec are baselines for the literal half, not part of the bar.
+- Label checks. Separate agents check each of the 40 faults against the spec. Each checker writes down one logged
+  mismatch worked through the spec by hand. Each behavioural fault gets two independent checkers and each literal
+  fault one. If any checker says doubtful or no, the fault is replaced before the judge run by the next design in
+  build order whose fault carries the same tag from both taggers and fits the module limit, and the replacement is
+  checked the same way.
+- Code review. One agent reviews compose_expected.py --v4, decoys.py, the wrong-signal operator in inject.py, the
+  selection and score_rules.py.
 
-Sara's choice 1, the route (Cowork R9.4 and R10.2).
-- A. One build that keeps every fault. Each fault is tagged literal (it changes a value the spec states outright, so
-  reading the spec against the changed line shows it) or behavioural. Every rule is scored a second time with each
-  submodule's spec paragraph left empty, and the bar applies to that score, so a rule cannot carry code marks past
-  the bar under a spec label (Cowork R12.1). Scores with the spec are reported as baselines, with spec_2 (spec only)
-  as the literal baseline, and the judge results are reported for literal and behavioural faults separately. Cowork
-  leans to A.
-- A2. As A, but the 20 real designs are chosen so that each half has about 10 pairs (Cowork R13.1). Designs are
-  taken in build order, and a design is skipped when its fault's half is full or the two taggers disagree on it.
-  Every extra fault is tagged by both taggers with the sharper wording before any hunt or judge call. Nothing the
-  judges do can change the selection. Costs no API money, only the second tagger's usage and a rebuild.
-- B. Keep only behavioural faults. The bar applies to every rule.
-- C. Move to less literal specs (a new build).
+Stopping rule (Sara, Cowork R10.6). If a rule fails the bar, version 4 is still judged, and no further rebuild is
+made for this run.
 
-Sara's choice 2, the stopping rule if version 4 fails the bar (Cowork R10.6).
-- Judge version 4 anyway and report the best rule's score as the ceiling a surface reader reaches, or
-- move to less literal specs.
+Judge. MAGE's judge prompt verbatim, one call per case per model, each model's reasoning setting as in the main run,
+answer limit 6,000 tokens, temperature 0 where supported. The 10 models are gemini-3.1-pro, gpt-6.1-sol,
+gemini-3.8-flash, gpt-6-luna, glm-5.3, deepseek-v4-pro, mimo-v2.6-pro, qwen3.8-27b, minimax-m3 and glm-5.3-flash
+(4 with closed weights, 6 with open weights, chosen to span tiers and makers within the budget, PROGRESS.md 3 October
+07.40 UTC). A smoke test of 2 pairs with all 10 models comes first. Invalid answers (unparseable, truncated,
+refused) count as wrong and are also reported separately.
 
-Sara's choice 3, the number of pairs and the budget (Cowork R11.4). The key had $10.88 left at about 23.19 UTC. For
-the 15 models without GPT-6 Astra, 20 pairs cost about $6.09 to $7.15, 30 pairs $9.13 to $10.73 and 40 pairs $12.18
-to $14.30. GPT-6 Astra adds $4.93 to $5.29 at 20 pairs (work/cost_estimate_v4.txt). So 20 pairs fit with a margin,
-and more pairs or GPT-6 Astra need a higher key limit.
+Reading.
+- Per model, as in prereg_composed.md. Easy is at least 90% on both sides. Gap is below 75% on either side, or
+  naming the testbench in fewer than 35% or more than 65% of valid answers. Unclear is anything else.
+- Against surface reading (Cowork R15.4). The ceiling is the highest score any handed-in rule reaches on the
+  Gemini-pool set, with or without the spec, plain or reweighted. A judge counts as doing more than surface reading
+  only when the 95% interval of its overall accuracy lies wholly above that ceiling, and as no better than surface
+  reading otherwise.
 
-Judge, prediction and reading. As in prereg_composed.md. MAGE's judge prompt verbatim, one call per case per model,
-reasoning settings from the main run, answer limit 6,000 tokens, the 16 named models with GPT-6 Astra last and only
-if the budget covers it. Easy, Gap and Unclear as defined there. Invalid answers count as wrong.
-
-Reported splits, not used for the reading. Each side by changed constants against other operators, by operator, by
-design size, by module (Cowork R11.2), and, under route A, by literal against behavioural.
+Reported splits, not used for the reading. Each side by literal against behavioural half, by operator, by module
+and by design size (6 to 8, 9 to 10, 11 to 12 modules).
 
 Caveats stated in advance. The build uses the version 3 rules, so their 50% on these cases is by construction and
-says nothing. Only the new hunt measures what is left. With 20 pairs, one answer moves a side by 5 points. Under
-route A the halves are 12 literal and 5 behavioural pairs with 3 left out, so one answer moves the literal half by
-about 8 points and the behavioural half by 20, and the behavioural half is too small to read on its own. Under route
-A2 each half has about 10 pairs, where one answer moves a half by about 10 points. The tags come from two taggers,
-Claude Code and a separate agent, both made by the maker of the module rewriter. They agreed on 17 of 20 (kappa
-0.67). Grok 4.7 screened the modules for spec problems and is also judged. Each module's spec is a verbatim
-VerilogEval prompt that models may know. This paragraph is brought in line with the route Sara picks before the
-file is fixed (Cowork R14.1).
+says nothing. Only the new hunt measures what is left. The mix of 20 and 20 is designed. With 40 pairs one answer
+moves a side by 2.5 points, and a side of one half by 5. The tags come from two taggers made by the maker of the
+module rewriter. The Gemini-pool set may hold a different mix of fault kinds than the real set, which is why scores
+are also reweighted and given per operator. Each module's spec is a verbatim VerilogEval prompt that models may know.
+Grok 4.7, which screened the modules for spec problems, is not among the judged models this time.
+
+Budget. The estimate for 80 cases and 10 models is $7.82 to $8.78 (work/model_set_estimate.txt), redone on the final
+set before the run. The run stops by itself at $10.

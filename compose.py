@@ -18,6 +18,7 @@ WORK, OUT = "work/composed", "cases_composed"
 SIZES = [6, 7, 8, 9, 10, 11, 12] * 3
 N_DESIGNS, CYCLES, SEED = 20, 3000, 20261003
 CAP_BLOCK, CAP_WIRE, CAP_HOOK = 40, 30, 60  # candidate faults simulated per design
+WRONG_SIGNAL = False  # version 4 route A2: also list wrong-signal faults (inject.py, op SIG)
 CLOCKS = ("clk", "clock")
 RESETS = {"reset": "reset", "areset": "reset", "resetn": "~reset", "aresetn": "~reset"}
 MISM = re.compile(r"Mismatches: (\d+) in (\d+) samples")
@@ -308,7 +309,7 @@ def candidates(d, mods, rng):
     Testbench side: HOOK (one connection of one instance in the testbench)."""
     block, wirec, hook = [], [], []
     for k, (b, m) in enumerate(zip(d["blocks"], mods)):
-        for s in sites(block_text(m, b["name"]), bool(m["clock"])):
+        for s in sites(block_text(m, b["name"]), bool(m["clock"]), WRONG_SIGNAL):
             block.append(dict(kind="BLOCK", block=k, site=s, op=s["op"]))
         earlier = [(n, w) for n, w in d["ins"]] + [(n, w) for n, w in d["outs"] + d["wires"]
                                                     if int(d["src"][n][0][5:]) <= k]
