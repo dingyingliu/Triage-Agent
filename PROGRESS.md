@@ -511,3 +511,11 @@
 - Three more frontier models, an extra outside the pre-registration (results/smoke_20261003_154507Z and smoke_20261003_154842Z), on designs D02 to D06, both sides, 10 cases each. GPT-6 Astra, design side 5 of 5 and testbench side 5 of 5 ($1.33). Grok 4.7, design side 5 of 5 and testbench side 2 of 5 ($0.53). Claude Opus 5.5 and Claude Sonnet 5.5 returned no answer on any call. The provider blocked each request with a notice about its terms on reverse engineering or duplicating model outputs, at no cost. Total for this extra $1.86.
 - Spent on version 4 so far, $0.40 smoke test, $8.74 judge run, $1.36 resend, $1.86 extra models, $12.36 in all.
 - Correction to the resend figures above. They were read while the last call was still running. The finished run has all 57 calls, $1.38, with 19 still without a usable answer. The scores with the answers filled in are unchanged (results/a2_setup/resend_extra.txt). Spent on version 4 so far $12.38.
+
+## 2026-10-03 16.03 UTC, Sara's choices on Grok and a recap, Reviews 24 and 25 weighed
+- Sara decided, 3 Oct (UTC). Run Grok 4.7 on the rest of the set (the 70 cases it has not seen), with no cap, since 2 of 5 on the testbench side does not show which way it leans. GPT-6 Astra is not sent further. Estimate given to her first, about $3.70. Running (results/smoke_20261003_155232Z).
+- Sara decided, 3 Oct (UTC). In the tables, an answer that is still unusable stays wrong and is marked as such in brackets. After Grok, write one file with every table from the first experiment to this one and how each set of cases was built.
+- Reviews 24 and 25 (both 15.59 UTC) read. Reviews read up to Review 25.
+- R24.1, do not read the drop from the pilot as an effect of design size alone, since the reference is now hidden, the modules rewritten, decoys added and the fault mix designed. Taken up for the recap and the report. Counting how many wrong testbench-side answers give the testbench code itself as the reason is taken up with the error reading. A hidden-reference run on single modules, to separate size from testbench form, is Sara's call and goes to her.
+- R24.2, say that the verdicts do not depend on which pool sets the ceiling. Taken up for the report.
+- Review 25, the comparisons for the four-version repair test. A plan for the next stage, not approved yet. Noted for Sara.
