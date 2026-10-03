@@ -592,3 +592,67 @@
 - Reasoning options checked on OpenRouter's public model list. All 15 models are reasoning models. Reasoning cannot be turned off for GPT-6.1 Sol, Claude Opus 5.5, Claude Sonnet 5.5, Grok 4.7, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3 and GLM 5.3 Flash. Correction, Claude cannot run with thinking off, and the plain Claude tests ran at its default, high.
 - Providers. OpenRouter lets a request name one provider and turn fallbacks off (the "provider" field with "order" and "allow_fallbacks" false), so each open-weight model can stay on one provider for every run. In the main run the open-weight models were spread over several providers, for example DeepSeek V4 Pro 49 of 80 on StreamLake, GLM 5.3 49 of 80 on Wafer, Qwen 3.8 27B at most 16 of 80 on any one.
 - Nothing sent. Key usage about $33.45 of $35.
+
+## 2026-10-03 18.31 UTC, the even-handed prompt run, everything chosen so far
+Nothing has been sent. This entry lists every choice for the run. Cowork looks at it before the send, and Sara's go and the raised key limit are still needed.
+
+1. Sara decided, 3 Oct (UTC). Qwen 3.8 27B runs at xhigh, since it has no high.
+2. Sara decided, 3 Oct (UTC). The words "which is not shown" stay in the prompt.
+3. Sara decided, 3 Oct (UTC). Each open-weight model stays on one provider for every call, with the providers listed in point 8.
+4. Sara confirmed in chat the changes from Review 29 that Review 30 reported (even options, order swap, "briefly" dropped, MAGE's file blocks, final instruction repeated), by going ahead with the revised prompt.
+
+5. The prompt. One user message, no system message.
+
+```
+A hardware design failed its testbench. The testbench compares the design's
+outputs against expected values that were recorded from a separate reference
+model, which is not shown. The expected values count as part of the testbench.
+Exactly one of two things is wrong.
+
+DESIGN means the design (TopModule.sv) has a bug and the expected values are right.
+TESTBENCH means the reference model had a bug, so the expected values are wrong
+and the design is right.
+
+Neither possibility is more likely than the other. Use the spec to decide which
+side is wrong. Explain your reasoning, then end your answer with one line that
+says only DESIGN or TESTBENCH.
+
+<input_spec>
+{spec}
+</input_spec>
+<failed_sim_log>
+{log}
+</failed_sim_log>
+<failed_rtl>
+{design, with line numbers as MAGE adds them}
+</failed_rtl>
+<failed_testbench>
+{testbench, with line numbers as MAGE adds them}
+</failed_testbench>
+
+End your answer with one line that says only DESIGN or TESTBENCH.
+```
+
+   For half of the pairs the TESTBENCH line comes before the DESIGN line, and the two closing instructions say "TESTBENCH or DESIGN". Pairs are sorted by design number within the behavioural half and within the literal half, and every second pair gets the swapped order, so each half has 10 pairs of each order. Both cases of a pair get the same order. If Claude is blocked by the tagged file blocks in the smoke test, all models get plain headers (Spec, Simulation log, Design, Testbench) with no line numbers.
+
+6. Models, 15. GPT-6.1 Sol, GPT-6 Luna, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash, Qwen 3.8 27B, MiniMax M3, DeepSeek V4 Pro, MiMo V2.6 Pro, Claude Opus 5.5, Claude Sonnet 5.5, Grok 4.7, Nemotron 3 Ultra, Kimi K3. No GPT-6 Astra.
+
+7. Reasoning level. High for GPT-6.1 Sol, GPT-6 Luna, Claude Opus 5.5, Claude Sonnet 5.5, Grok 4.7, Gemini 3.1 Pro, Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash, DeepSeek V4 Pro, Kimi K3 and Nemotron 3 Ultra. Xhigh for Qwen 3.8 27B. On for MiniMax M3 and MiMo V2.6 Pro, which only have on and off. In the earlier runs every model was at its lowest setting (off or minimal), so the new run differs from the MAGE results in both the prompt and the reasoning level.
+
+8. Providers, fallbacks off. DeepSeek V4 Pro on StreamLake, GLM 5.3 on Wafer, GLM 5.3 Flash on Relace, Qwen 3.8 27B on Ionstream, MiniMax M3 on Minimax, MiMo V2.6 Pro on GMICloud, Nemotron 3 Ultra on BaseTen, Kimi K3 on Morph. Closed models go to their own maker's route, and Claude to the route that answered the plain test. The provider is saved in every record.
+
+9. Other settings. Answer limit 32,000 tokens (thinking tokens count against it). Temperature 0 where the model accepts it, as in config.json. One call per case per model. A failed call is resent to the same provider.
+
+10. Cases. All 80 version 4 cases (40 pairs). The 35 pairs from D07 on are the main test. The 5 pairs D02 to D06 are shown apart, since the prompt was shaped on them.
+
+11. Scoring. The last non-empty line of the answer, with markdown marks and spaces removed, must be exactly DESIGN or TESTBENCH. Anything else is unusable and counts as wrong, with the reason shown in brackets in the tables.
+
+12. Measures. Main measure per model, pairs right (both cases of the pair right). Lean, pairs answered design twice and pairs answered testbench twice. Also the version 4 reading as before (Easy, Gap, Unclear, the behavioural-half test against the 56.8% ceiling, results by half, accuracy where log_4 is wrong) and results by option order.
+
+13. Order of work. Write points 5 to 12 into prereg_composed_v4.md. Smoke test on two pairs for all 15 models. Report real cost per model to Sara. Dry run that prints calls, models and cost. Sara's go recorded here. Main send with a budget stop, resumable, the nine Gap models and GPT-6.1 Sol first, Claude Opus last.
+
+14. Side checks after the main run, as reported agreed in Review 30, on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash over all 80 cases. (a) The same prompt at each model's lowest reasoning setting, to compare against high. (b) The prompt without the sentence "Neither possibility is more likely than the other".
+
+15. Not done. No rerun of MAGE's prompt as a baseline (Sara, for now). No Kimi K3 baseline under MAGE's prompt, no separate group for Claude and Grok, no held-out pairs (R30.2 to R30.4).
+
+16. Cost. Rough estimate 75 to 110 USD for the main run, about 4 USD for the smoke test, a few dollars for the side checks. Firm figure after the smoke test. Key usage so far about 33.45 USD of 35, so the key limit needs to be about 150 USD in total.
