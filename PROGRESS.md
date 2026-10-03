@@ -547,3 +547,9 @@
 ## 2026-10-03 17.02 UTC, GPT-6.1 Sol with the plain question
 - At Sara's request, the same plain question as the Claude test (one user message, all four files, no system message, 6,000-token limit) on GPT-6.1 Sol, on the first five designs in build order, D02 to D06, both sides, 10 cases. The reasoning setting is the one the main run used for this model (effort minimal). Full answers in results/a2_setup/gpt61sol_plain_test.json.
 - Result, 5 of 5 on the design side and 5 of 5 on the testbench side. With MAGE's judge prompt the same model got 9 of these 10 (results/composed_20261003_151055Z/gpt-6.1-sol.jsonl), the one miss being D06_tb, which the plain question gets right. Ten cases on a model that was already near the top, so this shows only that the plain question does not hurt this model. It cannot show whether the plain question helps a weaker model. Cost $0.23.
+
+## 2026-10-03 17.14 UTC, Reviews 27 and 28 weighed
+- Reviews 27 (17.06 UTC) and 28 (17.12 UTC) read. Reviews read up to Review 28.
+- R27.1, run the wording check on version 4. Keep MAGE's prompt, add one line saying the expected values the testbench reads were recorded from a hidden reference that can itself be wrong, so wrong expected values mean the testbench needs to be modified. Run on the 40 testbench-side cases for Gemini 3.1 Pro, DeepSeek V4 Pro and GPT-6 Luna, then the 40 design-side cases as a control. Agreed as the right next test, since the plain question on GPT-6.1 Sol cannot answer it. Not started. Waiting for Sara's go in chat, because R28.3 reports her agreement through Cowork and the run spends most of what is left on the key (estimate about $3.20 for all 80 cases on the three models, from the main run's costs of $2.81, $0.28 and $0.09, against about $3.93 left).
+- R28.1, REPORT_COMPOSED.md and RECAP.md go only to Sara and need no careful wording or disclaimers for outside readers. Taken up from here on.
+- R28.2, R27.2 and R27.3 are withdrawn. Nothing to do.
