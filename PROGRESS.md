@@ -323,3 +323,8 @@
 
 ## 2026-10-03 04.00 UTC, background tasks stopped
 - Sara decided, 3 Oct (UTC). Stop the background tasks while she takes a look. The watcher on Cowork's review file and the stay-awake request are both stopped, and no build, simulation or agent is running. Claude Code is not watching the review file until she says to go on. No judge call has been made on any composed case, and the key has $10.88 left.
+
+## 2026-10-03 06.59 UTC, Sara's choice on pairs and models
+- Sara decided, 3 Oct (UTC). 40 pairs, without GPT-6 Astra.
+- Two things follow, both put to her before anything is built. The estimate for 40 pairs with the 15 models is $12.18 to $14.30 before the smoke test and retries (work/cost_estimate_v4.txt), and the key has $10.88 left, so the key limit has to go up, which only she can do. And 40 pairs cannot keep one fault per module, since the same-pool held-out build found usable faults in only 22 modules (work/v4_same_cases), so the real set would allow two per module, R11.2's fallback.
+- Still open with her. The route (A, A2, B or C), the stopping rule, and whether the fresh hunt runs as single agents or as a workflow. Nothing is built or run until she says to go on.
