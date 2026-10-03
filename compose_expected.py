@@ -22,7 +22,7 @@ With --wrong-signal the candidate faults also include wrong-signal faults (route
 import argparse, csv, importlib.util, json, os, random, re, shutil, collections
 import compose as C
 import decoys as DC
-from inject import tokenize
+from inject import tokenize, signals
 
 SHOWN = 5  # mismatches displayed in the log, as MAGE's testbench prompt asks for the first mismatch
 V3 = V4 = False
@@ -217,7 +217,47 @@ def lint(text):
                 seen |= set(range(min(a, b), max(a, b) + 1))
             for bit in sorted(set(range(min(h, l), max(h, l) + 1)) - seen):
                 marks.add((name, f"input bit {p}[{bit}] never read"))
+        reads = reads_of(body)  # version 4 route A2: what a wrong signal can leave behind
+        for s in signals([t for t in tokenize(body)]):
+            if not reads[s]:
+                marks.add((name, f"signal {s} never read"))
+        for item in head.split(","):
+            if re.match(r"\s*output\b", item) and reads[re.findall(r"[A-Za-z_]\w*", item)[-1]]:
+                marks.add((name, "output read inside the module: " + re.findall(r"[A-Za-z_]\w*", item)[-1]))
     return marks
+
+
+def reads_of(body):
+    """How often each name is read in a module body: on a right-hand side, in a condition or as an index."""
+    reads = collections.Counter()
+    paren = bracket = ternary = 0
+    assigned, prev = False, ";"
+    for kind, v, _ in tokenize(body):
+        if kind in ("ws", "comment"):
+            continue
+        if prev in (";", "begin", "end", "else", "endcase"):
+            assigned, ternary = False, 0
+        if v == "(":
+            paren += 1
+        elif v == ")":
+            paren -= 1
+        elif v == "[":
+            bracket += 1
+        elif v == "]":
+            bracket -= 1
+        elif v == "?":
+            ternary += 1
+        elif v == ":" and not bracket:
+            if ternary:
+                ternary -= 1
+            elif not paren:
+                assigned = False  # a case label or a block name ends here
+        elif v in ("=", "<=") and not paren and not bracket:
+            assigned = True  # inside parentheses <= is a comparison
+        elif kind == "id" and (assigned or paren or bracket) and prev != ".":
+            reads[v] += 1
+        prev = v
+    return reads
 
 
 SIZED = re.compile(r"(\d*)'([sS]?)([bBoOdDhH])([0-9a-fA-F_]+)")
@@ -295,6 +335,14 @@ def line_marks(clean, faulty):
             marks.add("& and | mixed in one group without parentheses")
         if width_marks(y) - width_marks(x):
             marks.add("a slice or concatenation of the wrong width")
+        ix, iy = names(x), names(y)  # version 4 route A2: a wrong signal that breaks a column among sibling lines
+        sib = [names(z) for z in a if z != x and name_shape(z) == name_shape(x)]
+        for j, (u, v) in enumerate(zip(ix, iy)) if len(ix) == len(iy) and sib else ():
+            col = [s[j] for s in sib]
+            if u != v and all(c == u for c in col):
+                marks.add("a name that differs from its sibling lines")
+            if u != v and v in col and len(set(col + [u])) == len(col) + 1:
+                marks.add("a name repeated among sibling lines")
         kx, ky = CONST.findall(x), CONST.findall(y)
         if len(kx) == len(ky):
             for j, (u, v) in enumerate(zip(kx, ky)):
@@ -355,6 +403,16 @@ CONST = re.compile(r"\d*'[bBdDhHoO][0-9a-fA-FxXzZ_?]+|\b\d+\b")
 
 def shape(line):
     return CONST.sub("#", line.strip())
+
+
+def names(line):
+    """The names in a line, in order, with constants masked first."""
+    return re.findall(r"[A-Za-z_]\w*", CONST.sub("#", line))
+
+
+def name_shape(line):
+    """The line with names and constants masked and blanks removed. Lines of one shape are siblings."""
+    return re.sub(r"\s", "", re.sub(r"[A-Za-z_]\w*", "@", CONST.sub("#", line)))
 
 
 def design_of(x):
