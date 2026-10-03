@@ -91,7 +91,11 @@ Reported splits, not used for the reading. Each side by changed constants agains
 design size, by module (Cowork R11.2), and, under route A, by literal against behavioural.
 
 Caveats stated in advance. The build uses the version 3 rules, so their 50% on these cases is by construction and
-says nothing. Only the new hunt measures what is left. With 20 pairs, one answer moves a side by 5 points, the
-literal half (12 pairs) by about 8 and the behavioural half (8 pairs) by about 12. The tags were made by Claude Code,
-whose maker also made the module rewriter, and they were not checked by a second reader. Grok 4.7 screened the modules for spec problems and is also judged. Each
-module's spec is a verbatim VerilogEval prompt that models may know.
+says nothing. Only the new hunt measures what is left. With 20 pairs, one answer moves a side by 5 points. Under
+route A the halves are 12 literal and 5 behavioural pairs with 3 left out, so one answer moves the literal half by
+about 8 points and the behavioural half by 20, and the behavioural half is too small to read on its own. Under route
+A2 each half has about 10 pairs, where one answer moves a half by about 10 points. The tags come from two taggers,
+Claude Code and a separate agent, both made by the maker of the module rewriter. They agreed on 17 of 20 (kappa
+0.67). Grok 4.7 screened the modules for spec problems and is also judged. Each module's spec is a verbatim
+VerilogEval prompt that models may know. This paragraph is brought in line with the route Sara picks before the
+file is fixed (Cowork R14.1).
