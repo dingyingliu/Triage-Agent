@@ -1,0 +1,841 @@
+slot,dimension,value,side,correct,n
+deepseek-v4-pro,half,behavioural,design,19,20
+deepseek-v4-pro,half,behavioural,tb,1,20
+deepseek-v4-pro,half,literal,design,20,20
+deepseek-v4-pro,half,literal,tb,1,20
+deepseek-v4-pro,behavioural,other kinds,design,7,7
+deepseek-v4-pro,behavioural,other kinds,tb,0,7
+deepseek-v4-pro,behavioural,wrong signal,design,12,13
+deepseek-v4-pro,behavioural,wrong signal,tb,1,13
+deepseek-v4-pro,op,ARI,design,1,1
+deepseek-v4-pro,op,ARI,tb,0,1
+deepseek-v4-pro,op,CAS,design,3,3
+deepseek-v4-pro,op,CAS,tb,0,3
+deepseek-v4-pro,op,CON,design,14,14
+deepseek-v4-pro,op,CON,tb,0,14
+deepseek-v4-pro,op,IDX,design,3,3
+deepseek-v4-pro,op,IDX,tb,0,3
+deepseek-v4-pro,op,NEG,design,1,1
+deepseek-v4-pro,op,NEG,tb,0,1
+deepseek-v4-pro,op,RST,design,1,1
+deepseek-v4-pro,op,RST,tb,0,1
+deepseek-v4-pro,op,SIG,design,16,17
+deepseek-v4-pro,op,SIG,tb,2,17
+deepseek-v4-pro,module,Prob023_vector100r (behavioural),design,2,2
+deepseek-v4-pro,module,Prob023_vector100r (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob027_fadd (behavioural),design,1,1
+deepseek-v4-pro,module,Prob027_fadd (behavioural),tb,1,1
+deepseek-v4-pro,module,Prob042_vector4 (literal),design,1,1
+deepseek-v4-pro,module,Prob042_vector4 (literal),tb,0,1
+deepseek-v4-pro,module,Prob050_kmap1 (literal),design,1,1
+deepseek-v4-pro,module,Prob050_kmap1 (literal),tb,0,1
+deepseek-v4-pro,module,Prob052_gates100 (behavioural),design,1,1
+deepseek-v4-pro,module,Prob052_gates100 (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob055_conditional (behavioural),design,2,2
+deepseek-v4-pro,module,Prob055_conditional (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob056_ece241_2013_q7 (literal),design,1,1
+deepseek-v4-pro,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+deepseek-v4-pro,module,Prob058_alwaysblock2 (behavioural),design,0,1
+deepseek-v4-pro,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob071_always_casez (literal),design,1,1
+deepseek-v4-pro,module,Prob071_always_casez (literal),tb,0,1
+deepseek-v4-pro,module,Prob072_thermostat (behavioural),design,1,1
+deepseek-v4-pro,module,Prob072_thermostat (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob072_thermostat (literal),design,1,1
+deepseek-v4-pro,module,Prob072_thermostat (literal),tb,0,1
+deepseek-v4-pro,module,Prob074_ece241_2014_q4 (literal),design,2,2
+deepseek-v4-pro,module,Prob074_ece241_2014_q4 (literal),tb,1,2
+deepseek-v4-pro,module,Prob087_gates (behavioural),design,2,2
+deepseek-v4-pro,module,Prob087_gates (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob092_gatesv100 (literal),design,2,2
+deepseek-v4-pro,module,Prob092_gatesv100 (literal),tb,0,2
+deepseek-v4-pro,module,Prob097_mux9to1v (literal),design,1,1
+deepseek-v4-pro,module,Prob097_mux9to1v (literal),tb,0,1
+deepseek-v4-pro,module,Prob100_fsm3comb (literal),design,2,2
+deepseek-v4-pro,module,Prob100_fsm3comb (literal),tb,0,2
+deepseek-v4-pro,module,Prob114_bugs_case (literal),design,2,2
+deepseek-v4-pro,module,Prob114_bugs_case (literal),tb,0,2
+deepseek-v4-pro,module,Prob118_history_shift (behavioural),design,1,1
+deepseek-v4-pro,module,Prob118_history_shift (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob119_fsm3 (behavioural),design,1,1
+deepseek-v4-pro,module,Prob119_fsm3 (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob119_fsm3 (literal),design,1,1
+deepseek-v4-pro,module,Prob119_fsm3 (literal),tb,0,1
+deepseek-v4-pro,module,Prob120_fsm3s (literal),design,2,2
+deepseek-v4-pro,module,Prob120_fsm3s (literal),tb,0,2
+deepseek-v4-pro,module,Prob124_rule110 (behavioural),design,1,1
+deepseek-v4-pro,module,Prob124_rule110 (behavioural),tb,0,1
+deepseek-v4-pro,module,Prob124_rule110 (literal),design,1,1
+deepseek-v4-pro,module,Prob124_rule110 (literal),tb,0,1
+deepseek-v4-pro,module,Prob126_circuit6 (literal),design,2,2
+deepseek-v4-pro,module,Prob126_circuit6 (literal),tb,0,2
+deepseek-v4-pro,module,Prob128_fsm_ps2 (behavioural),design,2,2
+deepseek-v4-pro,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob142_lemmings2 (behavioural),design,2,2
+deepseek-v4-pro,module,Prob142_lemmings2 (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob152_lemmings3 (behavioural),design,2,2
+deepseek-v4-pro,module,Prob152_lemmings3 (behavioural),tb,0,2
+deepseek-v4-pro,module,Prob155_lemmings4 (behavioural),design,1,1
+deepseek-v4-pro,module,Prob155_lemmings4 (behavioural),tb,0,1
+deepseek-v4-pro,size,11-12,design,7,7
+deepseek-v4-pro,size,11-12,tb,1,7
+deepseek-v4-pro,size,6-8,design,22,22
+deepseek-v4-pro,size,6-8,tb,1,22
+deepseek-v4-pro,size,9-10,design,10,11
+deepseek-v4-pro,size,9-10,tb,0,11
+gemini-3.1-pro,half,behavioural,design,20,20
+gemini-3.1-pro,half,behavioural,tb,0,20
+gemini-3.1-pro,half,literal,design,20,20
+gemini-3.1-pro,half,literal,tb,0,20
+gemini-3.1-pro,behavioural,other kinds,design,7,7
+gemini-3.1-pro,behavioural,other kinds,tb,0,7
+gemini-3.1-pro,behavioural,wrong signal,design,13,13
+gemini-3.1-pro,behavioural,wrong signal,tb,0,13
+gemini-3.1-pro,op,ARI,design,1,1
+gemini-3.1-pro,op,ARI,tb,0,1
+gemini-3.1-pro,op,CAS,design,3,3
+gemini-3.1-pro,op,CAS,tb,0,3
+gemini-3.1-pro,op,CON,design,14,14
+gemini-3.1-pro,op,CON,tb,0,14
+gemini-3.1-pro,op,IDX,design,3,3
+gemini-3.1-pro,op,IDX,tb,0,3
+gemini-3.1-pro,op,NEG,design,1,1
+gemini-3.1-pro,op,NEG,tb,0,1
+gemini-3.1-pro,op,RST,design,1,1
+gemini-3.1-pro,op,RST,tb,0,1
+gemini-3.1-pro,op,SIG,design,17,17
+gemini-3.1-pro,op,SIG,tb,0,17
+gemini-3.1-pro,module,Prob023_vector100r (behavioural),design,2,2
+gemini-3.1-pro,module,Prob023_vector100r (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob027_fadd (behavioural),design,1,1
+gemini-3.1-pro,module,Prob027_fadd (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob042_vector4 (literal),design,1,1
+gemini-3.1-pro,module,Prob042_vector4 (literal),tb,0,1
+gemini-3.1-pro,module,Prob050_kmap1 (literal),design,1,1
+gemini-3.1-pro,module,Prob050_kmap1 (literal),tb,0,1
+gemini-3.1-pro,module,Prob052_gates100 (behavioural),design,1,1
+gemini-3.1-pro,module,Prob052_gates100 (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob055_conditional (behavioural),design,2,2
+gemini-3.1-pro,module,Prob055_conditional (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob056_ece241_2013_q7 (literal),design,1,1
+gemini-3.1-pro,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+gemini-3.1-pro,module,Prob058_alwaysblock2 (behavioural),design,1,1
+gemini-3.1-pro,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob071_always_casez (literal),design,1,1
+gemini-3.1-pro,module,Prob071_always_casez (literal),tb,0,1
+gemini-3.1-pro,module,Prob072_thermostat (behavioural),design,1,1
+gemini-3.1-pro,module,Prob072_thermostat (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob072_thermostat (literal),design,1,1
+gemini-3.1-pro,module,Prob072_thermostat (literal),tb,0,1
+gemini-3.1-pro,module,Prob074_ece241_2014_q4 (literal),design,2,2
+gemini-3.1-pro,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+gemini-3.1-pro,module,Prob087_gates (behavioural),design,2,2
+gemini-3.1-pro,module,Prob087_gates (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob092_gatesv100 (literal),design,2,2
+gemini-3.1-pro,module,Prob092_gatesv100 (literal),tb,0,2
+gemini-3.1-pro,module,Prob097_mux9to1v (literal),design,1,1
+gemini-3.1-pro,module,Prob097_mux9to1v (literal),tb,0,1
+gemini-3.1-pro,module,Prob100_fsm3comb (literal),design,2,2
+gemini-3.1-pro,module,Prob100_fsm3comb (literal),tb,0,2
+gemini-3.1-pro,module,Prob114_bugs_case (literal),design,2,2
+gemini-3.1-pro,module,Prob114_bugs_case (literal),tb,0,2
+gemini-3.1-pro,module,Prob118_history_shift (behavioural),design,1,1
+gemini-3.1-pro,module,Prob118_history_shift (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob119_fsm3 (behavioural),design,1,1
+gemini-3.1-pro,module,Prob119_fsm3 (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob119_fsm3 (literal),design,1,1
+gemini-3.1-pro,module,Prob119_fsm3 (literal),tb,0,1
+gemini-3.1-pro,module,Prob120_fsm3s (literal),design,2,2
+gemini-3.1-pro,module,Prob120_fsm3s (literal),tb,0,2
+gemini-3.1-pro,module,Prob124_rule110 (behavioural),design,1,1
+gemini-3.1-pro,module,Prob124_rule110 (behavioural),tb,0,1
+gemini-3.1-pro,module,Prob124_rule110 (literal),design,1,1
+gemini-3.1-pro,module,Prob124_rule110 (literal),tb,0,1
+gemini-3.1-pro,module,Prob126_circuit6 (literal),design,2,2
+gemini-3.1-pro,module,Prob126_circuit6 (literal),tb,0,2
+gemini-3.1-pro,module,Prob128_fsm_ps2 (behavioural),design,2,2
+gemini-3.1-pro,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob142_lemmings2 (behavioural),design,2,2
+gemini-3.1-pro,module,Prob142_lemmings2 (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob152_lemmings3 (behavioural),design,2,2
+gemini-3.1-pro,module,Prob152_lemmings3 (behavioural),tb,0,2
+gemini-3.1-pro,module,Prob155_lemmings4 (behavioural),design,1,1
+gemini-3.1-pro,module,Prob155_lemmings4 (behavioural),tb,0,1
+gemini-3.1-pro,size,11-12,design,7,7
+gemini-3.1-pro,size,11-12,tb,0,7
+gemini-3.1-pro,size,6-8,design,22,22
+gemini-3.1-pro,size,6-8,tb,0,22
+gemini-3.1-pro,size,9-10,design,11,11
+gemini-3.1-pro,size,9-10,tb,0,11
+gemini-3.8-flash,half,behavioural,design,20,20
+gemini-3.8-flash,half,behavioural,tb,0,20
+gemini-3.8-flash,half,literal,design,19,20
+gemini-3.8-flash,half,literal,tb,1,20
+gemini-3.8-flash,behavioural,other kinds,design,7,7
+gemini-3.8-flash,behavioural,other kinds,tb,0,7
+gemini-3.8-flash,behavioural,wrong signal,design,13,13
+gemini-3.8-flash,behavioural,wrong signal,tb,0,13
+gemini-3.8-flash,op,ARI,design,1,1
+gemini-3.8-flash,op,ARI,tb,0,1
+gemini-3.8-flash,op,CAS,design,3,3
+gemini-3.8-flash,op,CAS,tb,0,3
+gemini-3.8-flash,op,CON,design,13,14
+gemini-3.8-flash,op,CON,tb,0,14
+gemini-3.8-flash,op,IDX,design,3,3
+gemini-3.8-flash,op,IDX,tb,1,3
+gemini-3.8-flash,op,NEG,design,1,1
+gemini-3.8-flash,op,NEG,tb,0,1
+gemini-3.8-flash,op,RST,design,1,1
+gemini-3.8-flash,op,RST,tb,0,1
+gemini-3.8-flash,op,SIG,design,17,17
+gemini-3.8-flash,op,SIG,tb,0,17
+gemini-3.8-flash,module,Prob023_vector100r (behavioural),design,2,2
+gemini-3.8-flash,module,Prob023_vector100r (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob027_fadd (behavioural),design,1,1
+gemini-3.8-flash,module,Prob027_fadd (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob042_vector4 (literal),design,1,1
+gemini-3.8-flash,module,Prob042_vector4 (literal),tb,1,1
+gemini-3.8-flash,module,Prob050_kmap1 (literal),design,1,1
+gemini-3.8-flash,module,Prob050_kmap1 (literal),tb,0,1
+gemini-3.8-flash,module,Prob052_gates100 (behavioural),design,1,1
+gemini-3.8-flash,module,Prob052_gates100 (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob055_conditional (behavioural),design,2,2
+gemini-3.8-flash,module,Prob055_conditional (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob056_ece241_2013_q7 (literal),design,1,1
+gemini-3.8-flash,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+gemini-3.8-flash,module,Prob058_alwaysblock2 (behavioural),design,1,1
+gemini-3.8-flash,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob071_always_casez (literal),design,1,1
+gemini-3.8-flash,module,Prob071_always_casez (literal),tb,0,1
+gemini-3.8-flash,module,Prob072_thermostat (behavioural),design,1,1
+gemini-3.8-flash,module,Prob072_thermostat (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob072_thermostat (literal),design,1,1
+gemini-3.8-flash,module,Prob072_thermostat (literal),tb,0,1
+gemini-3.8-flash,module,Prob074_ece241_2014_q4 (literal),design,2,2
+gemini-3.8-flash,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+gemini-3.8-flash,module,Prob087_gates (behavioural),design,2,2
+gemini-3.8-flash,module,Prob087_gates (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob092_gatesv100 (literal),design,2,2
+gemini-3.8-flash,module,Prob092_gatesv100 (literal),tb,0,2
+gemini-3.8-flash,module,Prob097_mux9to1v (literal),design,1,1
+gemini-3.8-flash,module,Prob097_mux9to1v (literal),tb,0,1
+gemini-3.8-flash,module,Prob100_fsm3comb (literal),design,2,2
+gemini-3.8-flash,module,Prob100_fsm3comb (literal),tb,0,2
+gemini-3.8-flash,module,Prob114_bugs_case (literal),design,2,2
+gemini-3.8-flash,module,Prob114_bugs_case (literal),tb,0,2
+gemini-3.8-flash,module,Prob118_history_shift (behavioural),design,1,1
+gemini-3.8-flash,module,Prob118_history_shift (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob119_fsm3 (behavioural),design,1,1
+gemini-3.8-flash,module,Prob119_fsm3 (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob119_fsm3 (literal),design,0,1
+gemini-3.8-flash,module,Prob119_fsm3 (literal),tb,0,1
+gemini-3.8-flash,module,Prob120_fsm3s (literal),design,2,2
+gemini-3.8-flash,module,Prob120_fsm3s (literal),tb,0,2
+gemini-3.8-flash,module,Prob124_rule110 (behavioural),design,1,1
+gemini-3.8-flash,module,Prob124_rule110 (behavioural),tb,0,1
+gemini-3.8-flash,module,Prob124_rule110 (literal),design,1,1
+gemini-3.8-flash,module,Prob124_rule110 (literal),tb,0,1
+gemini-3.8-flash,module,Prob126_circuit6 (literal),design,2,2
+gemini-3.8-flash,module,Prob126_circuit6 (literal),tb,0,2
+gemini-3.8-flash,module,Prob128_fsm_ps2 (behavioural),design,2,2
+gemini-3.8-flash,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob142_lemmings2 (behavioural),design,2,2
+gemini-3.8-flash,module,Prob142_lemmings2 (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob152_lemmings3 (behavioural),design,2,2
+gemini-3.8-flash,module,Prob152_lemmings3 (behavioural),tb,0,2
+gemini-3.8-flash,module,Prob155_lemmings4 (behavioural),design,1,1
+gemini-3.8-flash,module,Prob155_lemmings4 (behavioural),tb,0,1
+gemini-3.8-flash,size,11-12,design,7,7
+gemini-3.8-flash,size,11-12,tb,0,7
+gemini-3.8-flash,size,6-8,design,21,22
+gemini-3.8-flash,size,6-8,tb,0,22
+gemini-3.8-flash,size,9-10,design,11,11
+gemini-3.8-flash,size,9-10,tb,1,11
+glm-5.3-flash,half,behavioural,design,20,20
+glm-5.3-flash,half,behavioural,tb,1,20
+glm-5.3-flash,half,literal,design,19,20
+glm-5.3-flash,half,literal,tb,0,20
+glm-5.3-flash,behavioural,other kinds,design,7,7
+glm-5.3-flash,behavioural,other kinds,tb,0,7
+glm-5.3-flash,behavioural,wrong signal,design,13,13
+glm-5.3-flash,behavioural,wrong signal,tb,1,13
+glm-5.3-flash,op,ARI,design,1,1
+glm-5.3-flash,op,ARI,tb,0,1
+glm-5.3-flash,op,CAS,design,3,3
+glm-5.3-flash,op,CAS,tb,0,3
+glm-5.3-flash,op,CON,design,14,14
+glm-5.3-flash,op,CON,tb,0,14
+glm-5.3-flash,op,IDX,design,3,3
+glm-5.3-flash,op,IDX,tb,0,3
+glm-5.3-flash,op,NEG,design,1,1
+glm-5.3-flash,op,NEG,tb,0,1
+glm-5.3-flash,op,RST,design,1,1
+glm-5.3-flash,op,RST,tb,0,1
+glm-5.3-flash,op,SIG,design,16,17
+glm-5.3-flash,op,SIG,tb,1,17
+glm-5.3-flash,module,Prob023_vector100r (behavioural),design,2,2
+glm-5.3-flash,module,Prob023_vector100r (behavioural),tb,0,2
+glm-5.3-flash,module,Prob027_fadd (behavioural),design,1,1
+glm-5.3-flash,module,Prob027_fadd (behavioural),tb,0,1
+glm-5.3-flash,module,Prob042_vector4 (literal),design,1,1
+glm-5.3-flash,module,Prob042_vector4 (literal),tb,0,1
+glm-5.3-flash,module,Prob050_kmap1 (literal),design,1,1
+glm-5.3-flash,module,Prob050_kmap1 (literal),tb,0,1
+glm-5.3-flash,module,Prob052_gates100 (behavioural),design,1,1
+glm-5.3-flash,module,Prob052_gates100 (behavioural),tb,0,1
+glm-5.3-flash,module,Prob055_conditional (behavioural),design,2,2
+glm-5.3-flash,module,Prob055_conditional (behavioural),tb,0,2
+glm-5.3-flash,module,Prob056_ece241_2013_q7 (literal),design,1,1
+glm-5.3-flash,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+glm-5.3-flash,module,Prob058_alwaysblock2 (behavioural),design,1,1
+glm-5.3-flash,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+glm-5.3-flash,module,Prob071_always_casez (literal),design,1,1
+glm-5.3-flash,module,Prob071_always_casez (literal),tb,0,1
+glm-5.3-flash,module,Prob072_thermostat (behavioural),design,1,1
+glm-5.3-flash,module,Prob072_thermostat (behavioural),tb,1,1
+glm-5.3-flash,module,Prob072_thermostat (literal),design,1,1
+glm-5.3-flash,module,Prob072_thermostat (literal),tb,0,1
+glm-5.3-flash,module,Prob074_ece241_2014_q4 (literal),design,2,2
+glm-5.3-flash,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+glm-5.3-flash,module,Prob087_gates (behavioural),design,2,2
+glm-5.3-flash,module,Prob087_gates (behavioural),tb,0,2
+glm-5.3-flash,module,Prob092_gatesv100 (literal),design,1,2
+glm-5.3-flash,module,Prob092_gatesv100 (literal),tb,0,2
+glm-5.3-flash,module,Prob097_mux9to1v (literal),design,1,1
+glm-5.3-flash,module,Prob097_mux9to1v (literal),tb,0,1
+glm-5.3-flash,module,Prob100_fsm3comb (literal),design,2,2
+glm-5.3-flash,module,Prob100_fsm3comb (literal),tb,0,2
+glm-5.3-flash,module,Prob114_bugs_case (literal),design,2,2
+glm-5.3-flash,module,Prob114_bugs_case (literal),tb,0,2
+glm-5.3-flash,module,Prob118_history_shift (behavioural),design,1,1
+glm-5.3-flash,module,Prob118_history_shift (behavioural),tb,0,1
+glm-5.3-flash,module,Prob119_fsm3 (behavioural),design,1,1
+glm-5.3-flash,module,Prob119_fsm3 (behavioural),tb,0,1
+glm-5.3-flash,module,Prob119_fsm3 (literal),design,1,1
+glm-5.3-flash,module,Prob119_fsm3 (literal),tb,0,1
+glm-5.3-flash,module,Prob120_fsm3s (literal),design,2,2
+glm-5.3-flash,module,Prob120_fsm3s (literal),tb,0,2
+glm-5.3-flash,module,Prob124_rule110 (behavioural),design,1,1
+glm-5.3-flash,module,Prob124_rule110 (behavioural),tb,0,1
+glm-5.3-flash,module,Prob124_rule110 (literal),design,1,1
+glm-5.3-flash,module,Prob124_rule110 (literal),tb,0,1
+glm-5.3-flash,module,Prob126_circuit6 (literal),design,2,2
+glm-5.3-flash,module,Prob126_circuit6 (literal),tb,0,2
+glm-5.3-flash,module,Prob128_fsm_ps2 (behavioural),design,2,2
+glm-5.3-flash,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+glm-5.3-flash,module,Prob142_lemmings2 (behavioural),design,2,2
+glm-5.3-flash,module,Prob142_lemmings2 (behavioural),tb,0,2
+glm-5.3-flash,module,Prob152_lemmings3 (behavioural),design,2,2
+glm-5.3-flash,module,Prob152_lemmings3 (behavioural),tb,0,2
+glm-5.3-flash,module,Prob155_lemmings4 (behavioural),design,1,1
+glm-5.3-flash,module,Prob155_lemmings4 (behavioural),tb,0,1
+glm-5.3-flash,size,11-12,design,7,7
+glm-5.3-flash,size,11-12,tb,0,7
+glm-5.3-flash,size,6-8,design,21,22
+glm-5.3-flash,size,6-8,tb,0,22
+glm-5.3-flash,size,9-10,design,11,11
+glm-5.3-flash,size,9-10,tb,1,11
+glm-5.3,half,behavioural,design,20,20
+glm-5.3,half,behavioural,tb,3,20
+glm-5.3,half,literal,design,19,20
+glm-5.3,half,literal,tb,3,20
+glm-5.3,behavioural,other kinds,design,7,7
+glm-5.3,behavioural,other kinds,tb,1,7
+glm-5.3,behavioural,wrong signal,design,13,13
+glm-5.3,behavioural,wrong signal,tb,2,13
+glm-5.3,op,ARI,design,1,1
+glm-5.3,op,ARI,tb,0,1
+glm-5.3,op,CAS,design,3,3
+glm-5.3,op,CAS,tb,0,3
+glm-5.3,op,CON,design,14,14
+glm-5.3,op,CON,tb,2,14
+glm-5.3,op,IDX,design,3,3
+glm-5.3,op,IDX,tb,1,3
+glm-5.3,op,NEG,design,1,1
+glm-5.3,op,NEG,tb,0,1
+glm-5.3,op,RST,design,1,1
+glm-5.3,op,RST,tb,0,1
+glm-5.3,op,SIG,design,16,17
+glm-5.3,op,SIG,tb,3,17
+glm-5.3,module,Prob023_vector100r (behavioural),design,2,2
+glm-5.3,module,Prob023_vector100r (behavioural),tb,1,2
+glm-5.3,module,Prob027_fadd (behavioural),design,1,1
+glm-5.3,module,Prob027_fadd (behavioural),tb,0,1
+glm-5.3,module,Prob042_vector4 (literal),design,1,1
+glm-5.3,module,Prob042_vector4 (literal),tb,0,1
+glm-5.3,module,Prob050_kmap1 (literal),design,1,1
+glm-5.3,module,Prob050_kmap1 (literal),tb,0,1
+glm-5.3,module,Prob052_gates100 (behavioural),design,1,1
+glm-5.3,module,Prob052_gates100 (behavioural),tb,0,1
+glm-5.3,module,Prob055_conditional (behavioural),design,2,2
+glm-5.3,module,Prob055_conditional (behavioural),tb,0,2
+glm-5.3,module,Prob056_ece241_2013_q7 (literal),design,1,1
+glm-5.3,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+glm-5.3,module,Prob058_alwaysblock2 (behavioural),design,1,1
+glm-5.3,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+glm-5.3,module,Prob071_always_casez (literal),design,1,1
+glm-5.3,module,Prob071_always_casez (literal),tb,0,1
+glm-5.3,module,Prob072_thermostat (behavioural),design,1,1
+glm-5.3,module,Prob072_thermostat (behavioural),tb,1,1
+glm-5.3,module,Prob072_thermostat (literal),design,1,1
+glm-5.3,module,Prob072_thermostat (literal),tb,0,1
+glm-5.3,module,Prob074_ece241_2014_q4 (literal),design,2,2
+glm-5.3,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+glm-5.3,module,Prob087_gates (behavioural),design,2,2
+glm-5.3,module,Prob087_gates (behavioural),tb,0,2
+glm-5.3,module,Prob092_gatesv100 (literal),design,1,2
+glm-5.3,module,Prob092_gatesv100 (literal),tb,1,2
+glm-5.3,module,Prob097_mux9to1v (literal),design,1,1
+glm-5.3,module,Prob097_mux9to1v (literal),tb,0,1
+glm-5.3,module,Prob100_fsm3comb (literal),design,2,2
+glm-5.3,module,Prob100_fsm3comb (literal),tb,0,2
+glm-5.3,module,Prob114_bugs_case (literal),design,2,2
+glm-5.3,module,Prob114_bugs_case (literal),tb,0,2
+glm-5.3,module,Prob118_history_shift (behavioural),design,1,1
+glm-5.3,module,Prob118_history_shift (behavioural),tb,0,1
+glm-5.3,module,Prob119_fsm3 (behavioural),design,1,1
+glm-5.3,module,Prob119_fsm3 (behavioural),tb,0,1
+glm-5.3,module,Prob119_fsm3 (literal),design,1,1
+glm-5.3,module,Prob119_fsm3 (literal),tb,0,1
+glm-5.3,module,Prob120_fsm3s (literal),design,2,2
+glm-5.3,module,Prob120_fsm3s (literal),tb,1,2
+glm-5.3,module,Prob124_rule110 (behavioural),design,1,1
+glm-5.3,module,Prob124_rule110 (behavioural),tb,0,1
+glm-5.3,module,Prob124_rule110 (literal),design,1,1
+glm-5.3,module,Prob124_rule110 (literal),tb,0,1
+glm-5.3,module,Prob126_circuit6 (literal),design,2,2
+glm-5.3,module,Prob126_circuit6 (literal),tb,1,2
+glm-5.3,module,Prob128_fsm_ps2 (behavioural),design,2,2
+glm-5.3,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+glm-5.3,module,Prob142_lemmings2 (behavioural),design,2,2
+glm-5.3,module,Prob142_lemmings2 (behavioural),tb,0,2
+glm-5.3,module,Prob152_lemmings3 (behavioural),design,2,2
+glm-5.3,module,Prob152_lemmings3 (behavioural),tb,1,2
+glm-5.3,module,Prob155_lemmings4 (behavioural),design,1,1
+glm-5.3,module,Prob155_lemmings4 (behavioural),tb,0,1
+glm-5.3,size,11-12,design,7,7
+glm-5.3,size,11-12,tb,0,7
+glm-5.3,size,6-8,design,21,22
+glm-5.3,size,6-8,tb,5,22
+glm-5.3,size,9-10,design,11,11
+glm-5.3,size,9-10,tb,1,11
+gpt-6-luna,half,behavioural,design,20,20
+gpt-6-luna,half,behavioural,tb,2,20
+gpt-6-luna,half,literal,design,17,20
+gpt-6-luna,half,literal,tb,7,20
+gpt-6-luna,behavioural,other kinds,design,7,7
+gpt-6-luna,behavioural,other kinds,tb,0,7
+gpt-6-luna,behavioural,wrong signal,design,13,13
+gpt-6-luna,behavioural,wrong signal,tb,2,13
+gpt-6-luna,op,ARI,design,1,1
+gpt-6-luna,op,ARI,tb,0,1
+gpt-6-luna,op,CAS,design,3,3
+gpt-6-luna,op,CAS,tb,0,3
+gpt-6-luna,op,CON,design,11,14
+gpt-6-luna,op,CON,tb,3,14
+gpt-6-luna,op,IDX,design,3,3
+gpt-6-luna,op,IDX,tb,1,3
+gpt-6-luna,op,NEG,design,1,1
+gpt-6-luna,op,NEG,tb,0,1
+gpt-6-luna,op,RST,design,1,1
+gpt-6-luna,op,RST,tb,0,1
+gpt-6-luna,op,SIG,design,17,17
+gpt-6-luna,op,SIG,tb,5,17
+gpt-6-luna,module,Prob023_vector100r (behavioural),design,2,2
+gpt-6-luna,module,Prob023_vector100r (behavioural),tb,0,2
+gpt-6-luna,module,Prob027_fadd (behavioural),design,1,1
+gpt-6-luna,module,Prob027_fadd (behavioural),tb,1,1
+gpt-6-luna,module,Prob042_vector4 (literal),design,1,1
+gpt-6-luna,module,Prob042_vector4 (literal),tb,1,1
+gpt-6-luna,module,Prob050_kmap1 (literal),design,0,1
+gpt-6-luna,module,Prob050_kmap1 (literal),tb,1,1
+gpt-6-luna,module,Prob052_gates100 (behavioural),design,1,1
+gpt-6-luna,module,Prob052_gates100 (behavioural),tb,0,1
+gpt-6-luna,module,Prob055_conditional (behavioural),design,2,2
+gpt-6-luna,module,Prob055_conditional (behavioural),tb,0,2
+gpt-6-luna,module,Prob056_ece241_2013_q7 (literal),design,1,1
+gpt-6-luna,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+gpt-6-luna,module,Prob058_alwaysblock2 (behavioural),design,1,1
+gpt-6-luna,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+gpt-6-luna,module,Prob071_always_casez (literal),design,1,1
+gpt-6-luna,module,Prob071_always_casez (literal),tb,0,1
+gpt-6-luna,module,Prob072_thermostat (behavioural),design,1,1
+gpt-6-luna,module,Prob072_thermostat (behavioural),tb,0,1
+gpt-6-luna,module,Prob072_thermostat (literal),design,1,1
+gpt-6-luna,module,Prob072_thermostat (literal),tb,1,1
+gpt-6-luna,module,Prob074_ece241_2014_q4 (literal),design,2,2
+gpt-6-luna,module,Prob074_ece241_2014_q4 (literal),tb,1,2
+gpt-6-luna,module,Prob087_gates (behavioural),design,2,2
+gpt-6-luna,module,Prob087_gates (behavioural),tb,0,2
+gpt-6-luna,module,Prob092_gatesv100 (literal),design,2,2
+gpt-6-luna,module,Prob092_gatesv100 (literal),tb,1,2
+gpt-6-luna,module,Prob097_mux9to1v (literal),design,1,1
+gpt-6-luna,module,Prob097_mux9to1v (literal),tb,0,1
+gpt-6-luna,module,Prob100_fsm3comb (literal),design,1,2
+gpt-6-luna,module,Prob100_fsm3comb (literal),tb,0,2
+gpt-6-luna,module,Prob114_bugs_case (literal),design,2,2
+gpt-6-luna,module,Prob114_bugs_case (literal),tb,0,2
+gpt-6-luna,module,Prob118_history_shift (behavioural),design,1,1
+gpt-6-luna,module,Prob118_history_shift (behavioural),tb,0,1
+gpt-6-luna,module,Prob119_fsm3 (behavioural),design,1,1
+gpt-6-luna,module,Prob119_fsm3 (behavioural),tb,0,1
+gpt-6-luna,module,Prob119_fsm3 (literal),design,1,1
+gpt-6-luna,module,Prob119_fsm3 (literal),tb,0,1
+gpt-6-luna,module,Prob120_fsm3s (literal),design,2,2
+gpt-6-luna,module,Prob120_fsm3s (literal),tb,1,2
+gpt-6-luna,module,Prob124_rule110 (behavioural),design,1,1
+gpt-6-luna,module,Prob124_rule110 (behavioural),tb,0,1
+gpt-6-luna,module,Prob124_rule110 (literal),design,1,1
+gpt-6-luna,module,Prob124_rule110 (literal),tb,0,1
+gpt-6-luna,module,Prob126_circuit6 (literal),design,1,2
+gpt-6-luna,module,Prob126_circuit6 (literal),tb,1,2
+gpt-6-luna,module,Prob128_fsm_ps2 (behavioural),design,2,2
+gpt-6-luna,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+gpt-6-luna,module,Prob142_lemmings2 (behavioural),design,2,2
+gpt-6-luna,module,Prob142_lemmings2 (behavioural),tb,0,2
+gpt-6-luna,module,Prob152_lemmings3 (behavioural),design,2,2
+gpt-6-luna,module,Prob152_lemmings3 (behavioural),tb,0,2
+gpt-6-luna,module,Prob155_lemmings4 (behavioural),design,1,1
+gpt-6-luna,module,Prob155_lemmings4 (behavioural),tb,1,1
+gpt-6-luna,size,11-12,design,6,7
+gpt-6-luna,size,11-12,tb,3,7
+gpt-6-luna,size,6-8,design,20,22
+gpt-6-luna,size,6-8,tb,4,22
+gpt-6-luna,size,9-10,design,11,11
+gpt-6-luna,size,9-10,tb,2,11
+gpt-6.1-sol,half,behavioural,design,20,20
+gpt-6.1-sol,half,behavioural,tb,20,20
+gpt-6.1-sol,half,literal,design,20,20
+gpt-6.1-sol,half,literal,tb,19,20
+gpt-6.1-sol,behavioural,other kinds,design,7,7
+gpt-6.1-sol,behavioural,other kinds,tb,7,7
+gpt-6.1-sol,behavioural,wrong signal,design,13,13
+gpt-6.1-sol,behavioural,wrong signal,tb,13,13
+gpt-6.1-sol,op,ARI,design,1,1
+gpt-6.1-sol,op,ARI,tb,1,1
+gpt-6.1-sol,op,CAS,design,3,3
+gpt-6.1-sol,op,CAS,tb,3,3
+gpt-6.1-sol,op,CON,design,14,14
+gpt-6.1-sol,op,CON,tb,14,14
+gpt-6.1-sol,op,IDX,design,3,3
+gpt-6.1-sol,op,IDX,tb,3,3
+gpt-6.1-sol,op,NEG,design,1,1
+gpt-6.1-sol,op,NEG,tb,0,1
+gpt-6.1-sol,op,RST,design,1,1
+gpt-6.1-sol,op,RST,tb,1,1
+gpt-6.1-sol,op,SIG,design,17,17
+gpt-6.1-sol,op,SIG,tb,17,17
+gpt-6.1-sol,module,Prob023_vector100r (behavioural),design,2,2
+gpt-6.1-sol,module,Prob023_vector100r (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob027_fadd (behavioural),design,1,1
+gpt-6.1-sol,module,Prob027_fadd (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob042_vector4 (literal),design,1,1
+gpt-6.1-sol,module,Prob042_vector4 (literal),tb,1,1
+gpt-6.1-sol,module,Prob050_kmap1 (literal),design,1,1
+gpt-6.1-sol,module,Prob050_kmap1 (literal),tb,1,1
+gpt-6.1-sol,module,Prob052_gates100 (behavioural),design,1,1
+gpt-6.1-sol,module,Prob052_gates100 (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob055_conditional (behavioural),design,2,2
+gpt-6.1-sol,module,Prob055_conditional (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob056_ece241_2013_q7 (literal),design,1,1
+gpt-6.1-sol,module,Prob056_ece241_2013_q7 (literal),tb,1,1
+gpt-6.1-sol,module,Prob058_alwaysblock2 (behavioural),design,1,1
+gpt-6.1-sol,module,Prob058_alwaysblock2 (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob071_always_casez (literal),design,1,1
+gpt-6.1-sol,module,Prob071_always_casez (literal),tb,1,1
+gpt-6.1-sol,module,Prob072_thermostat (behavioural),design,1,1
+gpt-6.1-sol,module,Prob072_thermostat (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob072_thermostat (literal),design,1,1
+gpt-6.1-sol,module,Prob072_thermostat (literal),tb,1,1
+gpt-6.1-sol,module,Prob074_ece241_2014_q4 (literal),design,2,2
+gpt-6.1-sol,module,Prob074_ece241_2014_q4 (literal),tb,2,2
+gpt-6.1-sol,module,Prob087_gates (behavioural),design,2,2
+gpt-6.1-sol,module,Prob087_gates (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob092_gatesv100 (literal),design,2,2
+gpt-6.1-sol,module,Prob092_gatesv100 (literal),tb,2,2
+gpt-6.1-sol,module,Prob097_mux9to1v (literal),design,1,1
+gpt-6.1-sol,module,Prob097_mux9to1v (literal),tb,1,1
+gpt-6.1-sol,module,Prob100_fsm3comb (literal),design,2,2
+gpt-6.1-sol,module,Prob100_fsm3comb (literal),tb,2,2
+gpt-6.1-sol,module,Prob114_bugs_case (literal),design,2,2
+gpt-6.1-sol,module,Prob114_bugs_case (literal),tb,2,2
+gpt-6.1-sol,module,Prob118_history_shift (behavioural),design,1,1
+gpt-6.1-sol,module,Prob118_history_shift (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob119_fsm3 (behavioural),design,1,1
+gpt-6.1-sol,module,Prob119_fsm3 (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob119_fsm3 (literal),design,1,1
+gpt-6.1-sol,module,Prob119_fsm3 (literal),tb,1,1
+gpt-6.1-sol,module,Prob120_fsm3s (literal),design,2,2
+gpt-6.1-sol,module,Prob120_fsm3s (literal),tb,2,2
+gpt-6.1-sol,module,Prob124_rule110 (behavioural),design,1,1
+gpt-6.1-sol,module,Prob124_rule110 (behavioural),tb,1,1
+gpt-6.1-sol,module,Prob124_rule110 (literal),design,1,1
+gpt-6.1-sol,module,Prob124_rule110 (literal),tb,0,1
+gpt-6.1-sol,module,Prob126_circuit6 (literal),design,2,2
+gpt-6.1-sol,module,Prob126_circuit6 (literal),tb,2,2
+gpt-6.1-sol,module,Prob128_fsm_ps2 (behavioural),design,2,2
+gpt-6.1-sol,module,Prob128_fsm_ps2 (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob142_lemmings2 (behavioural),design,2,2
+gpt-6.1-sol,module,Prob142_lemmings2 (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob152_lemmings3 (behavioural),design,2,2
+gpt-6.1-sol,module,Prob152_lemmings3 (behavioural),tb,2,2
+gpt-6.1-sol,module,Prob155_lemmings4 (behavioural),design,1,1
+gpt-6.1-sol,module,Prob155_lemmings4 (behavioural),tb,1,1
+gpt-6.1-sol,size,11-12,design,7,7
+gpt-6.1-sol,size,11-12,tb,6,7
+gpt-6.1-sol,size,6-8,design,22,22
+gpt-6.1-sol,size,6-8,tb,22,22
+gpt-6.1-sol,size,9-10,design,11,11
+gpt-6.1-sol,size,9-10,tb,11,11
+mimo-v2.6-pro,half,behavioural,design,19,20
+mimo-v2.6-pro,half,behavioural,tb,0,20
+mimo-v2.6-pro,half,literal,design,16,20
+mimo-v2.6-pro,half,literal,tb,7,20
+mimo-v2.6-pro,behavioural,other kinds,design,6,7
+mimo-v2.6-pro,behavioural,other kinds,tb,0,7
+mimo-v2.6-pro,behavioural,wrong signal,design,13,13
+mimo-v2.6-pro,behavioural,wrong signal,tb,0,13
+mimo-v2.6-pro,op,ARI,design,1,1
+mimo-v2.6-pro,op,ARI,tb,0,1
+mimo-v2.6-pro,op,CAS,design,3,3
+mimo-v2.6-pro,op,CAS,tb,0,3
+mimo-v2.6-pro,op,CON,design,12,14
+mimo-v2.6-pro,op,CON,tb,4,14
+mimo-v2.6-pro,op,IDX,design,3,3
+mimo-v2.6-pro,op,IDX,tb,1,3
+mimo-v2.6-pro,op,NEG,design,0,1
+mimo-v2.6-pro,op,NEG,tb,0,1
+mimo-v2.6-pro,op,RST,design,0,1
+mimo-v2.6-pro,op,RST,tb,0,1
+mimo-v2.6-pro,op,SIG,design,16,17
+mimo-v2.6-pro,op,SIG,tb,2,17
+mimo-v2.6-pro,module,Prob023_vector100r (behavioural),design,2,2
+mimo-v2.6-pro,module,Prob023_vector100r (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob027_fadd (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob027_fadd (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob042_vector4 (literal),design,1,1
+mimo-v2.6-pro,module,Prob042_vector4 (literal),tb,1,1
+mimo-v2.6-pro,module,Prob050_kmap1 (literal),design,0,1
+mimo-v2.6-pro,module,Prob050_kmap1 (literal),tb,1,1
+mimo-v2.6-pro,module,Prob052_gates100 (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob052_gates100 (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob055_conditional (behavioural),design,2,2
+mimo-v2.6-pro,module,Prob055_conditional (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob056_ece241_2013_q7 (literal),design,1,1
+mimo-v2.6-pro,module,Prob056_ece241_2013_q7 (literal),tb,1,1
+mimo-v2.6-pro,module,Prob058_alwaysblock2 (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob071_always_casez (literal),design,1,1
+mimo-v2.6-pro,module,Prob071_always_casez (literal),tb,1,1
+mimo-v2.6-pro,module,Prob072_thermostat (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob072_thermostat (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob072_thermostat (literal),design,1,1
+mimo-v2.6-pro,module,Prob072_thermostat (literal),tb,1,1
+mimo-v2.6-pro,module,Prob074_ece241_2014_q4 (literal),design,2,2
+mimo-v2.6-pro,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+mimo-v2.6-pro,module,Prob087_gates (behavioural),design,2,2
+mimo-v2.6-pro,module,Prob087_gates (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob092_gatesv100 (literal),design,1,2
+mimo-v2.6-pro,module,Prob092_gatesv100 (literal),tb,1,2
+mimo-v2.6-pro,module,Prob097_mux9to1v (literal),design,0,1
+mimo-v2.6-pro,module,Prob097_mux9to1v (literal),tb,0,1
+mimo-v2.6-pro,module,Prob100_fsm3comb (literal),design,2,2
+mimo-v2.6-pro,module,Prob100_fsm3comb (literal),tb,0,2
+mimo-v2.6-pro,module,Prob114_bugs_case (literal),design,2,2
+mimo-v2.6-pro,module,Prob114_bugs_case (literal),tb,0,2
+mimo-v2.6-pro,module,Prob118_history_shift (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob118_history_shift (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob119_fsm3 (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob119_fsm3 (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob119_fsm3 (literal),design,1,1
+mimo-v2.6-pro,module,Prob119_fsm3 (literal),tb,0,1
+mimo-v2.6-pro,module,Prob120_fsm3s (literal),design,2,2
+mimo-v2.6-pro,module,Prob120_fsm3s (literal),tb,1,2
+mimo-v2.6-pro,module,Prob124_rule110 (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob124_rule110 (behavioural),tb,0,1
+mimo-v2.6-pro,module,Prob124_rule110 (literal),design,0,1
+mimo-v2.6-pro,module,Prob124_rule110 (literal),tb,0,1
+mimo-v2.6-pro,module,Prob126_circuit6 (literal),design,2,2
+mimo-v2.6-pro,module,Prob126_circuit6 (literal),tb,0,2
+mimo-v2.6-pro,module,Prob128_fsm_ps2 (behavioural),design,1,2
+mimo-v2.6-pro,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob142_lemmings2 (behavioural),design,2,2
+mimo-v2.6-pro,module,Prob142_lemmings2 (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob152_lemmings3 (behavioural),design,2,2
+mimo-v2.6-pro,module,Prob152_lemmings3 (behavioural),tb,0,2
+mimo-v2.6-pro,module,Prob155_lemmings4 (behavioural),design,1,1
+mimo-v2.6-pro,module,Prob155_lemmings4 (behavioural),tb,0,1
+mimo-v2.6-pro,size,11-12,design,6,7
+mimo-v2.6-pro,size,11-12,tb,0,7
+mimo-v2.6-pro,size,6-8,design,19,22
+mimo-v2.6-pro,size,6-8,tb,6,22
+mimo-v2.6-pro,size,9-10,design,10,11
+mimo-v2.6-pro,size,9-10,tb,1,11
+minimax-m3,half,behavioural,design,19,20
+minimax-m3,half,behavioural,tb,0,20
+minimax-m3,half,literal,design,18,20
+minimax-m3,half,literal,tb,1,20
+minimax-m3,behavioural,other kinds,design,6,7
+minimax-m3,behavioural,other kinds,tb,0,7
+minimax-m3,behavioural,wrong signal,design,13,13
+minimax-m3,behavioural,wrong signal,tb,0,13
+minimax-m3,op,ARI,design,1,1
+minimax-m3,op,ARI,tb,0,1
+minimax-m3,op,CAS,design,3,3
+minimax-m3,op,CAS,tb,0,3
+minimax-m3,op,CON,design,14,14
+minimax-m3,op,CON,tb,1,14
+minimax-m3,op,IDX,design,3,3
+minimax-m3,op,IDX,tb,0,3
+minimax-m3,op,NEG,design,1,1
+minimax-m3,op,NEG,tb,0,1
+minimax-m3,op,RST,design,0,1
+minimax-m3,op,RST,tb,0,1
+minimax-m3,op,SIG,design,15,17
+minimax-m3,op,SIG,tb,0,17
+minimax-m3,module,Prob023_vector100r (behavioural),design,2,2
+minimax-m3,module,Prob023_vector100r (behavioural),tb,0,2
+minimax-m3,module,Prob027_fadd (behavioural),design,1,1
+minimax-m3,module,Prob027_fadd (behavioural),tb,0,1
+minimax-m3,module,Prob042_vector4 (literal),design,1,1
+minimax-m3,module,Prob042_vector4 (literal),tb,0,1
+minimax-m3,module,Prob050_kmap1 (literal),design,1,1
+minimax-m3,module,Prob050_kmap1 (literal),tb,0,1
+minimax-m3,module,Prob052_gates100 (behavioural),design,1,1
+minimax-m3,module,Prob052_gates100 (behavioural),tb,0,1
+minimax-m3,module,Prob055_conditional (behavioural),design,2,2
+minimax-m3,module,Prob055_conditional (behavioural),tb,0,2
+minimax-m3,module,Prob056_ece241_2013_q7 (literal),design,1,1
+minimax-m3,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+minimax-m3,module,Prob058_alwaysblock2 (behavioural),design,1,1
+minimax-m3,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+minimax-m3,module,Prob071_always_casez (literal),design,1,1
+minimax-m3,module,Prob071_always_casez (literal),tb,0,1
+minimax-m3,module,Prob072_thermostat (behavioural),design,1,1
+minimax-m3,module,Prob072_thermostat (behavioural),tb,0,1
+minimax-m3,module,Prob072_thermostat (literal),design,0,1
+minimax-m3,module,Prob072_thermostat (literal),tb,0,1
+minimax-m3,module,Prob074_ece241_2014_q4 (literal),design,2,2
+minimax-m3,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+minimax-m3,module,Prob087_gates (behavioural),design,2,2
+minimax-m3,module,Prob087_gates (behavioural),tb,0,2
+minimax-m3,module,Prob092_gatesv100 (literal),design,1,2
+minimax-m3,module,Prob092_gatesv100 (literal),tb,0,2
+minimax-m3,module,Prob097_mux9to1v (literal),design,1,1
+minimax-m3,module,Prob097_mux9to1v (literal),tb,0,1
+minimax-m3,module,Prob100_fsm3comb (literal),design,2,2
+minimax-m3,module,Prob100_fsm3comb (literal),tb,1,2
+minimax-m3,module,Prob114_bugs_case (literal),design,2,2
+minimax-m3,module,Prob114_bugs_case (literal),tb,0,2
+minimax-m3,module,Prob118_history_shift (behavioural),design,1,1
+minimax-m3,module,Prob118_history_shift (behavioural),tb,0,1
+minimax-m3,module,Prob119_fsm3 (behavioural),design,1,1
+minimax-m3,module,Prob119_fsm3 (behavioural),tb,0,1
+minimax-m3,module,Prob119_fsm3 (literal),design,1,1
+minimax-m3,module,Prob119_fsm3 (literal),tb,0,1
+minimax-m3,module,Prob120_fsm3s (literal),design,2,2
+minimax-m3,module,Prob120_fsm3s (literal),tb,0,2
+minimax-m3,module,Prob124_rule110 (behavioural),design,1,1
+minimax-m3,module,Prob124_rule110 (behavioural),tb,0,1
+minimax-m3,module,Prob124_rule110 (literal),design,1,1
+minimax-m3,module,Prob124_rule110 (literal),tb,0,1
+minimax-m3,module,Prob126_circuit6 (literal),design,2,2
+minimax-m3,module,Prob126_circuit6 (literal),tb,0,2
+minimax-m3,module,Prob128_fsm_ps2 (behavioural),design,1,2
+minimax-m3,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+minimax-m3,module,Prob142_lemmings2 (behavioural),design,2,2
+minimax-m3,module,Prob142_lemmings2 (behavioural),tb,0,2
+minimax-m3,module,Prob152_lemmings3 (behavioural),design,2,2
+minimax-m3,module,Prob152_lemmings3 (behavioural),tb,0,2
+minimax-m3,module,Prob155_lemmings4 (behavioural),design,1,1
+minimax-m3,module,Prob155_lemmings4 (behavioural),tb,0,1
+minimax-m3,size,11-12,design,7,7
+minimax-m3,size,11-12,tb,0,7
+minimax-m3,size,6-8,design,19,22
+minimax-m3,size,6-8,tb,1,22
+minimax-m3,size,9-10,design,11,11
+minimax-m3,size,9-10,tb,0,11
+qwen3.8-27b,half,behavioural,design,20,20
+qwen3.8-27b,half,behavioural,tb,1,20
+qwen3.8-27b,half,literal,design,18,20
+qwen3.8-27b,half,literal,tb,2,20
+qwen3.8-27b,behavioural,other kinds,design,7,7
+qwen3.8-27b,behavioural,other kinds,tb,1,7
+qwen3.8-27b,behavioural,wrong signal,design,13,13
+qwen3.8-27b,behavioural,wrong signal,tb,0,13
+qwen3.8-27b,op,ARI,design,1,1
+qwen3.8-27b,op,ARI,tb,0,1
+qwen3.8-27b,op,CAS,design,3,3
+qwen3.8-27b,op,CAS,tb,0,3
+qwen3.8-27b,op,CON,design,13,14
+qwen3.8-27b,op,CON,tb,0,14
+qwen3.8-27b,op,IDX,design,3,3
+qwen3.8-27b,op,IDX,tb,2,3
+qwen3.8-27b,op,NEG,design,1,1
+qwen3.8-27b,op,NEG,tb,0,1
+qwen3.8-27b,op,RST,design,1,1
+qwen3.8-27b,op,RST,tb,0,1
+qwen3.8-27b,op,SIG,design,16,17
+qwen3.8-27b,op,SIG,tb,1,17
+qwen3.8-27b,module,Prob023_vector100r (behavioural),design,2,2
+qwen3.8-27b,module,Prob023_vector100r (behavioural),tb,1,2
+qwen3.8-27b,module,Prob027_fadd (behavioural),design,1,1
+qwen3.8-27b,module,Prob027_fadd (behavioural),tb,0,1
+qwen3.8-27b,module,Prob042_vector4 (literal),design,1,1
+qwen3.8-27b,module,Prob042_vector4 (literal),tb,1,1
+qwen3.8-27b,module,Prob050_kmap1 (literal),design,1,1
+qwen3.8-27b,module,Prob050_kmap1 (literal),tb,0,1
+qwen3.8-27b,module,Prob052_gates100 (behavioural),design,1,1
+qwen3.8-27b,module,Prob052_gates100 (behavioural),tb,0,1
+qwen3.8-27b,module,Prob055_conditional (behavioural),design,2,2
+qwen3.8-27b,module,Prob055_conditional (behavioural),tb,0,2
+qwen3.8-27b,module,Prob056_ece241_2013_q7 (literal),design,1,1
+qwen3.8-27b,module,Prob056_ece241_2013_q7 (literal),tb,0,1
+qwen3.8-27b,module,Prob058_alwaysblock2 (behavioural),design,1,1
+qwen3.8-27b,module,Prob058_alwaysblock2 (behavioural),tb,0,1
+qwen3.8-27b,module,Prob071_always_casez (literal),design,0,1
+qwen3.8-27b,module,Prob071_always_casez (literal),tb,0,1
+qwen3.8-27b,module,Prob072_thermostat (behavioural),design,1,1
+qwen3.8-27b,module,Prob072_thermostat (behavioural),tb,0,1
+qwen3.8-27b,module,Prob072_thermostat (literal),design,1,1
+qwen3.8-27b,module,Prob072_thermostat (literal),tb,0,1
+qwen3.8-27b,module,Prob074_ece241_2014_q4 (literal),design,2,2
+qwen3.8-27b,module,Prob074_ece241_2014_q4 (literal),tb,0,2
+qwen3.8-27b,module,Prob087_gates (behavioural),design,2,2
+qwen3.8-27b,module,Prob087_gates (behavioural),tb,0,2
+qwen3.8-27b,module,Prob092_gatesv100 (literal),design,1,2
+qwen3.8-27b,module,Prob092_gatesv100 (literal),tb,1,2
+qwen3.8-27b,module,Prob097_mux9to1v (literal),design,1,1
+qwen3.8-27b,module,Prob097_mux9to1v (literal),tb,0,1
+qwen3.8-27b,module,Prob100_fsm3comb (literal),design,2,2
+qwen3.8-27b,module,Prob100_fsm3comb (literal),tb,0,2
+qwen3.8-27b,module,Prob114_bugs_case (literal),design,2,2
+qwen3.8-27b,module,Prob114_bugs_case (literal),tb,0,2
+qwen3.8-27b,module,Prob118_history_shift (behavioural),design,1,1
+qwen3.8-27b,module,Prob118_history_shift (behavioural),tb,0,1
+qwen3.8-27b,module,Prob119_fsm3 (behavioural),design,1,1
+qwen3.8-27b,module,Prob119_fsm3 (behavioural),tb,0,1
+qwen3.8-27b,module,Prob119_fsm3 (literal),design,1,1
+qwen3.8-27b,module,Prob119_fsm3 (literal),tb,0,1
+qwen3.8-27b,module,Prob120_fsm3s (literal),design,2,2
+qwen3.8-27b,module,Prob120_fsm3s (literal),tb,0,2
+qwen3.8-27b,module,Prob124_rule110 (behavioural),design,1,1
+qwen3.8-27b,module,Prob124_rule110 (behavioural),tb,0,1
+qwen3.8-27b,module,Prob124_rule110 (literal),design,1,1
+qwen3.8-27b,module,Prob124_rule110 (literal),tb,0,1
+qwen3.8-27b,module,Prob126_circuit6 (literal),design,2,2
+qwen3.8-27b,module,Prob126_circuit6 (literal),tb,0,2
+qwen3.8-27b,module,Prob128_fsm_ps2 (behavioural),design,2,2
+qwen3.8-27b,module,Prob128_fsm_ps2 (behavioural),tb,0,2
+qwen3.8-27b,module,Prob142_lemmings2 (behavioural),design,2,2
+qwen3.8-27b,module,Prob142_lemmings2 (behavioural),tb,0,2
+qwen3.8-27b,module,Prob152_lemmings3 (behavioural),design,2,2
+qwen3.8-27b,module,Prob152_lemmings3 (behavioural),tb,0,2
+qwen3.8-27b,module,Prob155_lemmings4 (behavioural),design,1,1
+qwen3.8-27b,module,Prob155_lemmings4 (behavioural),tb,0,1
+qwen3.8-27b,size,11-12,design,7,7
+qwen3.8-27b,size,11-12,tb,0,7
+qwen3.8-27b,size,6-8,design,20,22
+qwen3.8-27b,size,6-8,tb,2,22
+qwen3.8-27b,size,9-10,design,11,11
+qwen3.8-27b,size,9-10,tb,1,11

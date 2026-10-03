@@ -1,0 +1,10 @@
+code_4     surf_gemini        103/206 (50%)  reweighted 50%  design side 81/103  tb side 22/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+log_4      surf_gemini        82/206 (40%)  reweighted 39%  design side 30/103  tb side 52/103  ARI 2/4 CAS 0/4 CON 30/92 IDX 14/30 LOG 0/2 NEG 19/38 RST 0/2 SIG 17/34
+log_5      surf_gemini        103/206 (50%)  reweighted 50%  design side 36/103  tb side 67/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+spec_4     surf_gemini        117/206 (57%)  reweighted 55%  design side 78/103  tb side 39/103  ARI 2/4 CAS 2/4 CON 58/92 IDX 15/30 LOG 1/2 NEG 21/38 RST 1/2 SIG 17/34
+spec_6     surf_gemini        103/206 (50%)  reweighted 50%  design side 35/103  tb side 68/103  ARI 2/4 CAS 2/4 CON 46/92 IDX 15/30 LOG 1/2 NEG 19/38 RST 1/2 SIG 17/34
+code_4     surf_same          61/120 (51%)  reweighted 52%  design side 54/60  tb side 7/60  CAS 3/4 CON 37/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+log_4      surf_same          58/120 (48%)  reweighted 48%  design side 25/60  tb side 33/60  CAS 0/4 CON 36/74 IDX 2/2 LOG 2/2 NEG 2/4 SIG 16/34
+log_5      surf_same          61/120 (51%)  reweighted 50%  design side 37/60  tb side 24/60  CAS 2/4 CON 38/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
+spec_4     surf_same          89/120 (74%)  reweighted 68%  design side 29/60  tb side 60/60  CAS 3/4 CON 62/74 IDX 1/2 LOG 1/2 NEG 3/4 SIG 19/34
+spec_6     surf_same          61/120 (51%)  reweighted 50%  design side 32/60  tb side 29/60  CAS 2/4 CON 38/74 IDX 1/2 LOG 1/2 NEG 2/4 SIG 17/34
