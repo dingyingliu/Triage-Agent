@@ -1,7 +1,7 @@
-resent 56 calls with a 16,000-token limit, cost $1.36, still without a usable answer 18
-gemini-3.8-flash  invalid 6 -> 1 | design side 39 -> 40 of 40 | testbench side 1 -> 1 of 40 | overall 40 -> 41 of 80
-glm-5.3-flash     invalid 3 -> 1 | design side 39 -> 39 of 40 | testbench side 1 -> 1 of 40 | overall 40 -> 40 of 80
-glm-5.3           invalid 20 -> 10 | design side 39 -> 39 of 40 | testbench side 6 -> 7 of 40 | overall 45 -> 46 of 80
-mimo-v2.6-pro     invalid 10 -> 2 | design side 35 -> 36 of 40 | testbench side 7 -> 10 of 40 | overall 42 -> 46 of 80
-minimax-m3        invalid 11 -> 4 | design side 37 -> 40 of 40 | testbench side 1 -> 1 of 40 | overall 38 -> 41 of 80
-qwen3.8-27b       invalid 7 -> 1 | design side 38 -> 39 of 40 | testbench side 3 -> 3 of 40 | overall 41 -> 42 of 80
+resent 57 calls with a 16,000-token limit, cost $1.38, still without a usable answer 19
+gemini-3.8-flash  invalid 6 -> 1 | design side 39 -> 40 of 40 | testbench side 1 -> 1 of 40
+glm-5.3-flash     invalid 3 -> 1 | design side 39 -> 39 of 40 | testbench side 1 -> 1 of 40
+glm-5.3           invalid 20 -> 10 | design side 39 -> 39 of 40 | testbench side 6 -> 7 of 40
+mimo-v2.6-pro     invalid 10 -> 2 | design side 35 -> 36 of 40 | testbench side 7 -> 10 of 40
+minimax-m3        invalid 11 -> 4 | design side 37 -> 40 of 40 | testbench side 1 -> 1 of 40
+qwen3.8-27b       invalid 7 -> 1 | design side 38 -> 39 of 40 | testbench side 3 -> 3 of 40
