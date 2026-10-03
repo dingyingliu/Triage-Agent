@@ -700,3 +700,13 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 - No answer needed the loose scoring rule. Results by option order and by half are close for every model.
 - Caution, as pre-registered. The run changed the prompt, the reasoning level, the answer limit and the providers together, so the gain over MAGE's results cannot be credited to the prompt alone. The two side checks on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash were sent at 20.44 UTC (the same prompt at the lowest reasoning setting, and the prompt without the sentence that neither side is more likely).
 - Not yet done. Accuracy on the cases where log_4 is wrong, and the paired test between the two prompts.
+
+## 2026-10-03 21.12 UTC, the two side checks
+- Both side checks are complete, 240 calls each, no API errors (results/even_side_low_20261003_204336Z, $0.38, and results/even_side_nosent_20261003_204339Z, $1.20). Pairs right on the 35 main pairs.
+- GPT-6 Luna. MAGE's prompt at the lowest reasoning 5. Even-handed prompt at the lowest reasoning 18. Even-handed prompt at high reasoning 33. Without the sentence, at high reasoning 31.
+- DeepSeek V4 Pro. In the same order, 2, 21, 32, 31.
+- GLM 5.3 Flash. In the same order, 1, 25, 32, 24 (6 answers cut off at the token limit in the last one).
+- Reading. With the reasoning level held at the lowest, the prompt alone takes the three models from 1 to 5 pairs right to 18 to 25. Raising the reasoning to high adds the rest, to 32 or 33. So both matter, and the prompt is the larger step for these three models. At the lowest reasoning the lean is no longer one-sided (design twice 5 to 9 pairs, testbench twice 4 to 6), so the models are judging both sides and often getting it wrong, which fits Sara's reading that the task is hard once both sides are open.
+- The sentence "Neither possibility is more likely than the other" changes little for GPT-6 Luna and DeepSeek V4 Pro (2 and 1 pairs). For GLM 5.3 Flash the drop of 8 pairs is mostly cut-off answers (6 pairs with an unusable answer against 2).
+- Caution. The MAGE runs used mixed providers and a 6,000-token limit, and the side check used the pinned providers and 64,000, so the comparison at the lowest reasoning still differs in those two things besides the prompt.
+- Key usage about $93.80 of $150.
