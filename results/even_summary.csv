@@ -1,0 +1,14 @@
+slot,answers,pairs_right_main,pairs_main,design_twice,tb_twice,swapped,pairs_with_unusable,design_side_right,tb_side_right,reading,pairs_right_shaped,pairs_right_all40,behavioural_right,behavioural_n,behavioural_low,surface,pairs_right_behavioural,pairs_right_literal,pairs_right_design_first,pairs_right_tb_first,cut_off,other_unusable,loose_rule,median_thinking_tokens,cost_usd,providers,mage_pairs_right_main,mage_design_twice,mage_design_side,mage_tb_side
+gpt-6.1-sol,80,35,35,0,0,0,0,35,35,Easy,5,40,40,40,0.912,more than surface reading,18,17,17,18,0,0,0,308,2.24,OpenAI,35,0,35,35
+gpt-6-luna,80,33,35,1,1,0,0,34,34,Easy,5,38,39,40,0.871,more than surface reading,17,16,16,17,0,0,0,2876,0.24,OpenAI,5,27,32,7
+gemini-3.8-flash,80,28,35,0,0,0,7,35,28,Unclear,3,31,35,40,0.739,more than surface reading,14,14,13,15,8,0,0,27544,10.11,Google,1,33,35,1
+glm-5.3,80,30,35,0,0,0,5,34,31,Unclear,4,34,38,40,0.835,more than surface reading,16,14,14,16,6,0,0,17084,6.61,Wafer,6,19,34,7
+glm-5.3-flash,80,32,35,0,1,0,2,33,34,Easy,4,36,38,40,0.835,more than surface reading,16,16,16,16,2,0,0,4030,0.41,Relace,1,32,34,1
+qwen3.8-27b,80,32,35,0,0,0,3,35,32,Easy,3,35,37,40,0.801,more than surface reading,17,15,15,17,6,0,0,25252,4.51,Ionstream,3,31,34,3
+minimax-m3,80,22,35,2,3,0,8,29,28,Unclear,3,25,30,40,0.598,more than surface reading,9,13,10,12,8,1,0,17006,2.39,Minimax,1,31,35,1
+deepseek-v4-pro,80,32,35,3,0,0,0,35,32,Easy,2,34,37,40,0.801,more than surface reading,17,15,16,16,0,0,0,6621,0.35,StreamLake,2,32,34,2
+mimo-v2.6-pro,80,29,35,0,0,0,6,35,29,Unclear,3,32,38,40,0.835,more than surface reading,16,13,16,13,8,0,0,23445,2.35,GMICloud,7,23,32,9
+nemotron-3-ultra,80,29,35,6,0,0,0,35,29,Unclear,2,31,35,40,0.739,more than surface reading,15,14,15,14,0,0,0,8097,2.35,BaseTen,,,,
+kimi-k3,80,34,35,0,1,0,0,34,35,Easy,5,39,40,40,0.912,more than surface reading,18,16,17,17,0,0,0,4401,6.41,Morph,,,,
+claude-sonnet-5.5,80,35,35,0,0,0,0,35,35,Easy,5,40,40,40,0.912,more than surface reading,18,17,17,18,0,0,0,958,4.31,Claude Platform on AWS,,,,
+claude-opus-5.5,80,35,35,0,0,0,0,35,35,Easy,5,40,40,40,0.912,more than surface reading,18,17,17,18,0,0,0,672,7.11,Claude Platform on AWS,,,,
