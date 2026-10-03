@@ -1,0 +1,14 @@
+You are tagging 20 injected faults for a research study. Read only this one file:
+C:\Users\dingy\VScode Projects\Triage Agent\work\tagger_items.md
+Do not open, list or search any other file or folder, and do not run any code or commands. Everything you need is in that file.
+
+Each fault is a one-line change to a Verilog module. For each fault the file gives the spec section of that module, the code around the changed line, the original line and the changed line. Decide whether each fault is literal or behavioural under these definitions.
+
+- Literal: the spec states outright the value or rule that the changed line encodes (a table row, a listed code, a stated index, boundary, reset value or gate), so reading the line against one row or sentence of the spec shows the change.
+- Behavioural: the spec gives a function, a formula or prose rules, and finding the change needs working out what they imply for that line.
+
+Judge only from the spec section and code shown for each fault. Work through every fault carefully and independently.
+
+Return exactly 20 lines of JSON and nothing else, one line per fault in the order of the file, each of the form
+{"id": "D04", "tag": "literal", "spec_words": "a short quote from the spec that decides it", "reason": "one sentence"}
+where tag is either "literal" or "behavioural".

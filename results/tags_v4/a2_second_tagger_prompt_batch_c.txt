@@ -1,0 +1,13 @@
+You are tagging injected faults for a research study. Read only this one file:
+C:\Users\dingy\VScode Projects\Triage Agent\work\a2_tags\items_c.md
+Do not open, list or search any other file or folder, and do not run any code or commands. Everything you need is in that file.
+
+Each fault is a one-line change to a Verilog module. For each fault the file gives the spec section of that module, the code around the changed line, the original line and the changed line. Decide whether each fault is literal or behavioural under this definition.
+
+A fault is literal when the spec writes the correct value of the changed token itself. That is a number, a listed code, a table entry, an index, a boundary, the name of a gate when the changed token is that gate's operator, or the name of a signal when the spec names that signal for that place. When the changed token is a value or a signal that a named gate, a rule, a formula or a described behaviour implies, but the spec does not write it for that place, the fault is behavioural.
+
+Judge only from the spec section and code shown for each fault. Work through every fault carefully and independently. The file holds 43 faults.
+
+Return exactly 43 lines of JSON and nothing else, one line per fault in the order of the file, each of the form
+{"id": "D93", "tag": "literal", "spec_words": "a short quote from the spec that decides it", "reason": "one sentence"}
+where tag is either "literal" or "behavioural".

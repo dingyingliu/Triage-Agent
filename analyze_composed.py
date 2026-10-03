@@ -67,7 +67,7 @@ for f in sorted(f for d in runs for f in glob.glob(f"{d}/*.jsonl")):
             elif r["prediction"] is None and not r["content"].strip():
                 r["invalid_reason"] = "empty or refusal"
         c = idx[r["case_id"]]
-        r.update(side=c["side"], kind=c["kind"], op=c["operator"], half=c["half"], module=c["problem"], size=size_bin(c["n_modules"]),
+        r.update(side=c["side"], kind=c["kind"], op=c["operator"], half=c["half"], module=f'{c["problem"]} ({c["half"]})', size=size_bin(c["n_modules"]),
                  behavioural="" if c["half"] != "behavioural" else "wrong signal" if c["operator"] == "SIG" else "other kinds")
         r["correct"] = r["prediction"] is not None and r["prediction"] == (r["side"] == "tb")
     D, T = [r for r in R if r["side"] == "design"], [r for r in R if r["side"] == "tb"]

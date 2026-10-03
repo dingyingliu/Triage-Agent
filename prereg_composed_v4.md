@@ -120,7 +120,13 @@ Caveats stated in advance. The build uses the version 3 rules, so their 50% on t
 says nothing. Only the new hunt measures what is left. The mix of 20 and 20 is designed. The two halves also differ
 in fault kind, the literal half being mostly changed constants and the behavioural half mostly wrong signals, so a
 difference between the halves can come from the fault kind as much as from literal against behavioural, and 40 pairs
-cannot separate the two (Cowork R16.2). With 40 pairs one answer
+cannot separate the two (Cowork R16.2). The halves will also hold mostly different modules, because behavioural
+faults are taken first, two per module, so a module with two behavioural faults has no place left for a literal one.
+A difference between the halves can then come from the modules too. The rule is not changed for this, since it was
+fixed before tagging, and the results by module show which half each module's faults are in (Cowork R18.1, added
+3 October 10.15 UTC, before the selection was run). Both taggers are the same model, claude-opus-5-5, so their
+agreement shows that one model reads the definition the same way twice, not that other readers would agree (Cowork
+R18.2). With 40 pairs one answer
 moves a side by 2.5 points, and a side of one half by 5. The tags come from two taggers made by the maker of the
 module rewriter. The Gemini-pool set may hold a different mix of fault kinds than the real set, which is why scores
 are also reweighted and given per operator. Each module's spec is a verbatim VerilogEval prompt that models may know.
