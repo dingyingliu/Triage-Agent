@@ -251,3 +251,9 @@ Side checks after the main run, on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash
 each model's lowest reasoning setting (as in the MAGE runs), and the prompt without the sentence "Neither possibility
 is more likely than the other.". Not done, a rerun of MAGE's prompt as a baseline, a Kimi K3 baseline under MAGE's
 prompt, a separate group for Claude and Grok, held-out pairs.
+
+Added 3 October 2026, 19.16 UTC, after the smoke test (results/even_smoke_20261003_185601Z) and before the main send.
+The answer limit is raised from 32,000 to 64,000 tokens for every model, since 7 of the 60 smoke answers stopped at
+32,000 (GLM 5.3 2, MiMo V2.6 Pro 2, Qwen 3.8 27B 2, MiniMax M3 1) and both Gemini models came within about 1,000
+tokens of it. The scoring rule is unchanged, all 53 usable smoke answers fit the strict rule. The smoke answers are
+not reused. The main run sends D02 and D03 again under the final setup.

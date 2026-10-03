@@ -126,10 +126,10 @@ def main():
     if a.dry:
         return
     load_dotenv(".env")
-    client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url=CFG["base_url"], timeout=1500)
+    client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url=CFG["base_url"], timeout=3000)
     os.makedirs(out, exist_ok=True)
     files = {s: open(f"{out}/{s}.jsonl", "a", encoding="utf-8") for s in slots}
-    lock, spent, sem = threading.Lock(), [0.0], {s: threading.Semaphore(8) for s in slots}
+    lock, spent, sem = threading.Lock(), [0.0], {s: threading.Semaphore(12) for s in slots}
 
     def call(slot, case_id):
         high, lowest, tag = MODELS[slot]
@@ -195,7 +195,7 @@ def main():
                 files[rec["slot"]].write(json.dumps(rec) + "\n")
                 files[rec["slot"]].flush()
 
-    with ThreadPoolExecutor(24) as ex:
+    with ThreadPoolExecutor(120) as ex:
         list(ex.map(safe, jobs))
     print(f"{out}: spent ${spent[0]:.2f}" + (" STOPPED AT BUDGET" if spent[0] >= a.budget else ""))
 

@@ -665,3 +665,12 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 - R31.4, the comparison with MAGE's results is read as prompt and reasoning together. The side check at the lowest reasoning level on GPT-6 Luna, DeepSeek V4 Pro and GLM 5.3 Flash is kept even if money runs short.
 - R31.5, if a pinned provider keeps failing, all of that model's cases move to one other provider, and the move is recorded.
 - Still waiting for Sara's go and the raised key limit. Nothing sent.
+
+## 2026-10-03 19.16 UTC, smoke test of the even-handed prompt, main run sent
+- Sara decided, 3 Oct (UTC). The key limit is raised and the run can go ("i raised it already, you can go").
+- The pre-registration addition and run_even.py were committed before any call (18.55 UTC).
+- Smoke test, pairs D02 and D03, 15 models, 60 calls, no API errors, cost $4.00 (results/even_smoke_20261003_185601Z). The three checks of R31.2. Every pinned provider answered (StreamLake, Wafer, Relace, Ionstream, Minimax, GMICloud, BaseTen, Morph, Claude Platform on AWS). Every model shows reasoning tokens, from a few hundred per case (GPT-6.1 Sol, Claude Opus 5.5) to tens of thousands (Gemini, Grok 4.7, DeepSeek V4 Pro). Claude is not blocked by the tagged file blocks. 7 answers stopped at the 32,000-token limit, GLM 5.3 2, MiMo V2.6 Pro 2, Qwen 3.8 27B 2, MiniMax M3 1, and both Gemini models came close to it.
+- Smoke answers, 49 of 60 right, 7 cut off, 4 wrong. All 53 usable answers fit the strict scoring rule, so the rule stays as written. These answers are not reused.
+- Change before the main send, as R31.2 asks. The answer limit goes to 64,000 tokens for every model. Written into prereg_composed_v4.md.
+- Firm estimate for the main run. The smoke cost times 20 is $80. With the higher limit, about $85 to $95. By model from the smoke test, Gemini 3.1 Pro about $20, Grok 4.7 about $15, Gemini 3.8 Flash about $8, GLM 5.3, Kimi K3 and Claude Opus 5.5 about $6 each, Claude Sonnet 5.5 and Qwen 3.8 27B about $4 each, the rest $3 or less each. Budget stop set at $110. This is inside the $75 to $110 range given to Sara before her go.
+- Dry run, 1,200 calls, 15 models, 40 pairs, prompt even_v1, reasoning as pre-registered, limit 64,000. Main run sent at about 19.17 UTC. Some calls take 10 to 15 minutes each, so the run is expected to take one to two hours.
