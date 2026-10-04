@@ -352,6 +352,7 @@ def main():
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--seed", type=int, default=SEED, help="another seed builds a separate set, e.g. the hunter-only set")
     ap.add_argument("--n-designs", type=int, default=N_DESIGNS)
+    ap.add_argument("--repeat", type=int, default=1, help="let a module appear up to this many times in one design (huge designs)")
     ap.add_argument("--sizes", default=None, help="module counts to cycle through, e.g. 24,32,40,48 (bigger designs)")
     a = ap.parse_args()
     if a.sizes:
@@ -391,6 +392,7 @@ def main():
         else:
             stats["alone_all_outputs_stuck"] += 1
     stats["pool"] = len(pool)
+    pool = pool * a.repeat
     print("pool", len(pool), dict(stats))
 
     # 2. designs: try seeds until the clean design passes, every output and used wire changes, no TIMEOUT
