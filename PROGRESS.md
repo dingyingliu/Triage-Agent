@@ -780,3 +780,8 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 - R33.3, for the one-model test send both cases of the pair, record input tokens, completion tokens and the finish reason, use a model that was perfect on version 4 (GPT-6.1 Sol or Claude Opus 5.5), and read whether the explanation names the faulty block. Taken up.
 - R33.4, choose a fault far upstream and record its distance, so a bigger design also means a longer trace. Taken up.
 - No new build is started. The huge build needs the changes above and Sara has not yet decided whether to go on with huge designs. The review watcher is restarted for Review 34.
+
+## 2026-10-04 06.47 UTC, Sara's questions on the simulation limit and other tools
+- Sara asked, 4 Oct (UTC). Why is the simulation limit so small, and why not use another tool, for example an open-source one such as OpenROAD, since there are many. Claude Code is looking into it now (what the 30 seconds is, how long the simulations really take, what is installed, and which open-source tools could replace or speed up the simulation step).
+- Sara decided, 4 Oct (UTC). Cowork looks at the work about every half hour, so Claude Code writes into PROGRESS.md continuously while working, not only at milestones.
+- Note. Ultracode was switched off after the two sets of checking agents were started. They keep running. No new workflow is started without Sara asking.
