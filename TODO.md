@@ -7,6 +7,17 @@ Sara decided on 4 October 2026 (UTC) that there is one current goal, and that ev
 - Make one design bigger than 220 modules. Attempt all ways until that succeeds. Progress is logged in PROGRESS.md.
 - **Done on 4 October 2026, 07.52 UTC.** A clean design of 440 modules is in designs_huge_440/ (14,335 lines, 536 inputs, 13 outputs, longest chain 254 blocks), built by compose_huge.py and verified by a second simulation. It has no fault yet. The list below is now open for Sara to choose from.
 
+## Done since, at Sara's instruction (4 October 2026)
+
+- **The pair on a huge design, and the boundary probe.** The first pair (cases_huge_440, 440 blocks, identical copies with harmless edits) was built and checked but not sent, after Cowork showed that comparing copies gives the side away (R37.1). Sara chose way (b). A design of 265 blocks with differently written copies (designs_huge_b), one behavioural fault 8 blocks upstream (cases_huge_b), all checks and two label checks passed. Four calls, 2.52 USD. GPT-6.1 Sol right on both cases. Claude Sonnet 5.5 right on the design side and wrong on the testbench side, where it blamed a correct block. Details in PROGRESS.md, 4 October, 10.2x UTC.
+
+## Follow-ups from the probe, for Sara to choose from
+
+- **More pairs of this kind.** One pair is a probe. Five more behavioural candidates on this design passed the twin check (b115s5, b115s11, b1s9 at distance 8, and others nearer). Each new pair needs the unknown-value check and two label checks, and costs about 2.5 USD for the same two models.
+- **Repeat the testbench-side case** on Claude Sonnet 5.5 to see whether the false alarm on block119 repeats, and on GPT-6.1 Sol to see whether its right answer holds.
+- **A bigger design of this kind** needs more implementations per module that really differ. 126 of 395 were dropped as too alike.
+- **Other models with a window of about a million tokens** on the same pair.
+
 ## Waiting, to revisit after the big design exists
 
 1. **The pair on the huge design (in progress since 4 October, about 08.00 UTC, at Sara's instruction).** One fault, far upstream (Cowork R33.4, R34.2), with the copies made different so the faulty copy does not stand out (R33.1) and with the unknown-value check (R33.2). Then two label checks.
