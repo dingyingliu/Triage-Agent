@@ -1,0 +1,10149 @@
+[
+ {
+  "design": "D01",
+  "modules": [
+   "Prob092_gatesv100",
+   "Prob044_vectorgates",
+   "Prob155_lemmings4",
+   "Prob056_ece241_2013_q7",
+   "Prob103_circuit2",
+   "Prob055_conditional",
+   "Prob050_kmap1",
+   "Prob050_kmap1",
+   "Prob092_gatesv100",
+   "Prob142_lemmings2",
+   "Prob126_circuit6",
+   "Prob023_vector100r",
+   "Prob057_kmap2",
+   "Prob055_conditional",
+   "Prob100_fsm3comb",
+   "Prob052_gates100",
+   "Prob142_lemmings2",
+   "Prob124_rule110",
+   "Prob100_fsm3comb",
+   "Prob120_fsm3s",
+   "Prob047_dff8ar",
+   "Prob047_dff8ar",
+   "Prob006_vectorr",
+   "Prob069_truthtable1",
+   "Prob087_gates",
+   "Prob077_wire_decl",
+   "Prob142_lemmings2",
+   "Prob072_thermostat",
+   "Prob152_lemmings3",
+   "Prob069_truthtable1",
+   "Prob021_mux256to1v",
+   "Prob118_history_shift",
+   "Prob071_always_casez",
+   "Prob030_popcount255",
+   "Prob147_circuit10",
+   "Prob087_gates",
+   "Prob113_2012_q1g",
+   "Prob120_fsm3s",
+   "Prob069_truthtable1",
+   "Prob113_2012_q1g",
+   "Prob004_vector2",
+   "Prob147_circuit10",
+   "Prob023_vector100r",
+   "Prob081_7458",
+   "Prob009_popcount3",
+   "Prob112_always_case2",
+   "Prob118_history_shift",
+   "Prob009_popcount3",
+   "Prob092_gatesv100",
+   "Prob006_vectorr",
+   "Prob052_gates100",
+   "Prob113_2012_q1g",
+   "Prob072_thermostat",
+   "Prob010_mt2015_q4a",
+   "Prob023_vector100r",
+   "Prob077_wire_decl",
+   "Prob044_vectorgates",
+   "Prob113_2012_q1g",
+   "Prob152_lemmings3",
+   "Prob052_gates100",
+   "Prob044_vectorgates",
+   "Prob052_gates100",
+   "Prob004_vector2",
+   "Prob074_ece241_2014_q4",
+   "Prob010_mt2015_q4a",
+   "Prob155_lemmings4",
+   "Prob152_lemmings3",
+   "Prob058_alwaysblock2",
+   "Prob108_rule90",
+   "Prob076_always_case",
+   "Prob029_m2014_q4g",
+   "Prob026_alwaysblock1",
+   "Prob081_7458",
+   "Prob010_mt2015_q4a",
+   "Prob113_2012_q1g",
+   "Prob057_kmap2",
+   "Prob047_dff8ar",
+   "Prob102_circuit3",
+   "Prob055_conditional",
+   "Prob128_fsm_ps2",
+   "Prob050_kmap1",
+   "Prob020_mt2015_eq2",
+   "Prob023_vector100r",
+   "Prob052_gates100",
+   "Prob155_lemmings4",
+   "Prob056_ece241_2013_q7",
+   "Prob100_fsm3comb",
+   "Prob122_kmap4",
+   "Prob100_fsm3comb",
+   "Prob029_m2014_q4g",
+   "Prob057_kmap2",
+   "Prob118_history_shift",
+   "Prob056_ece241_2013_q7",
+   "Prob020_mt2015_eq2",
+   "Prob119_fsm3",
+   "Prob072_thermostat",
+   "Prob046_dff8p",
+   "Prob092_gatesv100",
+   "Prob102_circuit3",
+   "Prob119_fsm3",
+   "Prob071_always_casez",
+   "Prob021_mux256to1v",
+   "Prob033_ece241_2014_q1c",
+   "Prob044_vectorgates",
+   "Prob114_bugs_case",
+   "Prob058_alwaysblock2",
+   "Prob021_mux256to1v",
+   "Prob041_dff8r",
+   "Prob072_thermostat",
+   "Prob055_conditional",
+   "Prob051_gates4",
+   "Prob043_vector5",
+   "Prob033_ece241_2014_q1c",
+   "Prob071_always_casez",
+   "Prob050_kmap1",
+   "Prob030_popcount255",
+   "Prob074_ece241_2014_q4",
+   "Prob102_circuit3",
+   "Prob038_count15",
+   "Prob152_lemmings3",
+   "Prob119_fsm3",
+   "Prob152_lemmings3",
+   "Prob119_fsm3",
+   "Prob127_lemmings1",
+   "Prob097_mux9to1v",
+   "Prob081_7458",
+   "Prob102_circuit3",
+   "Prob056_ece241_2013_q7",
+   "Prob076_always_case",
+   "Prob112_always_case2",
+   "Prob021_mux256to1v",
+   "Prob052_gates100",
+   "Prob103_circuit2",
+   "Prob021_mux256to1v",
+   "Prob147_circuit10",
+   "Prob038_count15",
+   "Prob069_truthtable1",
+   "Prob113_2012_q1g",
+   "Prob046_dff8p",
+   "Prob058_alwaysblock2",
+   "Prob100_fsm3comb",
+   "Prob042_vector4",
+   "Prob006_vectorr",
+   "Prob152_lemmings3",
+   "Prob077_wire_decl",
+   "Prob038_count15",
+   "Prob124_rule110",
+   "Prob114_bugs_case",
+   "Prob029_m2014_q4g",
+   "Prob100_fsm3comb",
+   "Prob009_popcount3",
+   "Prob006_vectorr",
+   "Prob021_mux256to1v",
+   "Prob020_mt2015_eq2",
+   "Prob142_lemmings2",
+   "Prob081_7458",
+   "Prob127_lemmings1",
+   "Prob030_popcount255",
+   "Prob056_ece241_2013_q7",
+   "Prob026_alwaysblock1",
+   "Prob020_mt2015_eq2",
+   "Prob057_kmap2",
+   "Prob142_lemmings2",
+   "Prob128_fsm_ps2",
+   "Prob027_fadd",
+   "Prob038_count15",
+   "Prob041_dff8r",
+   "Prob081_7458",
+   "Prob087_gates",
+   "Prob010_mt2015_q4a",
+   "Prob074_ece241_2014_q4",
+   "Prob041_dff8r",
+   "Prob027_fadd",
+   "Prob056_ece241_2013_q7",
+   "Prob046_dff8p",
+   "Prob092_gatesv100",
+   "Prob072_thermostat",
+   "Prob009_popcount3",
+   "Prob081_7458",
+   "Prob004_vector2",
+   "Prob074_ece241_2014_q4",
+   "Prob126_circuit6",
+   "Prob122_kmap4",
+   "Prob047_dff8ar",
+   "Prob103_circuit2",
+   "Prob102_circuit3",
+   "Prob124_rule110",
+   "Prob051_gates4",
+   "Prob127_lemmings1",
+   "Prob058_alwaysblock2",
+   "Prob092_gatesv100",
+   "Prob120_fsm3s",
+   "Prob155_lemmings4",
+   "Prob147_circuit10",
+   "Prob077_wire_decl",
+   "Prob056_ece241_2013_q7",
+   "Prob027_fadd",
+   "Prob010_mt2015_q4a",
+   "Prob127_lemmings1",
+   "Prob058_alwaysblock2",
+   "Prob103_circuit2",
+   "Prob033_ece241_2014_q1c",
+   "Prob077_wire_decl",
+   "Prob056_ece241_2013_q7",
+   "Prob127_lemmings1",
+   "Prob108_rule90",
+   "Prob113_2012_q1g",
+   "Prob081_7458",
+   "Prob097_mux9to1v",
+   "Prob113_2012_q1g",
+   "Prob042_vector4",
+   "Prob006_vectorr",
+   "Prob097_mux9to1v",
+   "Prob051_gates4",
+   "Prob120_fsm3s",
+   "Prob124_rule110",
+   "Prob155_lemmings4",
+   "Prob058_alwaysblock2",
+   "Prob152_lemmings3",
+   "Prob004_vector2",
+   "Prob006_vectorr",
+   "Prob057_kmap2",
+   "Prob006_vectorr",
+   "Prob114_bugs_case",
+   "Prob102_circuit3",
+   "Prob043_vector5",
+   "Prob020_mt2015_eq2",
+   "Prob026_alwaysblock1",
+   "Prob103_circuit2",
+   "Prob087_gates",
+   "Prob120_fsm3s",
+   "Prob097_mux9to1v",
+   "Prob072_thermostat",
+   "Prob044_vectorgates",
+   "Prob038_count15",
+   "Prob051_gates4",
+   "Prob114_bugs_case",
+   "Prob069_truthtable1",
+   "Prob118_history_shift",
+   "Prob147_circuit10",
+   "Prob004_vector2",
+   "Prob127_lemmings1",
+   "Prob128_fsm_ps2",
+   "Prob097_mux9to1v",
+   "Prob033_ece241_2014_q1c",
+   "Prob023_vector100r",
+   "Prob010_mt2015_q4a",
+   "Prob126_circuit6",
+   "Prob124_rule110",
+   "Prob074_ece241_2014_q4",
+   "Prob120_fsm3s",
+   "Prob047_dff8ar",
+   "Prob050_kmap1",
+   "Prob071_always_casez",
+   "Prob029_m2014_q4g",
+   "Prob010_mt2015_q4a",
+   "Prob126_circuit6",
+   "Prob058_alwaysblock2",
+   "Prob046_dff8p",
+   "Prob142_lemmings2",
+   "Prob087_gates",
+   "Prob102_circuit3",
+   "Prob112_always_case2",
+   "Prob041_dff8r",
+   "Prob147_circuit10",
+   "Prob004_vector2",
+   "Prob119_fsm3",
+   "Prob077_wire_decl",
+   "Prob044_vectorgates",
+   "Prob127_lemmings1",
+   "Prob076_always_case",
+   "Prob103_circuit2",
+   "Prob122_kmap4",
+   "Prob122_kmap4",
+   "Prob152_lemmings3",
+   "Prob114_bugs_case",
+   "Prob108_rule90",
+   "Prob023_vector100r",
+   "Prob047_dff8ar",
+   "Prob057_kmap2",
+   "Prob046_dff8p",
+   "Prob074_ece241_2014_q4",
+   "Prob042_vector4",
+   "Prob124_rule110",
+   "Prob108_rule90",
+   "Prob122_kmap4",
+   "Prob030_popcount255",
+   "Prob030_popcount255",
+   "Prob038_count15",
+   "Prob042_vector4",
+   "Prob042_vector4",
+   "Prob069_truthtable1",
+   "Prob027_fadd",
+   "Prob128_fsm_ps2",
+   "Prob077_wire_decl",
+   "Prob142_lemmings2",
+   "Prob051_gates4",
+   "Prob128_fsm_ps2",
+   "Prob087_gates",
+   "Prob006_vectorr",
+   "Prob108_rule90",
+   "Prob027_fadd",
+   "Prob087_gates",
+   "Prob029_m2014_q4g",
+   "Prob119_fsm3",
+   "Prob033_ece241_2014_q1c",
+   "Prob074_ece241_2014_q4",
+   "Prob004_vector2",
+   "Prob043_vector5",
+   "Prob119_fsm3",
+   "Prob072_thermostat",
+   "Prob076_always_case",
+   "Prob119_fsm3",
+   "Prob074_ece241_2014_q4",
+   "Prob038_count15",
+   "Prob004_vector2",
+   "Prob102_circuit3",
+   "Prob043_vector5",
+   "Prob124_rule110",
+   "Prob103_circuit2",
+   "Prob128_fsm_ps2",
+   "Prob112_always_case2",
+   "Prob026_alwaysblock1",
+   "Prob124_rule110",
+   "Prob057_kmap2",
+   "Prob108_rule90",
+   "Prob076_always_case",
+   "Prob010_mt2015_q4a",
+   "Prob050_kmap1",
+   "Prob081_7458",
+   "Prob041_dff8r",
+   "Prob126_circuit6",
+   "Prob021_mux256to1v",
+   "Prob142_lemmings2",
+   "Prob120_fsm3s",
+   "Prob128_fsm_ps2",
+   "Prob051_gates4",
+   "Prob118_history_shift",
+   "Prob108_rule90",
+   "Prob042_vector4",
+   "Prob076_always_case",
+   "Prob055_conditional",
+   "Prob069_truthtable1",
+   "Prob155_lemmings4",
+   "Prob047_dff8ar",
+   "Prob033_ece241_2014_q1c",
+   "Prob046_dff8p",
+   "Prob021_mux256to1v",
+   "Prob042_vector4",
+   "Prob103_circuit2",
+   "Prob114_bugs_case",
+   "Prob120_fsm3s",
+   "Prob076_always_case",
+   "Prob009_popcount3",
+   "Prob042_vector4",
+   "Prob043_vector5",
+   "Prob057_kmap2",
+   "Prob092_gatesv100",
+   "Prob128_fsm_ps2",
+   "Prob029_m2014_q4g",
+   "Prob114_bugs_case",
+   "Prob027_fadd",
+   "Prob112_always_case2",
+   "Prob100_fsm3comb",
+   "Prob127_lemmings1",
+   "Prob126_circuit6",
+   "Prob076_always_case",
+   "Prob055_conditional",
+   "Prob147_circuit10",
+   "Prob108_rule90",
+   "Prob097_mux9to1v",
+   "Prob023_vector100r",
+   "Prob087_gates",
+   "Prob026_alwaysblock1",
+   "Prob046_dff8p",
+   "Prob112_always_case2",
+   "Prob044_vectorgates",
+   "Prob126_circuit6",
+   "Prob055_conditional",
+   "Prob041_dff8r",
+   "Prob114_bugs_case",
+   "Prob047_dff8ar",
+   "Prob126_circuit6",
+   "Prob033_ece241_2014_q1c",
+   "Prob026_alwaysblock1",
+   "Prob051_gates4",
+   "Prob072_thermostat",
+   "Prob027_fadd",
+   "Prob055_conditional",
+   "Prob112_always_case2",
+   "Prob023_vector100r",
+   "Prob118_history_shift",
+   "Prob041_dff8r",
+   "Prob122_kmap4",
+   "Prob027_fadd",
+   "Prob041_dff8r",
+   "Prob118_history_shift",
+   "Prob071_always_casez",
+   "Prob051_gates4",
+   "Prob009_popcount3",
+   "Prob100_fsm3comb",
+   "Prob030_popcount255",
+   "Prob009_popcount3",
+   "Prob092_gatesv100",
+   "Prob030_popcount255",
+   "Prob020_mt2015_eq2",
+   "Prob044_vectorgates",
+   "Prob155_lemmings4",
+   "Prob112_always_case2",
+   "Prob026_alwaysblock1",
+   "Prob020_mt2015_eq2",
+   "Prob043_vector5",
+   "Prob122_kmap4",
+   "Prob046_dff8p",
+   "Prob155_lemmings4",
+   "Prob050_kmap1",
+   "Prob043_vector5",
+   "Prob071_always_casez",
+   "Prob122_kmap4",
+   "Prob052_gates100",
+   "Prob118_history_shift",
+   "Prob058_alwaysblock2",
+   "Prob097_mux9to1v",
+   "Prob020_mt2015_eq2",
+   "Prob029_m2014_q4g",
+   "Prob052_gates100",
+   "Prob009_popcount3",
+   "Prob050_kmap1",
+   "Prob026_alwaysblock1",
+   "Prob030_popcount255",
+   "Prob038_count15",
+   "Prob077_wire_decl",
+   "Prob071_always_casez",
+   "Prob029_m2014_q4g",
+   "Prob033_ece241_2014_q1c",
+   "Prob147_circuit10",
+   "Prob071_always_casez",
+   "Prob043_vector5",
+   "Prob097_mux9to1v",
+   "Prob069_truthtable1"
+  ],
+  "blocks": [
+   {
+    "name": "block1",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "block1_in",
+     "out_both": "block1_out_both",
+     "out_any": "block1_out_any",
+     "out_different": "block1_out_different"
+    }
+   },
+   {
+    "name": "block2",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block2_a",
+     "b": "block1_out_any[2:0]",
+     "out_or_bitwise": "block2_out_or_bitwise",
+     "out_or_logical": "block2_out_or_logical",
+     "out_not": "block2_out_not"
+    }
+   },
+   {
+    "name": "block3",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block1_out_different[0]",
+     "bump_right": "block2_out_not[0]",
+     "ground": "block2_out_or_logical",
+     "dig": "block3_dig",
+     "walk_left": "block3_walk_left",
+     "walk_right": "block3_walk_right",
+     "aaah": "block3_aaah",
+     "digging": "block3_digging"
+    }
+   },
+   {
+    "name": "block4",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block4_j",
+     "k": "block3_walk_right",
+     "Q": "block4_Q"
+    }
+   },
+   {
+    "name": "block5",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block3_walk_left",
+     "b": "block3_digging",
+     "c": "block4_Q",
+     "d": "block2_out_or_bitwise[0]",
+     "q": "block5_q"
+    }
+   },
+   {
+    "name": "block6",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block1_out_both[7:0]",
+     "b": "block6_b",
+     "c": "{block6_c_hi, block5_q}",
+     "d": "{block6_d_hi, block3_aaah}",
+     "min": "block6_min"
+    }
+   },
+   {
+    "name": "block7",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block6_min[0]",
+     "b": "block3_walk_left",
+     "c": "block7_c",
+     "out": "block7_out"
+    }
+   },
+   {
+    "name": "block8",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block7_out",
+     "b": "block8_b",
+     "c": "block6_min[0]",
+     "out": "block8_out"
+    }
+   },
+   {
+    "name": "block9",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block9_in_hi, block8_out}",
+     "out_both": "block9_out_both",
+     "out_any": "block9_out_any",
+     "out_different": "block9_out_different"
+    }
+   },
+   {
+    "name": "block10",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block10_bump_left",
+     "bump_right": "block9_out_different[0]",
+     "ground": "block10_ground",
+     "walk_left": "block10_walk_left",
+     "walk_right": "block10_walk_right",
+     "aaah": "block10_aaah"
+    }
+   },
+   {
+    "name": "block11",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "block9_out_both[2:0]",
+     "q": "block11_q"
+    }
+   },
+   {
+    "name": "block12",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block12_in_hi, block10_walk_right}",
+     "out": "block12_out"
+    }
+   },
+   {
+    "name": "block13",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block13_a",
+     "b": "block13_b",
+     "c": "block11_q[0]",
+     "d": "block9_out_any[0]",
+     "out": "block13_out"
+    }
+   },
+   {
+    "name": "block14",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block14_a",
+     "b": "{block14_b_hi, block10_aaah}",
+     "c": "block14_c",
+     "d": "block14_d",
+     "min": "block14_min"
+    }
+   },
+   {
+    "name": "block15",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block15_in",
+     "state": "{block15_state_hi, block13_out}",
+     "next_state": "block15_next_state",
+     "out": "block15_out"
+    }
+   },
+   {
+    "name": "block16",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block16_in_hi, block15_next_state}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block16_out_xor"
+    }
+   },
+   {
+    "name": "block17",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block15_out",
+     "bump_right": "block14_min[0]",
+     "ground": "block12_out[0]",
+     "walk_left": "block17_walk_left",
+     "walk_right": "block17_walk_right",
+     "aaah": "block17_aaah"
+    }
+   },
+   {
+    "name": "block18",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block17_walk_right",
+     "data": "{block18_data_hi, block17_walk_left}",
+     "q": "block18_q"
+    }
+   },
+   {
+    "name": "block19",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block19_in",
+     "state": "{block19_state_hi, block17_aaah}",
+     "next_state": "block19_next_state",
+     "out": "block19_out"
+    }
+   },
+   {
+    "name": "block20",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block10_walk_left",
+     "out": "block20_out"
+    }
+   },
+   {
+    "name": "block21",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block21_d_hi, block16_out_xor}",
+     "q": "block21_q"
+    }
+   },
+   {
+    "name": "block22",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block22_d_hi, block20_out}",
+     "q": "block22_q"
+    }
+   },
+   {
+    "name": "block23",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block23_in_hi, block19_next_state}",
+     "out": "block23_out"
+    }
+   },
+   {
+    "name": "block24",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block19_out",
+     "x2": "block18_q[0]",
+     "x1": "block22_q[0]",
+     "f": "block24_f"
+    }
+   },
+   {
+    "name": "block25",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block25_a",
+     "b": "block23_out[0]",
+     "out_and": "block25_out_and",
+     "out_or": "block25_out_or",
+     "out_xor": "block25_out_xor",
+     "out_nand": "block25_out_nand",
+     "out_nor": "block25_out_nor",
+     "out_xnor": "block25_out_xnor",
+     "out_anotb": "block25_out_anotb"
+    }
+   },
+   {
+    "name": "block26",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block25_out_xor",
+     "b": "block25_out_or",
+     "c": "block26_c",
+     "d": "block25_out_and",
+     "out": "block26_out",
+     "out_n": "block26_out_n"
+    }
+   },
+   {
+    "name": "block27",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block24_f",
+     "bump_right": "block26_out_n",
+     "ground": "block27_ground",
+     "walk_left": "block27_walk_left",
+     "walk_right": "block27_walk_right",
+     "aaah": "block27_aaah"
+    }
+   },
+   {
+    "name": "block28",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block28_mode",
+     "too_cold": "block28_too_cold",
+     "too_hot": "block28_too_hot",
+     "fan_on": "block28_fan_on",
+     "heater": "block28_heater",
+     "aircon": "block28_aircon",
+     "fan": "block28_fan"
+    }
+   },
+   {
+    "name": "block29",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block26_out",
+     "bump_right": "block28_heater",
+     "ground": "block29_ground",
+     "dig": "block29_dig",
+     "walk_left": "block29_walk_left",
+     "walk_right": "block29_walk_right",
+     "aaah": "block29_aaah",
+     "digging": "block29_digging"
+    }
+   },
+   {
+    "name": "block30",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block28_fan",
+     "x2": "block28_aircon",
+     "x1": "block25_out_anotb",
+     "f": "block30_f"
+    }
+   },
+   {
+    "name": "block31",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "block31_in",
+     "sel": "{block31_sel_hi, block29_walk_left}",
+     "out": "block31_out"
+    }
+   },
+   {
+    "name": "block32",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block25_out_xnor",
+     "predict_taken": "block21_q[0]",
+     "train_mispredicted": "block32_train_mispredicted",
+     "train_taken": "block29_digging",
+     "train_history": "block32_train_history",
+     "predict_history": "block32_predict_history"
+    }
+   },
+   {
+    "name": "block33",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block33_in_hi, block29_walk_right}",
+     "pos": "block33_pos"
+    }
+   },
+   {
+    "name": "block34",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block34_in_hi, block33_pos}",
+     "out": "block34_out"
+    }
+   },
+   {
+    "name": "block35",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block35_a",
+     "b": "block29_aaah",
+     "q": "block35_q",
+     "state": "block35_state"
+    }
+   },
+   {
+    "name": "block36",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block27_aaah",
+     "b": "block32_predict_history[0]",
+     "out_and": "block36_out_and",
+     "out_or": "block36_out_or",
+     "out_xor": "block36_out_xor",
+     "out_nand": "block36_out_nand",
+     "out_nor": "block36_out_nor",
+     "out_xnor": "block36_out_xnor",
+     "out_anotb": "block36_out_anotb"
+    }
+   },
+   {
+    "name": "block37",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block37_x_hi, block36_out_or}",
+     "f": "block37_f"
+    }
+   },
+   {
+    "name": "block38",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block34_out[0]",
+     "out": "block38_out"
+    }
+   },
+   {
+    "name": "block39",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block39_x3",
+     "x2": "block36_out_nand",
+     "x1": "block35_q",
+     "f": "block39_f"
+    }
+   },
+   {
+    "name": "block40",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block40_x_hi, block36_out_nor}",
+     "f": "block40_f"
+    }
+   },
+   {
+    "name": "block41",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block41_in_hi, block40_f}",
+     "out": "block41_out"
+    }
+   },
+   {
+    "name": "block42",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block42_a",
+     "b": "block39_f",
+     "q": "block42_q",
+     "state": "block42_state"
+    }
+   },
+   {
+    "name": "block43",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block43_in_hi, block36_out_xnor}",
+     "out": "block43_out"
+    }
+   },
+   {
+    "name": "block44",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block44_p1a",
+     "p1b": "block44_p1b",
+     "p1c": "block44_p1c",
+     "p1d": "block42_q",
+     "p1e": "block44_p1e",
+     "p1f": "block36_out_and",
+     "p2a": "block38_out",
+     "p2b": "block44_p2b",
+     "p2c": "block36_out_anotb",
+     "p2d": "block44_p2d",
+     "p1y": "block44_p1y",
+     "p2y": "block44_p2y"
+    }
+   },
+   {
+    "name": "block45",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block45_in_hi, block44_p2y}",
+     "out": "block45_out"
+    }
+   },
+   {
+    "name": "block46",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block46_in_hi, block44_p1y}",
+     "pos": "block46_pos"
+    }
+   },
+   {
+    "name": "block47",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block47_predict_valid",
+     "predict_taken": "block46_pos[0]",
+     "train_mispredicted": "block41_out[0]",
+     "train_taken": "block36_out_xor",
+     "train_history": "{block47_train_history_hi, block35_state}",
+     "predict_history": "block47_predict_history"
+    }
+   },
+   {
+    "name": "block48",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block48_in_hi, block45_out}",
+     "out": "block48_out"
+    }
+   },
+   {
+    "name": "block49",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block49_in_hi, block37_f}",
+     "out_both": "block49_out_both",
+     "out_any": "block49_out_any",
+     "out_different": "block49_out_different"
+    }
+   },
+   {
+    "name": "block50",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block50_in_hi, block42_state}",
+     "out": "block50_out"
+    }
+   },
+   {
+    "name": "block51",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "block49_out_both",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block51_out_xor"
+    }
+   },
+   {
+    "name": "block52",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "block49_out_any[3:0]",
+     "f": "block52_f"
+    }
+   },
+   {
+    "name": "block53",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block53_mode",
+     "too_cold": "block25_out_nand",
+     "too_hot": "block48_out[0]",
+     "fan_on": "block31_out[0]",
+     "heater": "block53_heater",
+     "aircon": "block53_aircon",
+     "fan": "block53_fan"
+    }
+   },
+   {
+    "name": "block54",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block53_fan",
+     "y": "block53_heater",
+     "z": "block54_z"
+    }
+   },
+   {
+    "name": "block55",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block55_in_hi, block54_z}",
+     "out": "block55_out"
+    }
+   },
+   {
+    "name": "block56",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block50_out[0]",
+     "b": "block56_b",
+     "c": "block56_c",
+     "d": "block56_d",
+     "out": "block56_out",
+     "out_n": "block56_out_n"
+    }
+   },
+   {
+    "name": "block57",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block43_out[2:0]",
+     "b": "block55_out[2:0]",
+     "out_or_bitwise": "block57_out_or_bitwise",
+     "out_or_logical": "block57_out_or_logical",
+     "out_not": "block57_out_not"
+    }
+   },
+   {
+    "name": "block58",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block58_x_hi, block57_out_or_bitwise}",
+     "f": "block58_f"
+    }
+   },
+   {
+    "name": "block59",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block56_out",
+     "bump_right": "block59_bump_right",
+     "ground": "block53_aircon",
+     "dig": "block59_dig",
+     "walk_left": "block59_walk_left",
+     "walk_right": "block59_walk_right",
+     "aaah": "block59_aaah",
+     "digging": "block59_digging"
+    }
+   },
+   {
+    "name": "block60",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block60_in_hi, block58_f}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block60_out_xor"
+    }
+   },
+   {
+    "name": "block61",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block49_out_different[2:0]",
+     "b": "{block61_b_hi, block59_walk_left}",
+     "out_or_bitwise": "block61_out_or_bitwise",
+     "out_or_logical": "block61_out_or_logical",
+     "out_not": "block61_out_not"
+    }
+   },
+   {
+    "name": "block62",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block62_in_hi, block57_out_not}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block62_out_xor"
+    }
+   },
+   {
+    "name": "block63",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block63_in_hi, block62_out_xor}",
+     "out": "block63_out"
+    }
+   },
+   {
+    "name": "block64",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block30_f",
+     "z": "block64_z"
+    }
+   },
+   {
+    "name": "block65",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block63_out[0]",
+     "y": "block65_y",
+     "z": "block65_z"
+    }
+   },
+   {
+    "name": "block66",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block64_z",
+     "bump_right": "block61_out_not[0]",
+     "ground": "block57_out_or_logical",
+     "dig": "block59_walk_right",
+     "walk_left": "block66_walk_left",
+     "walk_right": "block66_walk_right",
+     "aaah": "block66_aaah",
+     "digging": "block66_digging"
+    }
+   },
+   {
+    "name": "block67",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block67_bump_left",
+     "bump_right": "block67_bump_right",
+     "ground": "block67_ground",
+     "dig": "block67_dig",
+     "walk_left": "block67_walk_left",
+     "walk_right": "block67_walk_right",
+     "aaah": "block67_aaah",
+     "digging": "block67_digging"
+    }
+   },
+   {
+    "name": "block68",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block47_predict_history[0]",
+     "b": "block61_out_or_logical",
+     "out_assign": "block68_out_assign",
+     "out_always_comb": "block68_out_always_comb",
+     "out_always_ff": "block68_out_always_ff"
+    }
+   },
+   {
+    "name": "block69",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block67_walk_right",
+     "data": "{block69_data_hi, block67_walk_left}",
+     "q": "block69_q"
+    }
+   },
+   {
+    "name": "block70",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "{block70_sel_hi, block60_out_xor}",
+     "data0": "block70_data0",
+     "data1": "block70_data1",
+     "data2": "{block70_data2_hi, block59_digging}",
+     "data3": "{block70_data3_hi, block59_aaah}",
+     "data4": "block70_data4",
+     "data5": "{block70_data5_hi, block52_f}",
+     "out": "block70_out"
+    }
+   },
+   {
+    "name": "block71",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block71_in1",
+     "in2": "block67_aaah",
+     "in3": "block71_in3",
+     "out": "block71_out"
+    }
+   },
+   {
+    "name": "block72",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block72_a",
+     "b": "block66_walk_left",
+     "out_assign": "block72_out_assign",
+     "out_alwaysblock": "block72_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block73",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block73_p1a",
+     "p1b": "block73_p1b",
+     "p1c": "block56_out_n",
+     "p1d": "block68_out_assign",
+     "p1e": "block68_out_always_comb",
+     "p1f": "block70_out[0]",
+     "p2a": "block73_p2a",
+     "p2b": "block67_digging",
+     "p2c": "block72_out_alwaysblock",
+     "p2d": "block73_p2d",
+     "p1y": "block73_p1y",
+     "p2y": "block73_p2y"
+    }
+   },
+   {
+    "name": "block74",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block72_out_assign",
+     "y": "block51_out_xor",
+     "z": "block74_z"
+    }
+   },
+   {
+    "name": "block75",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block75_x_hi, block73_p2y}",
+     "f": "block75_f"
+    }
+   },
+   {
+    "name": "block76",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block76_a",
+     "b": "block71_out",
+     "c": "block75_f",
+     "d": "block66_walk_right",
+     "out": "block76_out"
+    }
+   },
+   {
+    "name": "block77",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block77_d_hi, block68_out_always_ff}",
+     "q": "block77_q"
+    }
+   },
+   {
+    "name": "block78",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block76_out",
+     "b": "block78_b",
+     "c": "block77_q[0]",
+     "d": "block78_d",
+     "q": "block78_q"
+    }
+   },
+   {
+    "name": "block79",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "{block79_a_hi, block61_out_or_bitwise}",
+     "b": "block79_b",
+     "c": "{block79_c_hi, block78_q}",
+     "d": "block79_d",
+     "min": "block79_min"
+    }
+   },
+   {
+    "name": "block80",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block80_in_hi, block73_p1y}",
+     "done": "block80_done"
+    }
+   },
+   {
+    "name": "block81",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block81_a",
+     "b": "block81_b",
+     "c": "block74_z",
+     "out": "block81_out"
+    }
+   },
+   {
+    "name": "block82",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block82_A_hi, block80_done}",
+     "B": "{block82_B_hi, block66_digging}",
+     "z": "block82_z"
+    }
+   },
+   {
+    "name": "block83",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block83_in_hi, block79_min}",
+     "out": "block83_out"
+    }
+   },
+   {
+    "name": "block84",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block84_in_hi, block82_z}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block84_out_xor"
+    }
+   },
+   {
+    "name": "block85",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block84_out_xor",
+     "bump_right": "block81_out",
+     "ground": "block85_ground",
+     "dig": "block83_out[0]",
+     "walk_left": "block85_walk_left",
+     "walk_right": "block85_walk_right",
+     "aaah": "block85_aaah",
+     "digging": "block85_digging"
+    }
+   },
+   {
+    "name": "block86",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block85_aaah",
+     "k": "block69_q[0]",
+     "Q": "block86_Q"
+    }
+   },
+   {
+    "name": "block87",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block87_in",
+     "state": "{block87_state_hi, block85_walk_left}",
+     "next_state": "block87_next_state",
+     "out": "block87_out"
+    }
+   },
+   {
+    "name": "block88",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block88_a",
+     "b": "block87_next_state[0]",
+     "c": "block86_Q",
+     "d": "block88_d",
+     "out": "block88_out"
+    }
+   },
+   {
+    "name": "block89",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block88_out",
+     "state": "block89_state",
+     "next_state": "block89_next_state",
+     "out": "block89_out"
+    }
+   },
+   {
+    "name": "block90",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block85_walk_right",
+     "in2": "block89_out",
+     "in3": "block90_in3",
+     "out": "block90_out"
+    }
+   },
+   {
+    "name": "block91",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block90_out",
+     "b": "block89_next_state[0]",
+     "c": "block85_digging",
+     "d": "block87_out",
+     "out": "block91_out"
+    }
+   },
+   {
+    "name": "block92",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block91_out",
+     "predict_taken": "block90_out",
+     "train_mispredicted": "block25_out_or",
+     "train_taken": "block29_aaah",
+     "train_history": "block1_out_both[31:0]",
+     "predict_history": "block92_predict_history"
+    }
+   },
+   {
+    "name": "block93",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block92_predict_history[0]",
+     "k": "block72_out_alwaysblock",
+     "Q": "block93_Q"
+    }
+   },
+   {
+    "name": "block94",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block94_A_hi, block93_Q}",
+     "B": "{block94_B_hi, block24_f}",
+     "z": "block94_z"
+    }
+   },
+   {
+    "name": "block95",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block94_z",
+     "out": "block95_out"
+    }
+   },
+   {
+    "name": "block96",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block95_out",
+     "too_cold": "block36_out_or",
+     "too_hot": "block23_out[0]",
+     "fan_on": "block9_out_any[0]",
+     "heater": "block96_heater",
+     "aircon": "block96_aircon",
+     "fan": "block96_fan"
+    }
+   },
+   {
+    "name": "block97",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block97_d_hi, block96_fan}",
+     "q": "block97_q"
+    }
+   },
+   {
+    "name": "block98",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block98_in_hi, block97_q}",
+     "out_both": "block98_out_both",
+     "out_any": "block98_out_any",
+     "out_different": "block98_out_different"
+    }
+   },
+   {
+    "name": "block99",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block99_a",
+     "b": "block96_aircon",
+     "c": "block96_heater",
+     "d": "block99_d",
+     "q": "block99_q"
+    }
+   },
+   {
+    "name": "block100",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block99_q",
+     "out": "block100_out"
+    }
+   },
+   {
+    "name": "block101",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block101_in_hi, block100_out}",
+     "pos": "block101_pos"
+    }
+   },
+   {
+    "name": "block102",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block102_in_hi, block98_out_any}",
+     "sel": "block102_sel",
+     "out": "block102_out"
+    }
+   },
+   {
+    "name": "block103",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block98_out_both[7:0]",
+     "b": "{block103_b_hi, block101_pos}",
+     "s": "block103_s",
+     "overflow": "block103_overflow"
+    }
+   },
+   {
+    "name": "block104",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "{block104_a_hi, block103_overflow}",
+     "b": "block104_b",
+     "out_or_bitwise": "block104_out_or_bitwise",
+     "out_or_logical": "block104_out_or_logical",
+     "out_not": "block104_out_not"
+    }
+   },
+   {
+    "name": "block105",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block105_code_hi, block104_out_or_logical}",
+     "out": "block105_out",
+     "valid": "block105_valid"
+    }
+   },
+   {
+    "name": "block106",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block104_out_or_bitwise[0]",
+     "b": "block106_b",
+     "out_assign": "block106_out_assign",
+     "out_always_comb": "block106_out_always_comb",
+     "out_always_ff": "block106_out_always_ff"
+    }
+   },
+   {
+    "name": "block107",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block107_in_hi, block106_out_always_ff}",
+     "sel": "{block107_sel_hi, block104_out_not}",
+     "out": "block107_out"
+    }
+   },
+   {
+    "name": "block108",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block108_d_hi, block106_out_always_comb}",
+     "q": "block108_q"
+    }
+   },
+   {
+    "name": "block109",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block107_out[0]",
+     "too_cold": "block105_out[0]",
+     "too_hot": "block105_valid",
+     "fan_on": "block98_out_different[0]",
+     "heater": "block109_heater",
+     "aircon": "block109_aircon",
+     "fan": "block109_fan"
+    }
+   },
+   {
+    "name": "block110",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "block110_a",
+     "b": "block108_q",
+     "c": "block110_c",
+     "d": "block103_s",
+     "min": "block110_min"
+    }
+   },
+   {
+    "name": "block111",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block111_in_hi, block109_fan}",
+     "out_and": "block111_out_and",
+     "out_or": "block111_out_or",
+     "out_xor": "block111_out_xor"
+    }
+   },
+   {
+    "name": "block112",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block111_out_xor",
+     "b": "block110_min[0]",
+     "c": "block109_heater",
+     "d": "block111_out_and",
+     "e": "block109_aircon",
+     "out": "block112_out"
+    }
+   },
+   {
+    "name": "block113",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block113_a",
+     "b": "{block113_b_hi, block111_out_or}",
+     "s": "block113_s",
+     "overflow": "block113_overflow"
+    }
+   },
+   {
+    "name": "block114",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "block114_in",
+     "pos": "block114_pos"
+    }
+   },
+   {
+    "name": "block115",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block106_out_assign",
+     "b": "block113_s[0]",
+     "c": "block115_c",
+     "out": "block115_out"
+    }
+   },
+   {
+    "name": "block116",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block116_in_hi, block114_pos}",
+     "out": "block116_out"
+    }
+   },
+   {
+    "name": "block117",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block115_out",
+     "z": "block117_z"
+    }
+   },
+   {
+    "name": "block118",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block116_out[0]",
+     "b": "block117_z",
+     "c": "block113_overflow",
+     "d": "block102_out[0]",
+     "q": "block118_q"
+    }
+   },
+   {
+    "name": "block119",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block119_q"
+    }
+   },
+   {
+    "name": "block120",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block120_bump_left",
+     "bump_right": "block118_q",
+     "ground": "block120_ground",
+     "dig": "block120_dig",
+     "walk_left": "block120_walk_left",
+     "walk_right": "block120_walk_right",
+     "aaah": "block120_aaah",
+     "digging": "block120_digging"
+    }
+   },
+   {
+    "name": "block121",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block120_walk_left",
+     "out": "block121_out"
+    }
+   },
+   {
+    "name": "block122",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block122_bump_left",
+     "bump_right": "block122_bump_right",
+     "ground": "block122_ground",
+     "dig": "block122_dig",
+     "walk_left": "block122_walk_left",
+     "walk_right": "block122_walk_right",
+     "aaah": "block122_aaah",
+     "digging": "block122_digging"
+    }
+   },
+   {
+    "name": "block123",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block120_aaah",
+     "out": "block123_out"
+    }
+   },
+   {
+    "name": "block124",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block124_bump_left",
+     "bump_right": "block122_aaah",
+     "walk_left": "block124_walk_left",
+     "walk_right": "block124_walk_right"
+    }
+   },
+   {
+    "name": "block125",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "{block125_a_hi, block122_walk_right}",
+     "b": "{block125_b_hi, block124_walk_right}",
+     "c": "block125_c",
+     "d": "block125_d",
+     "e": "block125_e",
+     "f": "{block125_f_hi, block119_q}",
+     "g": "{block125_g_hi, block122_digging}",
+     "h": "block125_h",
+     "i": "{block125_i_hi, block122_walk_left}",
+     "sel": "block125_sel",
+     "out": "block125_out"
+    }
+   },
+   {
+    "name": "block126",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block124_walk_left",
+     "p1b": "block123_out",
+     "p1c": "block125_out[0]",
+     "p1d": "block126_p1d",
+     "p1e": "block14_min[0]",
+     "p1f": "block25_out_nor",
+     "p2a": "block126_p2a",
+     "p2b": "block1_out_both[0]",
+     "p2c": "block126_p2c",
+     "p2d": "block111_out_xor",
+     "p1y": "block126_p1y",
+     "p2y": "block126_p2y"
+    }
+   },
+   {
+    "name": "block127",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block126_p2y",
+     "b": "block126_p1y",
+     "c": "block92_predict_history[0]",
+     "d": "block42_state",
+     "q": "block127_q"
+    }
+   },
+   {
+    "name": "block128",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block127_q",
+     "k": "block108_q[0]",
+     "Q": "block128_Q"
+    }
+   },
+   {
+    "name": "block129",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block129_sel",
+     "data0": "{block129_data0_hi, block128_Q}",
+     "data1": "{block129_data1_hi, block58_f}",
+     "data2": "{block129_data2_hi, block26_out}",
+     "data3": "{block129_data3_hi, block72_out_assign}",
+     "data4": "{block129_data4_hi, block15_out}",
+     "data5": "{block129_data5_hi, block36_out_xor}",
+     "out": "block129_out"
+    }
+   },
+   {
+    "name": "block130",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "block129_out",
+     "pos": "block130_pos"
+    }
+   },
+   {
+    "name": "block131",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block131_in_hi, block130_pos}",
+     "sel": "block131_sel",
+     "out": "block131_out"
+    }
+   },
+   {
+    "name": "block132",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block132_in_hi, block131_out}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block132_out_xor"
+    }
+   },
+   {
+    "name": "block133",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block132_out_xor",
+     "b": "block133_b",
+     "c": "block30_f",
+     "d": "block28_heater",
+     "q": "block133_q"
+    }
+   },
+   {
+    "name": "block134",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "block134_in",
+     "sel": "{block134_sel_hi, block133_q}",
+     "out": "block134_out"
+    }
+   },
+   {
+    "name": "block135",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block134_out[0]",
+     "b": "block42_state",
+     "q": "block135_q",
+     "state": "block135_state"
+    }
+   },
+   {
+    "name": "block136",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block136_q"
+    }
+   },
+   {
+    "name": "block137",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block137_x3",
+     "x2": "block137_x2",
+     "x1": "block135_q",
+     "f": "block137_f"
+    }
+   },
+   {
+    "name": "block138",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "{block138_x_hi, block135_state}",
+     "f": "block138_f"
+    }
+   },
+   {
+    "name": "block139",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block139_d_hi, block137_f}",
+     "q": "block139_q"
+    }
+   },
+   {
+    "name": "block140",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block138_f",
+     "b": "block140_b",
+     "out_assign": "block140_out_assign",
+     "out_always_comb": "block140_out_always_comb",
+     "out_always_ff": "block140_out_always_ff"
+    }
+   },
+   {
+    "name": "block141",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block141_in",
+     "state": "{block141_state_hi, block140_out_assign}",
+     "next_state": "block141_next_state",
+     "out": "block141_out"
+    }
+   },
+   {
+    "name": "block142",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block142_in_hi, block141_out}",
+     "out": "block142_out"
+    }
+   },
+   {
+    "name": "block143",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block143_in_hi, block140_out_always_ff}",
+     "out": "block143_out"
+    }
+   },
+   {
+    "name": "block144",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block144_bump_left",
+     "bump_right": "block136_q[0]",
+     "ground": "block143_out[0]",
+     "dig": "block144_dig",
+     "walk_left": "block144_walk_left",
+     "walk_right": "block144_walk_right",
+     "aaah": "block144_aaah",
+     "digging": "block144_digging"
+    }
+   },
+   {
+    "name": "block145",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block141_next_state[0]",
+     "b": "block145_b",
+     "c": "block144_walk_right",
+     "d": "block144_walk_left",
+     "out": "block145_out",
+     "out_n": "block145_out_n"
+    }
+   },
+   {
+    "name": "block146",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block146_q"
+    }
+   },
+   {
+    "name": "block147",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block140_out_always_comb",
+     "data": "{block147_data_hi, block144_digging}",
+     "q": "block147_q"
+    }
+   },
+   {
+    "name": "block148",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block148_code_hi, block145_out_n}",
+     "out": "block148_out",
+     "valid": "block148_valid"
+    }
+   },
+   {
+    "name": "block149",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block139_q[0]",
+     "in2": "block145_out",
+     "in3": "block149_in3",
+     "out": "block149_out"
+    }
+   },
+   {
+    "name": "block150",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block146_q[0]",
+     "state": "{block150_state_hi, block148_valid}",
+     "next_state": "block150_next_state",
+     "out": "block150_out"
+    }
+   },
+   {
+    "name": "block151",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "block142_out[2:0]",
+     "out": "block151_out"
+    }
+   },
+   {
+    "name": "block152",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block152_in_hi, block148_out}",
+     "out": "block152_out"
+    }
+   },
+   {
+    "name": "block153",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "block153_in",
+     "sel": "{block153_sel_hi, block150_out}",
+     "out": "block153_out"
+    }
+   },
+   {
+    "name": "block154",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "block152_out[1:0]",
+     "B": "{block154_B_hi, block144_aaah}",
+     "z": "block154_z"
+    }
+   },
+   {
+    "name": "block155",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block150_next_state[0]",
+     "bump_right": "block147_q[0]",
+     "ground": "block154_z",
+     "walk_left": "block155_walk_left",
+     "walk_right": "block155_walk_right",
+     "aaah": "block155_aaah"
+    }
+   },
+   {
+    "name": "block156",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block155_walk_left",
+     "p1b": "block155_aaah",
+     "p1c": "block156_p1c",
+     "p1d": "block156_p1d",
+     "p1e": "block156_p1e",
+     "p1f": "block153_out[0]",
+     "p2a": "block155_walk_right",
+     "p2b": "block149_out",
+     "p2c": "block151_out[0]",
+     "p2d": "block19_out",
+     "p1y": "block156_p1y",
+     "p2y": "block156_p2y"
+    }
+   },
+   {
+    "name": "block157",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block156_p1y",
+     "bump_right": "block157_bump_right",
+     "walk_left": "block157_walk_left",
+     "walk_right": "block157_walk_right"
+    }
+   },
+   {
+    "name": "block158",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block158_in_hi, block157_walk_left}",
+     "out": "block158_out"
+    }
+   },
+   {
+    "name": "block159",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block158_out[0]",
+     "k": "block159_k",
+     "Q": "block159_Q"
+    }
+   },
+   {
+    "name": "block160",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block160_a",
+     "b": "block156_p2y",
+     "out_assign": "block160_out_assign",
+     "out_alwaysblock": "block160_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block161",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block161_A_hi, block157_walk_right}",
+     "B": "{block161_B_hi, block159_Q}",
+     "z": "block161_z"
+    }
+   },
+   {
+    "name": "block162",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block161_z",
+     "b": "block160_out_assign",
+     "c": "block160_out_alwaysblock",
+     "d": "block5_q",
+     "out": "block162_out"
+    }
+   },
+   {
+    "name": "block163",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block162_out",
+     "bump_right": "block163_bump_right",
+     "ground": "block163_ground",
+     "walk_left": "block163_walk_left",
+     "walk_right": "block163_walk_right",
+     "aaah": "block163_aaah"
+    }
+   },
+   {
+    "name": "block164",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block164_in_hi, block163_walk_left}",
+     "done": "block164_done"
+    }
+   },
+   {
+    "name": "block165",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block164_done",
+     "b": "block163_walk_right",
+     "cin": "block163_aaah",
+     "cout": "block165_cout",
+     "sum": "block165_sum"
+    }
+   },
+   {
+    "name": "block166",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block166_q"
+    }
+   },
+   {
+    "name": "block167",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block167_d_hi, block166_q}",
+     "q": "block167_q"
+    }
+   },
+   {
+    "name": "block168",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block167_q[0]",
+     "p1b": "block165_sum",
+     "p1c": "block165_cout",
+     "p1d": "block64_z",
+     "p1e": "block2_out_or_bitwise[0]",
+     "p1f": "block168_p1f",
+     "p2a": "block99_q",
+     "p2b": "block118_q",
+     "p2c": "block156_p2y",
+     "p2d": "block111_out_and",
+     "p1y": "block168_p1y",
+     "p2y": "block168_p2y"
+    }
+   },
+   {
+    "name": "block169",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block168_p1y",
+     "b": "block169_b",
+     "out_and": "block169_out_and",
+     "out_or": "block169_out_or",
+     "out_xor": "block169_out_xor",
+     "out_nand": "block169_out_nand",
+     "out_nor": "block169_out_nor",
+     "out_xnor": "block169_out_xnor",
+     "out_anotb": "block169_out_anotb"
+    }
+   },
+   {
+    "name": "block170",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block169_out_nand",
+     "y": "block169_out_or",
+     "z": "block170_z"
+    }
+   },
+   {
+    "name": "block171",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block168_p2y",
+     "z": "block171_z"
+    }
+   },
+   {
+    "name": "block172",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block172_d_hi, block169_out_anotb}",
+     "q": "block172_q"
+    }
+   },
+   {
+    "name": "block173",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block173_a",
+     "b": "block173_b",
+     "cin": "block169_out_xnor",
+     "cout": "block173_cout",
+     "sum": "block173_sum"
+    }
+   },
+   {
+    "name": "block174",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block169_out_and",
+     "k": "block174_k",
+     "Q": "block174_Q"
+    }
+   },
+   {
+    "name": "block175",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block175_d_hi, block171_z}",
+     "q": "block175_q"
+    }
+   },
+   {
+    "name": "block176",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block176_in_hi, block173_sum}",
+     "out_both": "block176_out_both",
+     "out_any": "block176_out_any",
+     "out_different": "block176_out_different"
+    }
+   },
+   {
+    "name": "block177",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block173_cout",
+     "too_cold": "block169_out_nor",
+     "too_hot": "block176_out_different[0]",
+     "fan_on": "block177_fan_on",
+     "heater": "block177_heater",
+     "aircon": "block177_aircon",
+     "fan": "block177_fan"
+    }
+   },
+   {
+    "name": "block178",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block178_in_hi, block169_out_xor}",
+     "out": "block178_out"
+    }
+   },
+   {
+    "name": "block179",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block170_z",
+     "p1b": "block172_q[0]",
+     "p1c": "block175_q[0]",
+     "p1d": "block179_p1d",
+     "p1e": "block179_p1e",
+     "p1f": "block177_aircon",
+     "p2a": "block176_out_any[0]",
+     "p2b": "block179_p2b",
+     "p2c": "block179_p2c",
+     "p2d": "block179_p2d",
+     "p1y": "block179_p1y",
+     "p2y": "block179_p2y"
+    }
+   },
+   {
+    "name": "block180",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block180_in_hi, block179_p1y}",
+     "out": "block180_out"
+    }
+   },
+   {
+    "name": "block181",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block177_heater",
+     "z": "block181_z"
+    }
+   },
+   {
+    "name": "block182",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block182_a_hi, block179_p2y}",
+     "q": "block182_q"
+    }
+   },
+   {
+    "name": "block183",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block177_fan",
+     "b": "block178_out[0]",
+     "c": "block174_Q",
+     "d": "block180_out[0]",
+     "out": "block183_out"
+    }
+   },
+   {
+    "name": "block184",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block184_d_hi, block181_z}",
+     "q": "block184_q"
+    }
+   },
+   {
+    "name": "block185",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block183_out",
+     "b": "block176_out_both[0]",
+     "c": "block184_q[0]",
+     "d": "block182_q[0]",
+     "q": "block185_q"
+    }
+   },
+   {
+    "name": "block186",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block185_q",
+     "b": "block91_out",
+     "c": "block183_out",
+     "d": "block5_q",
+     "q": "block186_q"
+    }
+   },
+   {
+    "name": "block187",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block187_load",
+     "data": "{block187_data_hi, block186_q}",
+     "q": "block187_q"
+    }
+   },
+   {
+    "name": "block188",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "block187_q[3:0]",
+     "out_and": "block188_out_and",
+     "out_or": "block188_out_or",
+     "out_xor": "block188_out_xor"
+    }
+   },
+   {
+    "name": "block189",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block188_out_and",
+     "bump_right": "block188_out_xor",
+     "walk_left": "block189_walk_left",
+     "walk_right": "block189_walk_right"
+    }
+   },
+   {
+    "name": "block190",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block190_a",
+     "b": "block189_walk_right",
+     "out_assign": "block190_out_assign",
+     "out_always_comb": "block190_out_always_comb",
+     "out_always_ff": "block190_out_always_ff"
+    }
+   },
+   {
+    "name": "block191",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block191_in_hi, block190_out_assign}",
+     "out_both": "block191_out_both",
+     "out_any": "block191_out_any",
+     "out_different": "block191_out_different"
+    }
+   },
+   {
+    "name": "block192",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block188_out_or",
+     "out": "block192_out"
+    }
+   },
+   {
+    "name": "block193",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block193_bump_left",
+     "bump_right": "block193_bump_right",
+     "ground": "block190_out_always_ff",
+     "dig": "block193_dig",
+     "walk_left": "block193_walk_left",
+     "walk_right": "block193_walk_right",
+     "aaah": "block193_aaah",
+     "digging": "block193_digging"
+    }
+   },
+   {
+    "name": "block194",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block194_a",
+     "b": "block194_b",
+     "q": "block194_q",
+     "state": "block194_state"
+    }
+   },
+   {
+    "name": "block195",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block193_walk_left",
+     "b": "block195_b",
+     "c": "block194_state",
+     "d": "block193_aaah",
+     "out": "block195_out",
+     "out_n": "block195_out_n"
+    }
+   },
+   {
+    "name": "block196",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block196_j",
+     "k": "block194_q",
+     "Q": "block196_Q"
+    }
+   },
+   {
+    "name": "block197",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block193_digging",
+     "b": "block189_walk_left",
+     "cin": "block195_out_n",
+     "cout": "block197_cout",
+     "sum": "block197_sum"
+    }
+   },
+   {
+    "name": "block198",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block195_out",
+     "y": "block191_out_different[0]",
+     "z": "block198_z"
+    }
+   },
+   {
+    "name": "block199",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block197_sum",
+     "bump_right": "block190_out_always_comb",
+     "walk_left": "block199_walk_left",
+     "walk_right": "block199_walk_right"
+    }
+   },
+   {
+    "name": "block200",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block200_a",
+     "b": "block193_walk_right",
+     "out_assign": "block200_out_assign",
+     "out_always_comb": "block200_out_always_comb",
+     "out_always_ff": "block200_out_always_ff"
+    }
+   },
+   {
+    "name": "block201",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block198_z",
+     "b": "block200_out_always_ff",
+     "c": "block199_walk_left",
+     "d": "block196_Q",
+     "q": "block201_q"
+    }
+   },
+   {
+    "name": "block202",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "{block202_a_hi, block199_walk_right}",
+     "b": "block202_b",
+     "s": "block202_s",
+     "overflow": "block202_overflow"
+    }
+   },
+   {
+    "name": "block203",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block203_a",
+     "b": "block201_q",
+     "c": "block200_out_always_comb",
+     "d": "block202_s[0]",
+     "out": "block203_out",
+     "out_n": "block203_out_n"
+    }
+   },
+   {
+    "name": "block204",
+    "p": "Prob056_ece241_2013_q7",
+    "conn": {
+     "clk": "clk",
+     "j": "block197_cout",
+     "k": "block204_k",
+     "Q": "block204_Q"
+    }
+   },
+   {
+    "name": "block205",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block191_out_both[0]",
+     "bump_right": "block200_out_assign",
+     "walk_left": "block205_walk_left",
+     "walk_right": "block205_walk_right"
+    }
+   },
+   {
+    "name": "block206",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block205_walk_right",
+     "data": "{block206_data_hi, block204_Q}",
+     "q": "block206_q"
+    }
+   },
+   {
+    "name": "block207",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "block206_q[3:0]",
+     "f": "block207_f"
+    }
+   },
+   {
+    "name": "block208",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block192_out",
+     "p1b": "block207_f",
+     "p1c": "block205_walk_left",
+     "p1d": "block203_out_n",
+     "p1e": "block203_out",
+     "p1f": "block208_p1f",
+     "p2a": "block202_overflow",
+     "p2b": "block156_p2y",
+     "p2c": "block199_walk_left",
+     "p2d": "block164_done",
+     "p1y": "block208_p1y",
+     "p2y": "block208_p2y"
+    }
+   },
+   {
+    "name": "block209",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block209_a",
+     "b": "{block209_b_hi, block208_p2y}",
+     "c": "{block209_c_hi, block208_p1y}",
+     "d": "{block209_d_hi, block205_walk_right}",
+     "e": "{block209_e_hi, block78_q}",
+     "f": "{block209_f_hi, block144_walk_left}",
+     "g": "block9_out_different[15:0]",
+     "h": "block209_h",
+     "i": "block209_i",
+     "sel": "{block209_sel_hi, block85_walk_left}",
+     "out": "block209_out"
+    }
+   },
+   {
+    "name": "block210",
+    "p": "Prob113_2012_q1g",
+    "conn": {
+     "x": "block209_out[3:0]",
+     "f": "block210_f"
+    }
+   },
+   {
+    "name": "block211",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block211_in_hi, block210_f}",
+     "out": "block211_out"
+    }
+   },
+   {
+    "name": "block212",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "block211_out[7:0]",
+     "out": "block212_out"
+    }
+   },
+   {
+    "name": "block213",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "{block213_a_hi, block212_out}",
+     "b": "block213_b",
+     "c": "block180_out[15:0]",
+     "d": "{block213_d_hi, block135_state}",
+     "e": "{block213_e_hi, block207_f}",
+     "f": "block213_f",
+     "g": "block49_out_any[15:0]",
+     "h": "{block213_h_hi, block64_z}",
+     "i": "{block213_i_hi, block120_walk_right}",
+     "sel": "{block213_sel_hi, block198_z}",
+     "out": "block213_out"
+    }
+   },
+   {
+    "name": "block214",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "block213_out[3:0]",
+     "out_and": "block214_out_and",
+     "out_or": "block214_out_or",
+     "out_xor": "block214_out_xor"
+    }
+   },
+   {
+    "name": "block215",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block214_out_or",
+     "out": "block215_out"
+    }
+   },
+   {
+    "name": "block216",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block215_out",
+     "data": "{block216_data_hi, block214_out_and}",
+     "q": "block216_q"
+    }
+   },
+   {
+    "name": "block217",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block217_bump_left",
+     "bump_right": "block217_bump_right",
+     "ground": "block214_out_xor",
+     "dig": "block216_q[0]",
+     "walk_left": "block217_walk_left",
+     "walk_right": "block217_walk_right",
+     "aaah": "block217_aaah",
+     "digging": "block217_digging"
+    }
+   },
+   {
+    "name": "block218",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block217_walk_left",
+     "b": "block217_aaah",
+     "out_assign": "block218_out_assign",
+     "out_always_comb": "block218_out_always_comb",
+     "out_always_ff": "block218_out_always_ff"
+    }
+   },
+   {
+    "name": "block219",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block219_bump_left",
+     "bump_right": "block219_bump_right",
+     "ground": "block219_ground",
+     "dig": "block219_dig",
+     "walk_left": "block219_walk_left",
+     "walk_right": "block219_walk_right",
+     "aaah": "block219_aaah",
+     "digging": "block219_digging"
+    }
+   },
+   {
+    "name": "block220",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block220_in_hi, block218_out_assign}",
+     "out": "block220_out"
+    }
+   },
+   {
+    "name": "block221",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block221_in_hi, block217_walk_right}",
+     "out": "block221_out"
+    }
+   },
+   {
+    "name": "block222",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block222_a",
+     "b": "block219_walk_left",
+     "c": "block222_c",
+     "d": "block219_walk_right",
+     "out": "block222_out"
+    }
+   },
+   {
+    "name": "block223",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block223_in_hi, block222_out}",
+     "out": "block223_out"
+    }
+   },
+   {
+    "name": "block224",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "block220_out[7:0]",
+     "out": "block224_out",
+     "valid": "block224_valid"
+    }
+   },
+   {
+    "name": "block225",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block224_valid",
+     "b": "block221_out[0]",
+     "c": "block218_out_always_comb",
+     "d": "block225_d",
+     "q": "block225_q"
+    }
+   },
+   {
+    "name": "block226",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block226_a",
+     "b": "block226_b",
+     "c": "block225_q",
+     "d": "block219_aaah",
+     "e": "block219_digging",
+     "out": "block226_out"
+    }
+   },
+   {
+    "name": "block227",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "block223_out[1:0]",
+     "B": "block227_B",
+     "z": "block227_z"
+    }
+   },
+   {
+    "name": "block228",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block226_out[0]",
+     "b": "block224_out[0]",
+     "out_assign": "block228_out_assign",
+     "out_alwaysblock": "block228_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block229",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block228_out_alwaysblock",
+     "b": "block228_out_assign",
+     "c": "block227_z",
+     "d": "block60_out_xor",
+     "q": "block229_q"
+    }
+   },
+   {
+    "name": "block230",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block229_q",
+     "b": "block179_p2y",
+     "out_and": "block230_out_and",
+     "out_or": "block230_out_or",
+     "out_xor": "block230_out_xor",
+     "out_nand": "block230_out_nand",
+     "out_nor": "block230_out_nor",
+     "out_xnor": "block230_out_xnor",
+     "out_anotb": "block230_out_anotb"
+    }
+   },
+   {
+    "name": "block231",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block230_out_and",
+     "out": "block231_out"
+    }
+   },
+   {
+    "name": "block232",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "{block232_a_hi, block230_out_anotb}",
+     "b": "{block232_b_hi, block231_out}",
+     "c": "{block232_c_hi, block230_out_nor}",
+     "d": "{block232_d_hi, block230_out_xnor}",
+     "e": "block232_e",
+     "f": "{block232_f_hi, block230_out_nand}",
+     "g": "{block232_g_hi, block230_out_or}",
+     "h": "block232_h",
+     "i": "block232_i",
+     "sel": "{block232_sel_hi, block230_out_xor}",
+     "out": "block232_out"
+    }
+   },
+   {
+    "name": "block233",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block232_out[0]",
+     "too_cold": "block41_out[0]",
+     "too_hot": "block52_f",
+     "fan_on": "block233_fan_on",
+     "heater": "block233_heater",
+     "aircon": "block233_aircon",
+     "fan": "block233_fan"
+    }
+   },
+   {
+    "name": "block234",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "{block234_a_hi, block233_aircon}",
+     "b": "{block234_b_hi, block233_fan}",
+     "out_or_bitwise": "block234_out_or_bitwise",
+     "out_or_logical": "block234_out_or_logical",
+     "out_not": "block234_out_not"
+    }
+   },
+   {
+    "name": "block235",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block235_q"
+    }
+   },
+   {
+    "name": "block236",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "block235_q",
+     "out_and": "block236_out_and",
+     "out_or": "block236_out_or",
+     "out_xor": "block236_out_xor"
+    }
+   },
+   {
+    "name": "block237",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block237_code_hi, block234_out_or_bitwise}",
+     "out": "block237_out",
+     "valid": "block237_valid"
+    }
+   },
+   {
+    "name": "block238",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block238_x3",
+     "x2": "block237_out[0]",
+     "x1": "block236_out_or",
+     "f": "block238_f"
+    }
+   },
+   {
+    "name": "block239",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block234_out_not[0]",
+     "predict_taken": "block239_predict_taken",
+     "train_mispredicted": "block237_valid",
+     "train_taken": "block236_out_xor",
+     "train_history": "block239_train_history",
+     "predict_history": "block239_predict_history"
+    }
+   },
+   {
+    "name": "block240",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block236_out_and",
+     "b": "block234_out_or_logical",
+     "q": "block240_q",
+     "state": "block240_state"
+    }
+   },
+   {
+    "name": "block241",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "block239_predict_history",
+     "out": "block241_out"
+    }
+   },
+   {
+    "name": "block242",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block233_heater",
+     "bump_right": "block240_state",
+     "walk_left": "block242_walk_left",
+     "walk_right": "block242_walk_right"
+    }
+   },
+   {
+    "name": "block243",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block243_in_hi, block238_f}",
+     "done": "block243_done"
+    }
+   },
+   {
+    "name": "block244",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block241_out[15:0]",
+     "b": "{block244_b_hi, block240_q}",
+     "c": "{block244_c_hi, block242_walk_left}",
+     "d": "{block244_d_hi, block243_done}",
+     "e": "block244_e",
+     "f": "{block244_f_hi, block242_walk_right}",
+     "g": "{block244_g_hi, block20_out}",
+     "h": "{block244_h_hi, block228_out_alwaysblock}",
+     "i": "{block244_i_hi, block58_f}",
+     "sel": "{block244_sel_hi, block154_z}",
+     "out": "block244_out"
+    }
+   },
+   {
+    "name": "block245",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block244_out[7:0]",
+     "b": "{block245_b_hi, block59_digging}",
+     "s": "block245_s",
+     "overflow": "block245_overflow"
+    }
+   },
+   {
+    "name": "block246",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block246_in_hi, block245_overflow}",
+     "out": "block246_out"
+    }
+   },
+   {
+    "name": "block247",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block247_x",
+     "y": "block245_s[0]",
+     "z": "block247_z"
+    }
+   },
+   {
+    "name": "block248",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "block246_out[2:0]",
+     "q": "block248_q"
+    }
+   },
+   {
+    "name": "block249",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block249_load",
+     "data": "{block249_data_hi, block248_q}",
+     "q": "block249_q"
+    }
+   },
+   {
+    "name": "block250",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block249_q[0]",
+     "z": "block250_z"
+    }
+   },
+   {
+    "name": "block251",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block251_in",
+     "out": "block251_out"
+    }
+   },
+   {
+    "name": "block252",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block252_d_hi, block247_z}",
+     "q": "block252_q"
+    }
+   },
+   {
+    "name": "block253",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block251_out",
+     "b": "block253_b",
+     "c": "block252_q[0]",
+     "out": "block253_out"
+    }
+   },
+   {
+    "name": "block254",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block254_in_hi, block253_out}",
+     "pos": "block254_pos"
+    }
+   },
+   {
+    "name": "block255",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block254_pos[0]",
+     "in2": "block205_walk_right",
+     "in3": "block199_walk_left",
+     "out": "block255_out"
+    }
+   },
+   {
+    "name": "block256",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block255_out",
+     "y": "block242_walk_left",
+     "z": "block256_z"
+    }
+   },
+   {
+    "name": "block257",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block257_a_hi, block256_z}",
+     "q": "block257_q"
+    }
+   },
+   {
+    "name": "block258",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block257_q[0]",
+     "b": "block222_out",
+     "out_assign": "block258_out_assign",
+     "out_always_comb": "block258_out_always_comb",
+     "out_always_ff": "block258_out_always_ff"
+    }
+   },
+   {
+    "name": "block259",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block259_d_hi, block258_out_always_ff}",
+     "q": "block259_q"
+    }
+   },
+   {
+    "name": "block260",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block258_out_assign",
+     "bump_right": "block260_bump_right",
+     "ground": "block260_ground",
+     "walk_left": "block260_walk_left",
+     "walk_right": "block260_walk_right",
+     "aaah": "block260_aaah"
+    }
+   },
+   {
+    "name": "block261",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block260_walk_right",
+     "b": "block259_q[0]",
+     "out_and": "block261_out_and",
+     "out_or": "block261_out_or",
+     "out_xor": "block261_out_xor",
+     "out_nand": "block261_out_nand",
+     "out_nor": "block261_out_nor",
+     "out_xnor": "block261_out_xnor",
+     "out_anotb": "block261_out_anotb"
+    }
+   },
+   {
+    "name": "block262",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block258_out_always_comb",
+     "b": "block261_out_xor",
+     "c": "block261_out_anotb",
+     "d": "block261_out_or",
+     "q": "block262_q"
+    }
+   },
+   {
+    "name": "block263",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block263_in_hi, block261_out_and}",
+     "pos": "block263_pos"
+    }
+   },
+   {
+    "name": "block264",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block264_d_hi, block261_out_nand}",
+     "q": "block264_q"
+    }
+   },
+   {
+    "name": "block265",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block264_q[0]",
+     "b": "block260_walk_left",
+     "q": "block265_q",
+     "state": "block265_state"
+    }
+   },
+   {
+    "name": "block266",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block266_in_hi, block260_aaah}",
+     "out": "block266_out"
+    }
+   },
+   {
+    "name": "block267",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block262_q",
+     "out": "block267_out"
+    }
+   },
+   {
+    "name": "block268",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block265_q",
+     "b": "block267_out",
+     "c": "block268_c",
+     "d": "block261_out_nor",
+     "out": "block268_out",
+     "out_n": "block268_out_n"
+    }
+   },
+   {
+    "name": "block269",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "{block269_a_hi, block261_out_xnor}",
+     "b": "{block269_b_hi, block268_out}",
+     "out_or_bitwise": "block269_out_or_bitwise",
+     "out_or_logical": "block269_out_or_logical",
+     "out_not": "block269_out_not"
+    }
+   },
+   {
+    "name": "block270",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block269_out_or_bitwise[0]",
+     "bump_right": "block270_bump_right",
+     "walk_left": "block270_walk_left",
+     "walk_right": "block270_walk_right"
+    }
+   },
+   {
+    "name": "block271",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block269_out_not[2:0]",
+     "data0": "{block271_data0_hi, block263_pos}",
+     "data1": "{block271_data1_hi, block269_out_or_logical}",
+     "data2": "{block271_data2_hi, block270_walk_right}",
+     "data3": "block266_out[3:0]",
+     "data4": "block271_data4",
+     "data5": "block271_data5",
+     "out": "block271_out"
+    }
+   },
+   {
+    "name": "block272",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block268_out_n",
+     "b": "block272_b",
+     "c": "block265_state",
+     "d": "block270_walk_left",
+     "q": "block272_q"
+    }
+   },
+   {
+    "name": "block273",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block272_q",
+     "b": "block271_out[0]",
+     "c": "block260_walk_left",
+     "d": "block85_walk_right",
+     "out": "block273_out"
+    }
+   },
+   {
+    "name": "block274",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block273_out",
+     "b": "block36_out_and",
+     "c": "block177_heater",
+     "d": "block104_out_or_logical",
+     "out": "block274_out"
+    }
+   },
+   {
+    "name": "block275",
+    "p": "Prob152_lemmings3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block274_out",
+     "bump_right": "block57_out_or_logical",
+     "ground": "block130_pos[0]",
+     "dig": "block275_dig",
+     "walk_left": "block275_walk_left",
+     "walk_right": "block275_walk_right",
+     "aaah": "block275_aaah",
+     "digging": "block275_digging"
+    }
+   },
+   {
+    "name": "block276",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block276_code_hi, block275_walk_right}",
+     "out": "block276_out",
+     "valid": "block276_valid"
+    }
+   },
+   {
+    "name": "block277",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block275_digging",
+     "data": "block277_data",
+     "q": "block277_q"
+    }
+   },
+   {
+    "name": "block278",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "block277_q[99:0]",
+     "out": "block278_out"
+    }
+   },
+   {
+    "name": "block279",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block279_d_hi, block276_out}",
+     "q": "block279_q"
+    }
+   },
+   {
+    "name": "block280",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block275_walk_left",
+     "b": "block276_valid",
+     "c": "block280_c",
+     "d": "block280_d",
+     "out": "block280_out"
+    }
+   },
+   {
+    "name": "block281",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block281_d_hi, block280_out}",
+     "q": "block281_q"
+    }
+   },
+   {
+    "name": "block282",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block275_aaah",
+     "z": "block282_z"
+    }
+   },
+   {
+    "name": "block283",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "block278_out[7:0]",
+     "out": "block283_out"
+    }
+   },
+   {
+    "name": "block284",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block284_load",
+     "data": "{block284_data_hi, block279_q}",
+     "q": "block284_q"
+    }
+   },
+   {
+    "name": "block285",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block285_load",
+     "data": "{block285_data_hi, block283_out}",
+     "q": "block285_q"
+    }
+   },
+   {
+    "name": "block286",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block282_z",
+     "b": "block286_b",
+     "c": "block281_q[0]",
+     "d": "block285_q[0]",
+     "out": "block286_out"
+    }
+   },
+   {
+    "name": "block287",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "block284_q[254:0]",
+     "out": "block287_out"
+    }
+   },
+   {
+    "name": "block288",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block288_in_hi, block287_out}",
+     "out": "block288_out"
+    }
+   },
+   {
+    "name": "block289",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block289_q"
+    }
+   },
+   {
+    "name": "block290",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block290_in_hi, block289_q}",
+     "out": "block290_out"
+    }
+   },
+   {
+    "name": "block291",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "block290_out[7:0]",
+     "out": "block291_out"
+    }
+   },
+   {
+    "name": "block292",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block292_x3",
+     "x2": "block286_out",
+     "x1": "block288_out[0]",
+     "f": "block292_f"
+    }
+   },
+   {
+    "name": "block293",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block292_f",
+     "b": "block291_out[0]",
+     "cin": "block150_next_state[0]",
+     "cout": "block293_cout",
+     "sum": "block293_sum"
+    }
+   },
+   {
+    "name": "block294",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block294_in_hi, block293_cout}",
+     "done": "block294_done"
+    }
+   },
+   {
+    "name": "block295",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block293_sum",
+     "b": "block294_done",
+     "c": "block295_c",
+     "d": "block217_walk_right",
+     "out": "block295_out",
+     "out_n": "block295_out_n"
+    }
+   },
+   {
+    "name": "block296",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block295_out_n",
+     "bump_right": "block295_out",
+     "ground": "block242_walk_left",
+     "walk_left": "block296_walk_left",
+     "walk_right": "block296_walk_right",
+     "aaah": "block296_aaah"
+    }
+   },
+   {
+    "name": "block297",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block297_in_hi, block296_aaah}",
+     "out_and": "block297_out_and",
+     "out_or": "block297_out_or",
+     "out_xor": "block297_out_xor"
+    }
+   },
+   {
+    "name": "block298",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block298_in_hi, block297_out_and}",
+     "done": "block298_done"
+    }
+   },
+   {
+    "name": "block299",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block299_a",
+     "b": "block297_out_xor",
+     "out_and": "block299_out_and",
+     "out_or": "block299_out_or",
+     "out_xor": "block299_out_xor",
+     "out_nand": "block299_out_nand",
+     "out_nor": "block299_out_nor",
+     "out_xnor": "block299_out_xnor",
+     "out_anotb": "block299_out_anotb"
+    }
+   },
+   {
+    "name": "block300",
+    "p": "Prob006_vectorr",
+    "conn": {
+     "in": "{block300_in_hi, block298_done}",
+     "out": "block300_out"
+    }
+   },
+   {
+    "name": "block301",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block296_walk_left",
+     "data": "{block301_data_hi, block300_out}",
+     "q": "block301_q"
+    }
+   },
+   {
+    "name": "block302",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block299_out_or",
+     "b": "block297_out_or",
+     "cin": "block302_cin",
+     "cout": "block302_cout",
+     "sum": "block302_sum"
+    }
+   },
+   {
+    "name": "block303",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block299_out_anotb",
+     "b": "block301_q[0]",
+     "out_and": "block303_out_and",
+     "out_or": "block303_out_or",
+     "out_xor": "block303_out_xor",
+     "out_nand": "block303_out_nand",
+     "out_nor": "block303_out_nor",
+     "out_xnor": "block303_out_xnor",
+     "out_anotb": "block303_out_anotb"
+    }
+   },
+   {
+    "name": "block304",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block296_walk_right",
+     "in2": "block302_cout",
+     "in3": "block299_out_xor",
+     "out": "block304_out"
+    }
+   },
+   {
+    "name": "block305",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block303_out_and",
+     "out": "block305_out"
+    }
+   },
+   {
+    "name": "block306",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block306_a",
+     "b": "{block306_b_hi, block303_out_xor}",
+     "s": "block306_s",
+     "overflow": "block306_overflow"
+    }
+   },
+   {
+    "name": "block307",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block299_out_nor",
+     "z": "block307_z"
+    }
+   },
+   {
+    "name": "block308",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block308_in_hi, block306_overflow}",
+     "out": "block308_out"
+    }
+   },
+   {
+    "name": "block309",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block303_out_anotb",
+     "b": "block309_b",
+     "c": "block304_out",
+     "d": "block307_z",
+     "e": "block299_out_xnor",
+     "out": "block309_out"
+    }
+   },
+   {
+    "name": "block310",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block303_out_or",
+     "out": "block310_out"
+    }
+   },
+   {
+    "name": "block311",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block303_out_xnor",
+     "too_cold": "block308_out[0]",
+     "too_hot": "block311_too_hot",
+     "fan_on": "block303_out_nand",
+     "heater": "block311_heater",
+     "aircon": "block311_aircon",
+     "fan": "block311_fan"
+    }
+   },
+   {
+    "name": "block312",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "{block312_sel_hi, block311_fan}",
+     "data0": "block312_data0",
+     "data1": "{block312_data1_hi, block311_aircon}",
+     "data2": "{block312_data2_hi, block299_out_and}",
+     "data3": "block312_data3",
+     "data4": "block309_out[3:0]",
+     "data5": "{block312_data5_hi, block310_out}",
+     "out": "block312_out"
+    }
+   },
+   {
+    "name": "block313",
+    "p": "Prob119_fsm3",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "in": "block312_out[0]",
+     "out": "block313_out"
+    }
+   },
+   {
+    "name": "block314",
+    "p": "Prob074_ece241_2014_q4",
+    "conn": {
+     "clk": "clk",
+     "x": "block306_s[0]",
+     "z": "block314_z"
+    }
+   },
+   {
+    "name": "block315",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block315_q"
+    }
+   },
+   {
+    "name": "block316",
+    "p": "Prob004_vector2",
+    "conn": {
+     "in": "{block316_in_hi, block314_z}",
+     "out": "block316_out"
+    }
+   },
+   {
+    "name": "block317",
+    "p": "Prob102_circuit3",
+    "conn": {
+     "a": "block315_q[0]",
+     "b": "block299_out_nand",
+     "c": "block317_c",
+     "d": "block313_out",
+     "q": "block317_q"
+    }
+   },
+   {
+    "name": "block318",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block311_heater",
+     "b": "block305_out",
+     "c": "block318_c",
+     "d": "block316_out[0]",
+     "e": "block303_out_nor",
+     "out": "block318_out"
+    }
+   },
+   {
+    "name": "block319",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block302_sum",
+     "data": "{block319_data_hi, block317_q}",
+     "q": "block319_q"
+    }
+   },
+   {
+    "name": "block320",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block320_a",
+     "b": "block318_out[0]",
+     "c": "block319_q[0]",
+     "d": "block226_out[0]",
+     "q": "block320_q"
+    }
+   },
+   {
+    "name": "block321",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block321_in_hi, block320_q}",
+     "done": "block321_done"
+    }
+   },
+   {
+    "name": "block322",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block322_in_hi, block321_done}",
+     "pos": "block322_pos"
+    }
+   },
+   {
+    "name": "block323",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block323_a",
+     "b": "block322_pos[0]",
+     "out_assign": "block323_out_assign",
+     "out_alwaysblock": "block323_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block324",
+    "p": "Prob124_rule110",
+    "conn": {
+     "clk": "clk",
+     "load": "block324_load",
+     "data": "{block324_data_hi, block323_out_assign}",
+     "q": "block324_q"
+    }
+   },
+   {
+    "name": "block325",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block324_q[0]",
+     "b": "block323_out_alwaysblock",
+     "c": "block325_c",
+     "d": "block206_q[0]",
+     "out": "block325_out"
+    }
+   },
+   {
+    "name": "block326",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block325_out",
+     "data": "{block326_data_hi, block288_out}",
+     "q": "block326_q"
+    }
+   },
+   {
+    "name": "block327",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "block326_q[2:0]",
+     "data0": "block327_data0",
+     "data1": "{block327_data1_hi, block303_out_and}",
+     "data2": "{block327_data2_hi, block29_aaah}",
+     "data3": "{block327_data3_hi, block126_p1y}",
+     "data4": "block113_s[3:0]",
+     "data5": "{block327_data5_hi, block66_walk_right}",
+     "out": "block327_out"
+    }
+   },
+   {
+    "name": "block328",
+    "p": "Prob010_mt2015_q4a",
+    "conn": {
+     "x": "block327_out[0]",
+     "y": "block258_out_assign",
+     "z": "block328_z"
+    }
+   },
+   {
+    "name": "block329",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block328_z",
+     "b": "block190_out_always_comb",
+     "c": "block258_out_always_ff",
+     "out": "block329_out"
+    }
+   },
+   {
+    "name": "block330",
+    "p": "Prob081_7458",
+    "conn": {
+     "p1a": "block330_p1a",
+     "p1b": "block329_out",
+     "p1c": "block87_out",
+     "p1d": "block109_fan",
+     "p1e": "block195_out_n",
+     "p1f": "block217_digging",
+     "p2a": "block25_out_or",
+     "p2b": "block19_next_state[0]",
+     "p2c": "block290_out[0]",
+     "p2d": "block330_p2d",
+     "p1y": "block330_p1y",
+     "p2y": "block330_p2y"
+    }
+   },
+   {
+    "name": "block331",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block331_d_hi, block330_p1y}",
+     "q": "block331_q"
+    }
+   },
+   {
+    "name": "block332",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block332_a_hi, block330_p2y}",
+     "q": "block332_q"
+    }
+   },
+   {
+    "name": "block333",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block333_in_hi, block331_q}",
+     "sel": "block332_q[7:0]",
+     "out": "block333_out"
+    }
+   },
+   {
+    "name": "block334",
+    "p": "Prob142_lemmings2",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block333_out[0]",
+     "bump_right": "block218_out_assign",
+     "ground": "block2_out_or_logical",
+     "walk_left": "block334_walk_left",
+     "walk_right": "block334_walk_right",
+     "aaah": "block334_aaah"
+    }
+   },
+   {
+    "name": "block335",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block334_walk_left",
+     "out": "block335_out"
+    }
+   },
+   {
+    "name": "block336",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "{block336_in_hi, block334_aaah}",
+     "done": "block336_done"
+    }
+   },
+   {
+    "name": "block337",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block337_in_hi, block336_done}",
+     "out_and": "block337_out_and",
+     "out_or": "block337_out_or",
+     "out_xor": "block337_out_xor"
+    }
+   },
+   {
+    "name": "block338",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block338_predict_valid",
+     "predict_taken": "block338_predict_taken",
+     "train_mispredicted": "block338_train_mispredicted",
+     "train_taken": "block337_out_or",
+     "train_history": "block338_train_history",
+     "predict_history": "block338_predict_history"
+    }
+   },
+   {
+    "name": "block339",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block339_load",
+     "data": "{block339_data_hi, block337_out_and}",
+     "q": "block339_q"
+    }
+   },
+   {
+    "name": "block340",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block340_in_hi, block334_walk_right}",
+     "out": "block340_out"
+    }
+   },
+   {
+    "name": "block341",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "{block341_sel_hi, block335_out}",
+     "data0": "block340_out[3:0]",
+     "data1": "block341_data1",
+     "data2": "block338_predict_history[3:0]",
+     "data3": "block341_data3",
+     "data4": "{block341_data4_hi, block337_out_xor}",
+     "data5": "block339_q[3:0]",
+     "out": "block341_out"
+    }
+   },
+   {
+    "name": "block342",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "{block342_a_hi, block341_out}",
+     "b": "{block342_b_hi, block293_cout}",
+     "c": "block342_c",
+     "d": "{block342_d_hi, block118_q}",
+     "min": "block342_min"
+    }
+   },
+   {
+    "name": "block343",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block343_x3",
+     "x2": "block342_min[0]",
+     "x1": "block280_out",
+     "f": "block343_f"
+    }
+   },
+   {
+    "name": "block344",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block344_bump_left",
+     "bump_right": "block344_bump_right",
+     "ground": "block344_ground",
+     "dig": "block343_f",
+     "walk_left": "block344_walk_left",
+     "walk_right": "block344_walk_right",
+     "aaah": "block344_aaah",
+     "digging": "block344_digging"
+    }
+   },
+   {
+    "name": "block345",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block345_d_hi, block344_walk_left}",
+     "q": "block345_q"
+    }
+   },
+   {
+    "name": "block346",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block345_q",
+     "b": "{block346_b_hi, block344_aaah}",
+     "s": "block346_s",
+     "overflow": "block346_overflow"
+    }
+   },
+   {
+    "name": "block347",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block347_d_hi, block344_digging}",
+     "q": "block347_q"
+    }
+   },
+   {
+    "name": "block348",
+    "p": "Prob021_mux256to1v",
+    "conn": {
+     "in": "{block348_in_hi, block346_s}",
+     "sel": "{block348_sel_hi, block346_overflow}",
+     "out": "block348_out"
+    }
+   },
+   {
+    "name": "block349",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "block347_q",
+     "out": "block349_out"
+    }
+   },
+   {
+    "name": "block350",
+    "p": "Prob103_circuit2",
+    "conn": {
+     "a": "block344_walk_right",
+     "b": "block348_out[0]",
+     "c": "block350_c",
+     "d": "block349_out[0]",
+     "q": "block350_q"
+    }
+   },
+   {
+    "name": "block351",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block351_code_hi, block350_q}",
+     "out": "block351_out",
+     "valid": "block351_valid"
+    }
+   },
+   {
+    "name": "block352",
+    "p": "Prob120_fsm3s",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block352_in",
+     "out": "block352_out"
+    }
+   },
+   {
+    "name": "block353",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "{block353_sel_hi, block352_out}",
+     "data0": "{block353_data0_hi, block351_valid}",
+     "data1": "{block353_data1_hi, block207_f}",
+     "data2": "block319_q[3:0]",
+     "data3": "block119_q",
+     "data4": "block176_out_different[3:0]",
+     "data5": "block353_data5",
+     "out": "block353_out"
+    }
+   },
+   {
+    "name": "block354",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "block353_out[2:0]",
+     "out": "block354_out"
+    }
+   },
+   {
+    "name": "block355",
+    "p": "Prob042_vector4",
+    "conn": {
+     "in": "{block355_in_hi, block354_out}",
+     "out": "block355_out"
+    }
+   },
+   {
+    "name": "block356",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block355_out[0]",
+     "b": "block356_b",
+     "c": "block233_aircon",
+     "d": "block356_d",
+     "e": "block213_out[0]",
+     "out": "block356_out"
+    }
+   },
+   {
+    "name": "block357",
+    "p": "Prob057_kmap2",
+    "conn": {
+     "a": "block356_out[0]",
+     "b": "block357_b",
+     "c": "block219_walk_left",
+     "d": "block357_d",
+     "out": "block357_out"
+    }
+   },
+   {
+    "name": "block358",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block358_in_hi, block357_out}",
+     "out_both": "block358_out_both",
+     "out_any": "block358_out_any",
+     "out_different": "block358_out_different"
+    }
+   },
+   {
+    "name": "block359",
+    "p": "Prob128_fsm_ps2",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "in": "block358_out_different[7:0]",
+     "done": "block359_done"
+    }
+   },
+   {
+    "name": "block360",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block359_done",
+     "in2": "block358_out_both[0]",
+     "in3": "block360_in3",
+     "out": "block360_out"
+    }
+   },
+   {
+    "name": "block361",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block361_code_hi, block360_out}",
+     "out": "block361_out",
+     "valid": "block361_valid"
+    }
+   },
+   {
+    "name": "block362",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block358_out_any[0]",
+     "b": "block361_out[0]",
+     "cin": "block361_valid",
+     "cout": "block362_cout",
+     "sum": "block362_sum"
+    }
+   },
+   {
+    "name": "block363",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block363_in_hi, block362_sum}",
+     "pos": "block363_pos"
+    }
+   },
+   {
+    "name": "block364",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block364_in",
+     "state": "block363_pos",
+     "next_state": "block364_next_state",
+     "out": "block364_out"
+    }
+   },
+   {
+    "name": "block365",
+    "p": "Prob127_lemmings1",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block364_next_state[0]",
+     "bump_right": "block365_bump_right",
+     "walk_left": "block365_walk_left",
+     "walk_right": "block365_walk_right"
+    }
+   },
+   {
+    "name": "block366",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block366_a_hi, block364_out}",
+     "q": "block366_q"
+    }
+   },
+   {
+    "name": "block367",
+    "p": "Prob076_always_case",
+    "conn": {
+     "sel": "{block367_sel_hi, block365_walk_left}",
+     "data0": "block366_q[3:0]",
+     "data1": "{block367_data1_hi, block362_cout}",
+     "data2": "{block367_data2_hi, block365_walk_right}",
+     "data3": "block23_out[3:0]",
+     "data4": "block104_out_not[3:0]",
+     "data5": "{block367_data5_hi, block188_out_xor}",
+     "out": "block367_out"
+    }
+   },
+   {
+    "name": "block368",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "{block368_a_hi, block367_out}",
+     "b": "block368_b",
+     "c": "block244_out[7:0]",
+     "d": "block368_d",
+     "min": "block368_min"
+    }
+   },
+   {
+    "name": "block369",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block368_min[0]",
+     "b": "block3_walk_left",
+     "q": "block369_q",
+     "state": "block369_state"
+    }
+   },
+   {
+    "name": "block370",
+    "p": "Prob108_rule90",
+    "conn": {
+     "clk": "clk",
+     "load": "block369_q",
+     "data": "{block370_data_hi, block369_state}",
+     "q": "block370_q"
+    }
+   },
+   {
+    "name": "block371",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block371_a",
+     "b": "block370_q[15:0]",
+     "c": "block371_c",
+     "d": "{block371_d_hi, block76_out}",
+     "e": "{block371_e_hi, block177_aircon}",
+     "f": "{block371_f_hi, block240_state}",
+     "g": "{block371_g_hi, block344_walk_left}",
+     "h": "{block371_h_hi, block17_walk_right}",
+     "i": "{block371_i_hi, block217_digging}",
+     "sel": "block356_out[3:0]",
+     "out": "block371_out"
+    }
+   },
+   {
+    "name": "block372",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block372_in_hi, block371_out}",
+     "out": "block372_out"
+    }
+   },
+   {
+    "name": "block373",
+    "p": "Prob087_gates",
+    "conn": {
+     "a": "block372_out[0]",
+     "b": "block30_f",
+     "out_and": "block373_out_and",
+     "out_or": "block373_out_or",
+     "out_xor": "block373_out_xor",
+     "out_nand": "block373_out_nand",
+     "out_nor": "block373_out_nor",
+     "out_xnor": "block373_out_xnor",
+     "out_anotb": "block373_out_anotb"
+    }
+   },
+   {
+    "name": "block374",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block373_out_xnor",
+     "b": "block374_b",
+     "out_assign": "block374_out_assign",
+     "out_alwaysblock": "block374_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block375",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block375_d_hi, block374_out_assign}",
+     "q": "block375_q"
+    }
+   },
+   {
+    "name": "block376",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block376_in_hi, block373_out_anotb}",
+     "pos": "block376_pos"
+    }
+   },
+   {
+    "name": "block377",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block377_a",
+     "b": "{block377_b_hi, block373_out_xor}",
+     "out_or_bitwise": "block377_out_or_bitwise",
+     "out_or_logical": "block377_out_or_logical",
+     "out_not": "block377_out_not"
+    }
+   },
+   {
+    "name": "block378",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block378_a_hi, block373_out_nor}",
+     "q": "block378_q"
+    }
+   },
+   {
+    "name": "block379",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "{block379_a_hi, block374_out_alwaysblock}",
+     "b": "block379_b",
+     "c": "{block379_c_hi, block376_pos}",
+     "d": "block379_d",
+     "min": "block379_min"
+    }
+   },
+   {
+    "name": "block380",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block380_d_hi, block373_out_nand}",
+     "q": "block380_q"
+    }
+   },
+   {
+    "name": "block381",
+    "p": "Prob114_bugs_case",
+    "conn": {
+     "code": "{block381_code_hi, block373_out_or}",
+     "out": "block381_out",
+     "valid": "block381_valid"
+    }
+   },
+   {
+    "name": "block382",
+    "p": "Prob047_dff8ar",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "d": "{block382_d_hi, block377_out_or_bitwise}",
+     "q": "block382_q"
+    }
+   },
+   {
+    "name": "block383",
+    "p": "Prob126_circuit6",
+    "conn": {
+     "a": "{block383_a_hi, block377_out_or_logical}",
+     "q": "block383_q"
+    }
+   },
+   {
+    "name": "block384",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "block382_q",
+     "b": "block380_q",
+     "s": "block384_s",
+     "overflow": "block384_overflow"
+    }
+   },
+   {
+    "name": "block385",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block385_a",
+     "b": "block373_out_and",
+     "out_assign": "block385_out_assign",
+     "out_alwaysblock": "block385_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block386",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "block386_in",
+     "out_and": "block386_out_and",
+     "out_or": "block386_out_or",
+     "out_xor": "block386_out_xor"
+    }
+   },
+   {
+    "name": "block387",
+    "p": "Prob072_thermostat",
+    "conn": {
+     "mode": "block384_overflow",
+     "too_cold": "block384_s[0]",
+     "too_hot": "block387_too_hot",
+     "fan_on": "block375_q[0]",
+     "heater": "block387_heater",
+     "aircon": "block387_aircon",
+     "fan": "block387_fan"
+    }
+   },
+   {
+    "name": "block388",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block387_heater",
+     "b": "block377_out_not[0]",
+     "cin": "block388_cin",
+     "cout": "block388_cout",
+     "sum": "block388_sum"
+    }
+   },
+   {
+    "name": "block389",
+    "p": "Prob055_conditional",
+    "conn": {
+     "a": "{block389_a_hi, block387_aircon}",
+     "b": "block389_b",
+     "c": "{block389_c_hi, block387_fan}",
+     "d": "{block389_d_hi, block385_out_assign}",
+     "min": "block389_min"
+    }
+   },
+   {
+    "name": "block390",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "{block390_in_hi, block388_cout}",
+     "pos": "block390_pos"
+    }
+   },
+   {
+    "name": "block391",
+    "p": "Prob023_vector100r",
+    "conn": {
+     "in": "{block391_in_hi, block378_q}",
+     "out": "block391_out"
+    }
+   },
+   {
+    "name": "block392",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block392_predict_valid",
+     "predict_taken": "block386_out_and",
+     "train_mispredicted": "block381_valid",
+     "train_taken": "block390_pos[0]",
+     "train_history": "{block392_train_history_hi, block386_out_xor}",
+     "predict_history": "block392_predict_history"
+    }
+   },
+   {
+    "name": "block393",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block393_d_hi, block388_sum}",
+     "q": "block393_q"
+    }
+   },
+   {
+    "name": "block394",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block389_min[0]",
+     "b": "block392_predict_history[0]",
+     "c": "block379_min[0]",
+     "d": "block386_out_or",
+     "out": "block394_out"
+    }
+   },
+   {
+    "name": "block395",
+    "p": "Prob027_fadd",
+    "conn": {
+     "a": "block381_out[0]",
+     "b": "block385_out_alwaysblock",
+     "cin": "block391_out[0]",
+     "cout": "block395_cout",
+     "sum": "block395_sum"
+    }
+   },
+   {
+    "name": "block396",
+    "p": "Prob041_dff8r",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block396_d_hi, block395_cout}",
+     "q": "block396_q"
+    }
+   },
+   {
+    "name": "block397",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block393_q[0]",
+     "predict_taken": "block397_predict_taken",
+     "train_mispredicted": "block396_q[0]",
+     "train_taken": "block397_train_taken",
+     "train_history": "{block397_train_history_hi, block395_sum}",
+     "predict_history": "block397_predict_history"
+    }
+   },
+   {
+    "name": "block398",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "block397_predict_history[7:0]",
+     "pos": "block398_pos"
+    }
+   },
+   {
+    "name": "block399",
+    "p": "Prob051_gates4",
+    "conn": {
+     "in": "{block399_in_hi, block394_out}",
+     "out_and": "block399_out_and",
+     "out_or": "block399_out_or",
+     "out_xor": "block399_out_xor"
+    }
+   },
+   {
+    "name": "block400",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block400_in_hi, block399_out_and}",
+     "out": "block400_out"
+    }
+   },
+   {
+    "name": "block401",
+    "p": "Prob100_fsm3comb",
+    "conn": {
+     "in": "block399_out_or",
+     "state": "{block401_state_hi, block399_out_xor}",
+     "next_state": "block401_next_state",
+     "out": "block401_out"
+    }
+   },
+   {
+    "name": "block402",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block402_in_hi, block401_out}",
+     "out": "block402_out"
+    }
+   },
+   {
+    "name": "block403",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "block398_pos",
+     "out": "block403_out"
+    }
+   },
+   {
+    "name": "block404",
+    "p": "Prob092_gatesv100",
+    "conn": {
+     "in": "{block404_in_hi, block403_out}",
+     "out_both": "block404_out_both",
+     "out_any": "block404_out_any",
+     "out_different": "block404_out_different"
+    }
+   },
+   {
+    "name": "block405",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block405_in_hi, block404_out_different}",
+     "out": "block405_out"
+    }
+   },
+   {
+    "name": "block406",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "block401_next_state",
+     "B": "block404_out_any[1:0]",
+     "z": "block406_z"
+    }
+   },
+   {
+    "name": "block407",
+    "p": "Prob044_vectorgates",
+    "conn": {
+     "a": "block404_out_both[2:0]",
+     "b": "{block407_b_hi, block400_out}",
+     "out_or_bitwise": "block407_out_or_bitwise",
+     "out_or_logical": "block407_out_or_logical",
+     "out_not": "block407_out_not"
+    }
+   },
+   {
+    "name": "block408",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block408_bump_left",
+     "bump_right": "block408_bump_right",
+     "ground": "block408_ground",
+     "dig": "block407_out_or_logical",
+     "walk_left": "block408_walk_left",
+     "walk_right": "block408_walk_right",
+     "aaah": "block408_aaah",
+     "digging": "block408_digging"
+    }
+   },
+   {
+    "name": "block409",
+    "p": "Prob112_always_case2",
+    "conn": {
+     "in": "block405_out[3:0]",
+     "pos": "block409_pos"
+    }
+   },
+   {
+    "name": "block410",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block410_a",
+     "b": "block406_z",
+     "out_assign": "block410_out_assign",
+     "out_alwaysblock": "block410_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block411",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "{block411_A_hi, block408_walk_left}",
+     "B": "{block411_B_hi, block408_digging}",
+     "z": "block411_z"
+    }
+   },
+   {
+    "name": "block412",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block411_z",
+     "b": "block412_b",
+     "c": "block410_out_alwaysblock",
+     "d": "block407_out_not[0]",
+     "e": "block407_out_or_bitwise[0]",
+     "out": "block412_out"
+    }
+   },
+   {
+    "name": "block413",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block413_a",
+     "b": "block412_out[0]",
+     "c": "block408_walk_right",
+     "d": "block409_pos[0]",
+     "out": "block413_out"
+    }
+   },
+   {
+    "name": "block414",
+    "p": "Prob046_dff8p",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "d": "{block414_d_hi, block413_out}",
+     "q": "block414_q"
+    }
+   },
+   {
+    "name": "block415",
+    "p": "Prob155_lemmings4",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "bump_left": "block414_q[0]",
+     "bump_right": "block415_bump_right",
+     "ground": "block408_aaah",
+     "dig": "block415_dig",
+     "walk_left": "block415_walk_left",
+     "walk_right": "block415_walk_right",
+     "aaah": "block415_aaah",
+     "digging": "block415_digging"
+    }
+   },
+   {
+    "name": "block416",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block415_aaah",
+     "b": "block415_walk_left",
+     "c": "block416_c",
+     "out": "block416_out"
+    }
+   },
+   {
+    "name": "block417",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block415_walk_right",
+     "b": "block402_out[0]",
+     "c": "block410_out_assign",
+     "d": "block416_out",
+     "e": "block415_digging",
+     "out": "block417_out"
+    }
+   },
+   {
+    "name": "block418",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "block418_in",
+     "pos": "block418_pos"
+    }
+   },
+   {
+    "name": "block419",
+    "p": "Prob122_kmap4",
+    "conn": {
+     "a": "block418_pos[0]",
+     "b": "block388_sum",
+     "c": "block263_pos[0]",
+     "d": "block36_out_anotb",
+     "out": "block419_out"
+    }
+   },
+   {
+    "name": "block420",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block420_in_hi, block419_out}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block420_out_xor"
+    }
+   },
+   {
+    "name": "block421",
+    "p": "Prob118_history_shift",
+    "conn": {
+     "clk": "clk",
+     "areset": "reset",
+     "predict_valid": "block420_out_xor",
+     "predict_taken": "block362_sum",
+     "train_mispredicted": "block224_valid",
+     "train_taken": "block1_out_different[0]",
+     "train_history": "{block421_train_history_hi, block144_aaah}",
+     "predict_history": "block421_predict_history"
+    }
+   },
+   {
+    "name": "block422",
+    "p": "Prob058_alwaysblock2",
+    "conn": {
+     "clk": "clk",
+     "a": "block422_a",
+     "b": "block421_predict_history[0]",
+     "out_assign": "block422_out_assign",
+     "out_always_comb": "block422_out_always_comb",
+     "out_always_ff": "block422_out_always_ff"
+    }
+   },
+   {
+    "name": "block423",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "{block423_a_hi, block422_out_always_ff}",
+     "b": "block423_b",
+     "c": "{block423_c_hi, block422_out_assign}",
+     "d": "{block423_d_hi, block422_out_always_comb}",
+     "e": "block423_e",
+     "f": "{block423_f_hi, block373_out_nand}",
+     "g": "{block423_g_hi, block128_Q}",
+     "h": "block423_h",
+     "i": "{block423_i_hi, block408_aaah}",
+     "sel": "block423_sel",
+     "out": "block423_out"
+    }
+   },
+   {
+    "name": "block424",
+    "p": "Prob020_mt2015_eq2",
+    "conn": {
+     "A": "block423_out[1:0]",
+     "B": "{block424_B_hi, block373_out_or}",
+     "z": "block424_z"
+    }
+   },
+   {
+    "name": "block425",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block424_z",
+     "in2": "block152_out[0]",
+     "in3": "block425_in3",
+     "out": "block425_out"
+    }
+   },
+   {
+    "name": "block426",
+    "p": "Prob052_gates100",
+    "conn": {
+     "in": "{block426_in_hi, block425_out}",
+     "out_and": "",
+     "out_or": "",
+     "out_xor": "block426_out_xor"
+    }
+   },
+   {
+    "name": "block427",
+    "p": "Prob009_popcount3",
+    "conn": {
+     "in": "{block427_in_hi, block426_out_xor}",
+     "out": "block427_out"
+    }
+   },
+   {
+    "name": "block428",
+    "p": "Prob050_kmap1",
+    "conn": {
+     "a": "block427_out[0]",
+     "b": "block410_out_alwaysblock",
+     "c": "block191_out_any[0]",
+     "out": "block428_out"
+    }
+   },
+   {
+    "name": "block429",
+    "p": "Prob026_alwaysblock1",
+    "conn": {
+     "a": "block428_out",
+     "b": "block66_walk_left",
+     "out_assign": "block429_out_assign",
+     "out_alwaysblock": "block429_out_alwaysblock"
+    }
+   },
+   {
+    "name": "block430",
+    "p": "Prob030_popcount255",
+    "conn": {
+     "in": "{block430_in_hi, block429_out_alwaysblock}",
+     "out": "block430_out"
+    }
+   },
+   {
+    "name": "block431",
+    "p": "Prob038_count15",
+    "conn": {
+     "clk": "clk",
+     "reset": "reset",
+     "q": "block431_q"
+    }
+   },
+   {
+    "name": "block432",
+    "p": "Prob077_wire_decl",
+    "conn": {
+     "a": "block432_a",
+     "b": "block429_out_assign",
+     "c": "block431_q[0]",
+     "d": "block432_d",
+     "out": "block432_out",
+     "out_n": "block432_out_n"
+    }
+   },
+   {
+    "name": "block433",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block433_in_hi, block432_out_n}",
+     "pos": "block433_pos"
+    }
+   },
+   {
+    "name": "block434",
+    "p": "Prob029_m2014_q4g",
+    "conn": {
+     "in1": "block430_out[0]",
+     "in2": "block432_out",
+     "in3": "block433_pos[0]",
+     "out": "block434_out"
+    }
+   },
+   {
+    "name": "block435",
+    "p": "Prob033_ece241_2014_q1c",
+    "conn": {
+     "a": "{block435_a_hi, block434_out}",
+     "b": "block435_b",
+     "s": "block435_s",
+     "overflow": "block435_overflow"
+    }
+   },
+   {
+    "name": "block436",
+    "p": "Prob147_circuit10",
+    "conn": {
+     "clk": "clk",
+     "a": "block436_a",
+     "b": "block435_s[0]",
+     "q": "block436_q",
+     "state": "block436_state"
+    }
+   },
+   {
+    "name": "block437",
+    "p": "Prob071_always_casez",
+    "conn": {
+     "in": "{block437_in_hi, block436_state}",
+     "pos": "block437_pos"
+    }
+   },
+   {
+    "name": "block438",
+    "p": "Prob043_vector5",
+    "conn": {
+     "a": "block437_pos[0]",
+     "b": "block436_q",
+     "c": "block435_overflow",
+     "d": "block438_d",
+     "e": "block120_walk_right",
+     "out": "block438_out"
+    }
+   },
+   {
+    "name": "block439",
+    "p": "Prob097_mux9to1v",
+    "conn": {
+     "a": "block438_out[15:0]",
+     "b": "{block439_b_hi, block289_q}",
+     "c": "{block439_c_hi, block407_out_or_bitwise}",
+     "d": "block439_d",
+     "e": "{block439_e_hi, block72_out_assign}",
+     "f": "block439_f",
+     "g": "{block439_g_hi, block193_aaah}",
+     "h": "block246_out[15:0]",
+     "i": "{block439_i_hi, block261_out_anotb}",
+     "sel": "block439_sel",
+     "out": "block439_out"
+    }
+   },
+   {
+    "name": "block440",
+    "p": "Prob069_truthtable1",
+    "conn": {
+     "x3": "block439_out[0]",
+     "x2": "block230_out_nand",
+     "x1": "block285_q[0]",
+     "f": "block440_f"
+    }
+   }
+  ],
+  "inputs": [
+   [
+    "block1_in",
+    100
+   ],
+   [
+    "block2_a",
+    3
+   ],
+   [
+    "block3_dig",
+    1
+   ],
+   [
+    "block4_j",
+    1
+   ],
+   [
+    "block6_b",
+    8
+   ],
+   [
+    "block6_c_hi",
+    7
+   ],
+   [
+    "block6_d_hi",
+    7
+   ],
+   [
+    "block7_c",
+    1
+   ],
+   [
+    "block8_b",
+    1
+   ],
+   [
+    "block9_in_hi",
+    99
+   ],
+   [
+    "block10_bump_left",
+    1
+   ],
+   [
+    "block10_ground",
+    1
+   ],
+   [
+    "block12_in_hi",
+    99
+   ],
+   [
+    "block13_a",
+    1
+   ],
+   [
+    "block13_b",
+    1
+   ],
+   [
+    "block14_a",
+    8
+   ],
+   [
+    "block14_b_hi",
+    7
+   ],
+   [
+    "block14_c",
+    8
+   ],
+   [
+    "block14_d",
+    8
+   ],
+   [
+    "block15_in",
+    1
+   ],
+   [
+    "block15_state_hi",
+    1
+   ],
+   [
+    "block16_in_hi",
+    98
+   ],
+   [
+    "block18_data_hi",
+    511
+   ],
+   [
+    "block19_in",
+    1
+   ],
+   [
+    "block19_state_hi",
+    1
+   ],
+   [
+    "block21_d_hi",
+    7
+   ],
+   [
+    "block22_d_hi",
+    7
+   ],
+   [
+    "block23_in_hi",
+    6
+   ],
+   [
+    "block25_a",
+    1
+   ],
+   [
+    "block26_c",
+    1
+   ],
+   [
+    "block27_ground",
+    1
+   ],
+   [
+    "block28_too_hot",
+    1
+   ],
+   [
+    "block29_ground",
+    1
+   ],
+   [
+    "block29_dig",
+    1
+   ],
+   [
+    "block31_in",
+    1024
+   ],
+   [
+    "block31_sel_hi",
+    7
+   ],
+   [
+    "block32_train_mispredicted",
+    1
+   ],
+   [
+    "block32_train_history",
+    32
+   ],
+   [
+    "block33_in_hi",
+    7
+   ],
+   [
+    "block34_in_hi",
+    252
+   ],
+   [
+    "block35_a",
+    1
+   ],
+   [
+    "block37_x_hi",
+    3
+   ],
+   [
+    "block39_x3",
+    1
+   ],
+   [
+    "block40_x_hi",
+    3
+   ],
+   [
+    "block41_in_hi",
+    31
+   ],
+   [
+    "block42_a",
+    1
+   ],
+   [
+    "block43_in_hi",
+    99
+   ],
+   [
+    "block44_p1a",
+    1
+   ],
+   [
+    "block44_p1b",
+    1
+   ],
+   [
+    "block44_p1c",
+    1
+   ],
+   [
+    "block44_p1e",
+    1
+   ],
+   [
+    "block44_p2b",
+    1
+   ],
+   [
+    "block44_p2d",
+    1
+   ],
+   [
+    "block45_in_hi",
+    2
+   ],
+   [
+    "block46_in_hi",
+    3
+   ],
+   [
+    "block47_predict_valid",
+    1
+   ],
+   [
+    "block47_train_history_hi",
+    31
+   ],
+   [
+    "block48_in_hi",
+    1
+   ],
+   [
+    "block49_in_hi",
+    99
+   ],
+   [
+    "block50_in_hi",
+    7
+   ],
+   [
+    "block53_mode",
+    1
+   ],
+   [
+    "block55_in_hi",
+    99
+   ],
+   [
+    "block56_b",
+    1
+   ],
+   [
+    "block56_c",
+    1
+   ],
+   [
+    "block56_d",
+    1
+   ],
+   [
+    "block58_x_hi",
+    1
+   ],
+   [
+    "block59_bump_right",
+    1
+   ],
+   [
+    "block59_dig",
+    1
+   ],
+   [
+    "block60_in_hi",
+    99
+   ],
+   [
+    "block61_b_hi",
+    2
+   ],
+   [
+    "block62_in_hi",
+    94
+   ],
+   [
+    "block63_in_hi",
+    31
+   ],
+   [
+    "block65_y",
+    1
+   ],
+   [
+    "block67_bump_left",
+    1
+   ],
+   [
+    "block67_dig",
+    1
+   ],
+   [
+    "block69_data_hi",
+    511
+   ],
+   [
+    "block70_sel_hi",
+    2
+   ],
+   [
+    "block70_data0",
+    4
+   ],
+   [
+    "block70_data1",
+    4
+   ],
+   [
+    "block70_data2_hi",
+    3
+   ],
+   [
+    "block70_data3_hi",
+    3
+   ],
+   [
+    "block70_data4",
+    4
+   ],
+   [
+    "block70_data5_hi",
+    3
+   ],
+   [
+    "block71_in1",
+    1
+   ],
+   [
+    "block71_in3",
+    1
+   ],
+   [
+    "block72_a",
+    1
+   ],
+   [
+    "block73_p1a",
+    1
+   ],
+   [
+    "block73_p1b",
+    1
+   ],
+   [
+    "block73_p2a",
+    1
+   ],
+   [
+    "block73_p2d",
+    1
+   ],
+   [
+    "block75_x_hi",
+    3
+   ],
+   [
+    "block76_a",
+    1
+   ],
+   [
+    "block77_d_hi",
+    7
+   ],
+   [
+    "block78_b",
+    1
+   ],
+   [
+    "block78_d",
+    1
+   ],
+   [
+    "block79_a_hi",
+    5
+   ],
+   [
+    "block79_b",
+    8
+   ],
+   [
+    "block79_c_hi",
+    7
+   ],
+   [
+    "block79_d",
+    8
+   ],
+   [
+    "block80_in_hi",
+    7
+   ],
+   [
+    "block81_a",
+    1
+   ],
+   [
+    "block81_b",
+    1
+   ],
+   [
+    "block82_A_hi",
+    1
+   ],
+   [
+    "block82_B_hi",
+    1
+   ],
+   [
+    "block83_in_hi",
+    92
+   ],
+   [
+    "block84_in_hi",
+    99
+   ],
+   [
+    "block85_ground",
+    1
+   ],
+   [
+    "block87_in",
+    1
+   ],
+   [
+    "block87_state_hi",
+    1
+   ],
+   [
+    "block88_a",
+    1
+   ],
+   [
+    "block88_d",
+    1
+   ],
+   [
+    "block89_state",
+    2
+   ],
+   [
+    "block90_in3",
+    1
+   ],
+   [
+    "block94_A_hi",
+    1
+   ],
+   [
+    "block94_B_hi",
+    1
+   ],
+   [
+    "block97_d_hi",
+    7
+   ],
+   [
+    "block98_in_hi",
+    92
+   ],
+   [
+    "block99_a",
+    1
+   ],
+   [
+    "block99_d",
+    1
+   ],
+   [
+    "block101_in_hi",
+    7
+   ],
+   [
+    "block102_in_hi",
+    924
+   ],
+   [
+    "block102_sel",
+    8
+   ],
+   [
+    "block103_b_hi",
+    5
+   ],
+   [
+    "block104_a_hi",
+    2
+   ],
+   [
+    "block104_b",
+    3
+   ],
+   [
+    "block105_code_hi",
+    7
+   ],
+   [
+    "block106_b",
+    1
+   ],
+   [
+    "block107_in_hi",
+    1023
+   ],
+   [
+    "block107_sel_hi",
+    2
+   ],
+   [
+    "block108_d_hi",
+    7
+   ],
+   [
+    "block110_a",
+    8
+   ],
+   [
+    "block110_c",
+    8
+   ],
+   [
+    "block111_in_hi",
+    3
+   ],
+   [
+    "block113_a",
+    8
+   ],
+   [
+    "block113_b_hi",
+    7
+   ],
+   [
+    "block115_c",
+    1
+   ],
+   [
+    "block116_in_hi",
+    252
+   ],
+   [
+    "block120_bump_left",
+    1
+   ],
+   [
+    "block120_ground",
+    1
+   ],
+   [
+    "block120_dig",
+    1
+   ],
+   [
+    "block122_dig",
+    1
+   ],
+   [
+    "block124_bump_left",
+    1
+   ],
+   [
+    "block125_a_hi",
+    15
+   ],
+   [
+    "block125_b_hi",
+    15
+   ],
+   [
+    "block125_c",
+    16
+   ],
+   [
+    "block125_d",
+    16
+   ],
+   [
+    "block125_e",
+    16
+   ],
+   [
+    "block125_f_hi",
+    12
+   ],
+   [
+    "block125_g_hi",
+    15
+   ],
+   [
+    "block125_h",
+    16
+   ],
+   [
+    "block125_i_hi",
+    15
+   ],
+   [
+    "block125_sel",
+    4
+   ],
+   [
+    "block126_p1d",
+    1
+   ],
+   [
+    "block126_p2a",
+    1
+   ],
+   [
+    "block126_p2c",
+    1
+   ],
+   [
+    "block129_sel",
+    3
+   ],
+   [
+    "block129_data0_hi",
+    3
+   ],
+   [
+    "block129_data1_hi",
+    3
+   ],
+   [
+    "block129_data2_hi",
+    3
+   ],
+   [
+    "block129_data3_hi",
+    3
+   ],
+   [
+    "block129_data4_hi",
+    3
+   ],
+   [
+    "block129_data5_hi",
+    3
+   ],
+   [
+    "block131_in_hi",
+    1022
+   ],
+   [
+    "block131_sel",
+    8
+   ],
+   [
+    "block132_in_hi",
+    96
+   ],
+   [
+    "block133_b",
+    1
+   ],
+   [
+    "block134_in",
+    1024
+   ],
+   [
+    "block134_sel_hi",
+    7
+   ],
+   [
+    "block137_x3",
+    1
+   ],
+   [
+    "block137_x2",
+    1
+   ],
+   [
+    "block138_x_hi",
+    3
+   ],
+   [
+    "block139_d_hi",
+    7
+   ],
+   [
+    "block140_b",
+    1
+   ],
+   [
+    "block141_in",
+    1
+   ],
+   [
+    "block141_state_hi",
+    1
+   ],
+   [
+    "block142_in_hi",
+    7
+   ],
+   [
+    "block143_in_hi",
+    7
+   ],
+   [
+    "block144_bump_left",
+    1
+   ],
+   [
+    "block144_dig",
+    1
+   ],
+   [
+    "block145_b",
+    1
+   ],
+   [
+    "block147_data_hi",
+    511
+   ],
+   [
+    "block148_code_hi",
+    7
+   ],
+   [
+    "block149_in3",
+    1
+   ],
+   [
+    "block150_state_hi",
+    1
+   ],
+   [
+    "block152_in_hi",
+    4
+   ],
+   [
+    "block153_in",
+    1024
+   ],
+   [
+    "block153_sel_hi",
+    7
+   ],
+   [
+    "block154_B_hi",
+    1
+   ],
+   [
+    "block156_p1c",
+    1
+   ],
+   [
+    "block156_p1d",
+    1
+   ],
+   [
+    "block156_p1e",
+    1
+   ],
+   [
+    "block157_bump_right",
+    1
+   ],
+   [
+    "block158_in_hi",
+    254
+   ],
+   [
+    "block159_k",
+    1
+   ],
+   [
+    "block160_a",
+    1
+   ],
+   [
+    "block161_A_hi",
+    1
+   ],
+   [
+    "block161_B_hi",
+    1
+   ],
+   [
+    "block163_bump_right",
+    1
+   ],
+   [
+    "block163_ground",
+    1
+   ],
+   [
+    "block164_in_hi",
+    7
+   ],
+   [
+    "block167_d_hi",
+    4
+   ],
+   [
+    "block168_p1f",
+    1
+   ],
+   [
+    "block169_b",
+    1
+   ],
+   [
+    "block172_d_hi",
+    7
+   ],
+   [
+    "block173_a",
+    1
+   ],
+   [
+    "block173_b",
+    1
+   ],
+   [
+    "block174_k",
+    1
+   ],
+   [
+    "block175_d_hi",
+    7
+   ],
+   [
+    "block176_in_hi",
+    99
+   ],
+   [
+    "block177_fan_on",
+    1
+   ],
+   [
+    "block178_in_hi",
+    2
+   ],
+   [
+    "block179_p1d",
+    1
+   ],
+   [
+    "block179_p1e",
+    1
+   ],
+   [
+    "block179_p2b",
+    1
+   ],
+   [
+    "block179_p2c",
+    1
+   ],
+   [
+    "block179_p2d",
+    1
+   ],
+   [
+    "block180_in_hi",
+    31
+   ],
+   [
+    "block182_a_hi",
+    2
+   ],
+   [
+    "block184_d_hi",
+    7
+   ],
+   [
+    "block187_load",
+    1
+   ],
+   [
+    "block187_data_hi",
+    511
+   ],
+   [
+    "block190_a",
+    1
+   ],
+   [
+    "block191_in_hi",
+    99
+   ],
+   [
+    "block193_bump_left",
+    1
+   ],
+   [
+    "block193_bump_right",
+    1
+   ],
+   [
+    "block193_dig",
+    1
+   ],
+   [
+    "block194_a",
+    1
+   ],
+   [
+    "block195_b",
+    1
+   ],
+   [
+    "block196_j",
+    1
+   ],
+   [
+    "block200_a",
+    1
+   ],
+   [
+    "block202_a_hi",
+    7
+   ],
+   [
+    "block202_b",
+    8
+   ],
+   [
+    "block203_a",
+    1
+   ],
+   [
+    "block204_k",
+    1
+   ],
+   [
+    "block206_data_hi",
+    511
+   ],
+   [
+    "block208_p1f",
+    1
+   ],
+   [
+    "block209_a",
+    16
+   ],
+   [
+    "block209_b_hi",
+    15
+   ],
+   [
+    "block209_c_hi",
+    15
+   ],
+   [
+    "block209_d_hi",
+    15
+   ],
+   [
+    "block209_e_hi",
+    15
+   ],
+   [
+    "block209_f_hi",
+    15
+   ],
+   [
+    "block209_h",
+    16
+   ],
+   [
+    "block209_i",
+    16
+   ],
+   [
+    "block209_sel_hi",
+    3
+   ],
+   [
+    "block211_in_hi",
+    7
+   ],
+   [
+    "block213_a_hi",
+    8
+   ],
+   [
+    "block213_b",
+    16
+   ],
+   [
+    "block213_d_hi",
+    15
+   ],
+   [
+    "block213_e_hi",
+    15
+   ],
+   [
+    "block213_f",
+    16
+   ],
+   [
+    "block213_h_hi",
+    15
+   ],
+   [
+    "block213_i_hi",
+    15
+   ],
+   [
+    "block213_sel_hi",
+    3
+   ],
+   [
+    "block216_data_hi",
+    511
+   ],
+   [
+    "block217_bump_left",
+    1
+   ],
+   [
+    "block217_bump_right",
+    1
+   ],
+   [
+    "block219_bump_right",
+    1
+   ],
+   [
+    "block219_dig",
+    1
+   ],
+   [
+    "block220_in_hi",
+    31
+   ],
+   [
+    "block221_in_hi",
+    7
+   ],
+   [
+    "block222_a",
+    1
+   ],
+   [
+    "block222_c",
+    1
+   ],
+   [
+    "block223_in_hi",
+    7
+   ],
+   [
+    "block225_d",
+    1
+   ],
+   [
+    "block226_a",
+    1
+   ],
+   [
+    "block226_b",
+    1
+   ],
+   [
+    "block227_B",
+    2
+   ],
+   [
+    "block232_a_hi",
+    15
+   ],
+   [
+    "block232_b_hi",
+    15
+   ],
+   [
+    "block232_c_hi",
+    15
+   ],
+   [
+    "block232_d_hi",
+    15
+   ],
+   [
+    "block232_e",
+    16
+   ],
+   [
+    "block232_f_hi",
+    15
+   ],
+   [
+    "block232_g_hi",
+    15
+   ],
+   [
+    "block232_h",
+    16
+   ],
+   [
+    "block232_i",
+    16
+   ],
+   [
+    "block232_sel_hi",
+    3
+   ],
+   [
+    "block233_fan_on",
+    1
+   ],
+   [
+    "block234_a_hi",
+    2
+   ],
+   [
+    "block234_b_hi",
+    2
+   ],
+   [
+    "block237_code_hi",
+    5
+   ],
+   [
+    "block238_x3",
+    1
+   ],
+   [
+    "block239_predict_taken",
+    1
+   ],
+   [
+    "block239_train_history",
+    32
+   ],
+   [
+    "block243_in_hi",
+    7
+   ],
+   [
+    "block244_b_hi",
+    15
+   ],
+   [
+    "block244_c_hi",
+    15
+   ],
+   [
+    "block244_d_hi",
+    15
+   ],
+   [
+    "block244_e",
+    16
+   ],
+   [
+    "block244_f_hi",
+    15
+   ],
+   [
+    "block244_g_hi",
+    15
+   ],
+   [
+    "block244_h_hi",
+    15
+   ],
+   [
+    "block244_i_hi",
+    15
+   ],
+   [
+    "block244_sel_hi",
+    3
+   ],
+   [
+    "block245_b_hi",
+    7
+   ],
+   [
+    "block246_in_hi",
+    99
+   ],
+   [
+    "block247_x",
+    1
+   ],
+   [
+    "block249_load",
+    1
+   ],
+   [
+    "block249_data_hi",
+    496
+   ],
+   [
+    "block252_d_hi",
+    7
+   ],
+   [
+    "block253_b",
+    1
+   ],
+   [
+    "block254_in_hi",
+    7
+   ],
+   [
+    "block257_a_hi",
+    2
+   ],
+   [
+    "block259_d_hi",
+    7
+   ],
+   [
+    "block260_bump_right",
+    1
+   ],
+   [
+    "block260_ground",
+    1
+   ],
+   [
+    "block263_in_hi",
+    3
+   ],
+   [
+    "block264_d_hi",
+    7
+   ],
+   [
+    "block266_in_hi",
+    31
+   ],
+   [
+    "block268_c",
+    1
+   ],
+   [
+    "block269_a_hi",
+    2
+   ],
+   [
+    "block269_b_hi",
+    2
+   ],
+   [
+    "block270_bump_right",
+    1
+   ],
+   [
+    "block271_data0_hi",
+    2
+   ],
+   [
+    "block271_data1_hi",
+    3
+   ],
+   [
+    "block271_data2_hi",
+    3
+   ],
+   [
+    "block271_data4",
+    4
+   ],
+   [
+    "block271_data5",
+    4
+   ],
+   [
+    "block272_b",
+    1
+   ],
+   [
+    "block275_dig",
+    1
+   ],
+   [
+    "block276_code_hi",
+    7
+   ],
+   [
+    "block277_data",
+    512
+   ],
+   [
+    "block279_d_hi",
+    4
+   ],
+   [
+    "block280_c",
+    1
+   ],
+   [
+    "block280_d",
+    1
+   ],
+   [
+    "block281_d_hi",
+    7
+   ],
+   [
+    "block284_load",
+    1
+   ],
+   [
+    "block284_data_hi",
+    504
+   ],
+   [
+    "block285_load",
+    1
+   ],
+   [
+    "block285_data_hi",
+    480
+   ],
+   [
+    "block286_b",
+    1
+   ],
+   [
+    "block288_in_hi",
+    247
+   ],
+   [
+    "block290_in_hi",
+    4
+   ],
+   [
+    "block292_x3",
+    1
+   ],
+   [
+    "block294_in_hi",
+    7
+   ],
+   [
+    "block295_c",
+    1
+   ],
+   [
+    "block297_in_hi",
+    3
+   ],
+   [
+    "block298_in_hi",
+    7
+   ],
+   [
+    "block299_a",
+    1
+   ],
+   [
+    "block300_in_hi",
+    7
+   ],
+   [
+    "block301_data_hi",
+    504
+   ],
+   [
+    "block302_cin",
+    1
+   ],
+   [
+    "block306_a",
+    8
+   ],
+   [
+    "block306_b_hi",
+    7
+   ],
+   [
+    "block308_in_hi",
+    31
+   ],
+   [
+    "block309_b",
+    1
+   ],
+   [
+    "block311_too_hot",
+    1
+   ],
+   [
+    "block312_sel_hi",
+    2
+   ],
+   [
+    "block312_data0",
+    4
+   ],
+   [
+    "block312_data1_hi",
+    3
+   ],
+   [
+    "block312_data2_hi",
+    3
+   ],
+   [
+    "block312_data3",
+    4
+   ],
+   [
+    "block312_data5_hi",
+    3
+   ],
+   [
+    "block316_in_hi",
+    31
+   ],
+   [
+    "block317_c",
+    1
+   ],
+   [
+    "block318_c",
+    1
+   ],
+   [
+    "block319_data_hi",
+    511
+   ],
+   [
+    "block320_a",
+    1
+   ],
+   [
+    "block321_in_hi",
+    7
+   ],
+   [
+    "block322_in_hi",
+    3
+   ],
+   [
+    "block323_a",
+    1
+   ],
+   [
+    "block324_load",
+    1
+   ],
+   [
+    "block324_data_hi",
+    511
+   ],
+   [
+    "block325_c",
+    1
+   ],
+   [
+    "block326_data_hi",
+    504
+   ],
+   [
+    "block327_data0",
+    4
+   ],
+   [
+    "block327_data1_hi",
+    3
+   ],
+   [
+    "block327_data2_hi",
+    3
+   ],
+   [
+    "block327_data3_hi",
+    3
+   ],
+   [
+    "block327_data5_hi",
+    3
+   ],
+   [
+    "block330_p1a",
+    1
+   ],
+   [
+    "block330_p2d",
+    1
+   ],
+   [
+    "block331_d_hi",
+    7
+   ],
+   [
+    "block332_a_hi",
+    2
+   ],
+   [
+    "block333_in_hi",
+    1016
+   ],
+   [
+    "block336_in_hi",
+    7
+   ],
+   [
+    "block337_in_hi",
+    3
+   ],
+   [
+    "block338_predict_valid",
+    1
+   ],
+   [
+    "block338_predict_taken",
+    1
+   ],
+   [
+    "block338_train_mispredicted",
+    1
+   ],
+   [
+    "block338_train_history",
+    32
+   ],
+   [
+    "block339_load",
+    1
+   ],
+   [
+    "block339_data_hi",
+    511
+   ],
+   [
+    "block340_in_hi",
+    7
+   ],
+   [
+    "block341_sel_hi",
+    2
+   ],
+   [
+    "block341_data1",
+    4
+   ],
+   [
+    "block341_data3",
+    4
+   ],
+   [
+    "block341_data4_hi",
+    3
+   ],
+   [
+    "block342_a_hi",
+    4
+   ],
+   [
+    "block342_b_hi",
+    7
+   ],
+   [
+    "block342_c",
+    8
+   ],
+   [
+    "block342_d_hi",
+    7
+   ],
+   [
+    "block343_x3",
+    1
+   ],
+   [
+    "block344_bump_left",
+    1
+   ],
+   [
+    "block344_bump_right",
+    1
+   ],
+   [
+    "block344_ground",
+    1
+   ],
+   [
+    "block345_d_hi",
+    7
+   ],
+   [
+    "block346_b_hi",
+    7
+   ],
+   [
+    "block347_d_hi",
+    7
+   ],
+   [
+    "block348_in_hi",
+    1016
+   ],
+   [
+    "block348_sel_hi",
+    7
+   ],
+   [
+    "block350_c",
+    1
+   ],
+   [
+    "block351_code_hi",
+    7
+   ],
+   [
+    "block353_sel_hi",
+    2
+   ],
+   [
+    "block353_data0_hi",
+    3
+   ],
+   [
+    "block353_data1_hi",
+    3
+   ],
+   [
+    "block353_data5",
+    4
+   ],
+   [
+    "block355_in_hi",
+    6
+   ],
+   [
+    "block356_b",
+    1
+   ],
+   [
+    "block356_d",
+    1
+   ],
+   [
+    "block357_b",
+    1
+   ],
+   [
+    "block357_d",
+    1
+   ],
+   [
+    "block358_in_hi",
+    99
+   ],
+   [
+    "block360_in3",
+    1
+   ],
+   [
+    "block361_code_hi",
+    7
+   ],
+   [
+    "block363_in_hi",
+    3
+   ],
+   [
+    "block364_in",
+    1
+   ],
+   [
+    "block365_bump_right",
+    1
+   ],
+   [
+    "block366_a_hi",
+    2
+   ],
+   [
+    "block367_sel_hi",
+    2
+   ],
+   [
+    "block367_data1_hi",
+    3
+   ],
+   [
+    "block367_data2_hi",
+    3
+   ],
+   [
+    "block367_data5_hi",
+    3
+   ],
+   [
+    "block368_a_hi",
+    4
+   ],
+   [
+    "block368_b",
+    8
+   ],
+   [
+    "block368_d",
+    8
+   ],
+   [
+    "block370_data_hi",
+    511
+   ],
+   [
+    "block371_a",
+    16
+   ],
+   [
+    "block371_c",
+    16
+   ],
+   [
+    "block371_d_hi",
+    15
+   ],
+   [
+    "block371_e_hi",
+    15
+   ],
+   [
+    "block371_f_hi",
+    15
+   ],
+   [
+    "block371_g_hi",
+    15
+   ],
+   [
+    "block371_h_hi",
+    15
+   ],
+   [
+    "block371_i_hi",
+    15
+   ],
+   [
+    "block372_in_hi",
+    84
+   ],
+   [
+    "block374_b",
+    1
+   ],
+   [
+    "block375_d_hi",
+    7
+   ],
+   [
+    "block376_in_hi",
+    3
+   ],
+   [
+    "block377_a",
+    3
+   ],
+   [
+    "block377_b_hi",
+    2
+   ],
+   [
+    "block378_a_hi",
+    2
+   ],
+   [
+    "block379_a_hi",
+    7
+   ],
+   [
+    "block379_b",
+    8
+   ],
+   [
+    "block379_c_hi",
+    6
+   ],
+   [
+    "block379_d",
+    8
+   ],
+   [
+    "block380_d_hi",
+    7
+   ],
+   [
+    "block381_code_hi",
+    7
+   ],
+   [
+    "block382_d_hi",
+    5
+   ],
+   [
+    "block383_a_hi",
+    2
+   ],
+   [
+    "block385_a",
+    1
+   ],
+   [
+    "block387_too_hot",
+    1
+   ],
+   [
+    "block388_cin",
+    1
+   ],
+   [
+    "block389_a_hi",
+    7
+   ],
+   [
+    "block389_b",
+    8
+   ],
+   [
+    "block389_c_hi",
+    7
+   ],
+   [
+    "block389_d_hi",
+    7
+   ],
+   [
+    "block390_in_hi",
+    3
+   ],
+   [
+    "block391_in_hi",
+    84
+   ],
+   [
+    "block392_predict_valid",
+    1
+   ],
+   [
+    "block392_train_history_hi",
+    31
+   ],
+   [
+    "block393_d_hi",
+    7
+   ],
+   [
+    "block396_d_hi",
+    7
+   ],
+   [
+    "block397_predict_taken",
+    1
+   ],
+   [
+    "block397_train_taken",
+    1
+   ],
+   [
+    "block397_train_history_hi",
+    31
+   ],
+   [
+    "block399_in_hi",
+    3
+   ],
+   [
+    "block400_in_hi",
+    2
+   ],
+   [
+    "block401_state_hi",
+    1
+   ],
+   [
+    "block402_in_hi",
+    254
+   ],
+   [
+    "block404_in_hi",
+    98
+   ],
+   [
+    "block405_in_hi",
+    155
+   ],
+   [
+    "block407_b_hi",
+    1
+   ],
+   [
+    "block408_bump_left",
+    1
+   ],
+   [
+    "block408_bump_right",
+    1
+   ],
+   [
+    "block408_ground",
+    1
+   ],
+   [
+    "block410_a",
+    1
+   ],
+   [
+    "block411_A_hi",
+    1
+   ],
+   [
+    "block411_B_hi",
+    1
+   ],
+   [
+    "block412_b",
+    1
+   ],
+   [
+    "block413_a",
+    1
+   ],
+   [
+    "block414_d_hi",
+    7
+   ],
+   [
+    "block415_bump_right",
+    1
+   ],
+   [
+    "block415_dig",
+    1
+   ],
+   [
+    "block416_c",
+    1
+   ],
+   [
+    "block420_in_hi",
+    99
+   ],
+   [
+    "block421_train_history_hi",
+    31
+   ],
+   [
+    "block422_a",
+    1
+   ],
+   [
+    "block423_a_hi",
+    15
+   ],
+   [
+    "block423_b",
+    16
+   ],
+   [
+    "block423_c_hi",
+    15
+   ],
+   [
+    "block423_d_hi",
+    15
+   ],
+   [
+    "block423_e",
+    16
+   ],
+   [
+    "block423_f_hi",
+    15
+   ],
+   [
+    "block423_g_hi",
+    15
+   ],
+   [
+    "block423_h",
+    16
+   ],
+   [
+    "block423_i_hi",
+    15
+   ],
+   [
+    "block423_sel",
+    4
+   ],
+   [
+    "block424_B_hi",
+    1
+   ],
+   [
+    "block425_in3",
+    1
+   ],
+   [
+    "block426_in_hi",
+    99
+   ],
+   [
+    "block427_in_hi",
+    2
+   ],
+   [
+    "block430_in_hi",
+    254
+   ],
+   [
+    "block432_a",
+    1
+   ],
+   [
+    "block432_d",
+    1
+   ],
+   [
+    "block433_in_hi",
+    7
+   ],
+   [
+    "block435_a_hi",
+    7
+   ],
+   [
+    "block435_b",
+    8
+   ],
+   [
+    "block436_a",
+    1
+   ],
+   [
+    "block437_in_hi",
+    7
+   ],
+   [
+    "block438_d",
+    1
+   ],
+   [
+    "block439_b_hi",
+    12
+   ],
+   [
+    "block439_c_hi",
+    13
+   ],
+   [
+    "block439_d",
+    16
+   ],
+   [
+    "block439_e_hi",
+    15
+   ],
+   [
+    "block439_f",
+    16
+   ],
+   [
+    "block439_g_hi",
+    15
+   ],
+   [
+    "block439_i_hi",
+    15
+   ],
+   [
+    "block439_sel",
+    4
+   ],
+   [
+    "block28_mode",
+    1
+   ],
+   [
+    "block28_too_cold",
+    1
+   ],
+   [
+    "block28_fan_on",
+    1
+   ],
+   [
+    "block67_bump_right",
+    1
+   ],
+   [
+    "block67_ground",
+    1
+   ],
+   [
+    "block114_in",
+    8
+   ],
+   [
+    "block122_bump_left",
+    1
+   ],
+   [
+    "block122_bump_right",
+    1
+   ],
+   [
+    "block122_ground",
+    1
+   ],
+   [
+    "block194_b",
+    1
+   ],
+   [
+    "block219_bump_left",
+    1
+   ],
+   [
+    "block219_ground",
+    1
+   ],
+   [
+    "block251_in",
+    1
+   ],
+   [
+    "block352_in",
+    1
+   ],
+   [
+    "block386_in",
+    4
+   ],
+   [
+    "block418_in",
+    8
+   ]
+  ],
+  "outputs": [
+   [
+    "block27_walk_left",
+    1
+   ],
+   [
+    "block27_walk_right",
+    1
+   ],
+   [
+    "block65_z",
+    1
+   ],
+   [
+    "block66_aaah",
+    1
+   ],
+   [
+    "block112_out",
+    25
+   ],
+   [
+    "block120_digging",
+    1
+   ],
+   [
+    "block121_out",
+    1
+   ],
+   [
+    "block218_out_always_ff",
+    1
+   ],
+   [
+    "block250_z",
+    1
+   ],
+   [
+    "block351_out",
+    4
+   ],
+   [
+    "block383_q",
+    16
+   ],
+   [
+    "block417_out",
+    25
+   ],
+   [
+    "block440_f",
+    1
+   ]
+  ],
+  "wires": [
+   [
+    "block1_out_both",
+    100
+   ],
+   [
+    "block1_out_any",
+    100
+   ],
+   [
+    "block1_out_different",
+    100
+   ],
+   [
+    "block2_out_or_bitwise",
+    3
+   ],
+   [
+    "block2_out_or_logical",
+    1
+   ],
+   [
+    "block2_out_not",
+    6
+   ],
+   [
+    "block3_walk_left",
+    1
+   ],
+   [
+    "block3_walk_right",
+    1
+   ],
+   [
+    "block3_aaah",
+    1
+   ],
+   [
+    "block3_digging",
+    1
+   ],
+   [
+    "block4_Q",
+    1
+   ],
+   [
+    "block5_q",
+    1
+   ],
+   [
+    "block6_min",
+    8
+   ],
+   [
+    "block7_out",
+    1
+   ],
+   [
+    "block8_out",
+    1
+   ],
+   [
+    "block9_out_both",
+    100
+   ],
+   [
+    "block9_out_any",
+    100
+   ],
+   [
+    "block9_out_different",
+    100
+   ],
+   [
+    "block10_walk_left",
+    1
+   ],
+   [
+    "block10_walk_right",
+    1
+   ],
+   [
+    "block10_aaah",
+    1
+   ],
+   [
+    "block11_q",
+    16
+   ],
+   [
+    "block12_out",
+    100
+   ],
+   [
+    "block13_out",
+    1
+   ],
+   [
+    "block14_min",
+    8
+   ],
+   [
+    "block15_next_state",
+    2
+   ],
+   [
+    "block15_out",
+    1
+   ],
+   [
+    "block16_out_xor",
+    1
+   ],
+   [
+    "block17_walk_left",
+    1
+   ],
+   [
+    "block17_walk_right",
+    1
+   ],
+   [
+    "block17_aaah",
+    1
+   ],
+   [
+    "block18_q",
+    512
+   ],
+   [
+    "block19_next_state",
+    2
+   ],
+   [
+    "block19_out",
+    1
+   ],
+   [
+    "block20_out",
+    1
+   ],
+   [
+    "block21_q",
+    8
+   ],
+   [
+    "block22_q",
+    8
+   ],
+   [
+    "block23_out",
+    8
+   ],
+   [
+    "block24_f",
+    1
+   ],
+   [
+    "block25_out_and",
+    1
+   ],
+   [
+    "block25_out_or",
+    1
+   ],
+   [
+    "block25_out_xor",
+    1
+   ],
+   [
+    "block25_out_nand",
+    1
+   ],
+   [
+    "block25_out_nor",
+    1
+   ],
+   [
+    "block25_out_xnor",
+    1
+   ],
+   [
+    "block25_out_anotb",
+    1
+   ],
+   [
+    "block26_out",
+    1
+   ],
+   [
+    "block26_out_n",
+    1
+   ],
+   [
+    "block27_aaah",
+    1
+   ],
+   [
+    "block28_heater",
+    1
+   ],
+   [
+    "block28_aircon",
+    1
+   ],
+   [
+    "block28_fan",
+    1
+   ],
+   [
+    "block29_walk_left",
+    1
+   ],
+   [
+    "block29_walk_right",
+    1
+   ],
+   [
+    "block29_aaah",
+    1
+   ],
+   [
+    "block29_digging",
+    1
+   ],
+   [
+    "block30_f",
+    1
+   ],
+   [
+    "block31_out",
+    4
+   ],
+   [
+    "block32_predict_history",
+    32
+   ],
+   [
+    "block33_pos",
+    3
+   ],
+   [
+    "block34_out",
+    8
+   ],
+   [
+    "block35_q",
+    1
+   ],
+   [
+    "block35_state",
+    1
+   ],
+   [
+    "block36_out_and",
+    1
+   ],
+   [
+    "block36_out_or",
+    1
+   ],
+   [
+    "block36_out_xor",
+    1
+   ],
+   [
+    "block36_out_nand",
+    1
+   ],
+   [
+    "block36_out_nor",
+    1
+   ],
+   [
+    "block36_out_xnor",
+    1
+   ],
+   [
+    "block36_out_anotb",
+    1
+   ],
+   [
+    "block37_f",
+    1
+   ],
+   [
+    "block38_out",
+    1
+   ],
+   [
+    "block39_f",
+    1
+   ],
+   [
+    "block40_f",
+    1
+   ],
+   [
+    "block41_out",
+    32
+   ],
+   [
+    "block42_q",
+    1
+   ],
+   [
+    "block42_state",
+    1
+   ],
+   [
+    "block43_out",
+    100
+   ],
+   [
+    "block44_p1y",
+    1
+   ],
+   [
+    "block44_p2y",
+    1
+   ],
+   [
+    "block45_out",
+    2
+   ],
+   [
+    "block46_pos",
+    2
+   ],
+   [
+    "block47_predict_history",
+    32
+   ],
+   [
+    "block48_out",
+    2
+   ],
+   [
+    "block49_out_both",
+    100
+   ],
+   [
+    "block49_out_any",
+    100
+   ],
+   [
+    "block49_out_different",
+    100
+   ],
+   [
+    "block50_out",
+    8
+   ],
+   [
+    "block51_out_xor",
+    1
+   ],
+   [
+    "block52_f",
+    1
+   ],
+   [
+    "block53_heater",
+    1
+   ],
+   [
+    "block53_aircon",
+    1
+   ],
+   [
+    "block53_fan",
+    1
+   ],
+   [
+    "block54_z",
+    1
+   ],
+   [
+    "block55_out",
+    100
+   ],
+   [
+    "block56_out",
+    1
+   ],
+   [
+    "block56_out_n",
+    1
+   ],
+   [
+    "block57_out_or_bitwise",
+    3
+   ],
+   [
+    "block57_out_or_logical",
+    1
+   ],
+   [
+    "block57_out_not",
+    6
+   ],
+   [
+    "block58_f",
+    1
+   ],
+   [
+    "block59_walk_left",
+    1
+   ],
+   [
+    "block59_walk_right",
+    1
+   ],
+   [
+    "block59_aaah",
+    1
+   ],
+   [
+    "block59_digging",
+    1
+   ],
+   [
+    "block60_out_xor",
+    1
+   ],
+   [
+    "block61_out_or_bitwise",
+    3
+   ],
+   [
+    "block61_out_or_logical",
+    1
+   ],
+   [
+    "block61_out_not",
+    6
+   ],
+   [
+    "block62_out_xor",
+    1
+   ],
+   [
+    "block63_out",
+    32
+   ],
+   [
+    "block64_z",
+    1
+   ],
+   [
+    "block66_walk_left",
+    1
+   ],
+   [
+    "block66_walk_right",
+    1
+   ],
+   [
+    "block66_digging",
+    1
+   ],
+   [
+    "block67_walk_left",
+    1
+   ],
+   [
+    "block67_walk_right",
+    1
+   ],
+   [
+    "block67_aaah",
+    1
+   ],
+   [
+    "block67_digging",
+    1
+   ],
+   [
+    "block68_out_assign",
+    1
+   ],
+   [
+    "block68_out_always_comb",
+    1
+   ],
+   [
+    "block68_out_always_ff",
+    1
+   ],
+   [
+    "block69_q",
+    512
+   ],
+   [
+    "block70_out",
+    4
+   ],
+   [
+    "block71_out",
+    1
+   ],
+   [
+    "block72_out_assign",
+    1
+   ],
+   [
+    "block72_out_alwaysblock",
+    1
+   ],
+   [
+    "block73_p1y",
+    1
+   ],
+   [
+    "block73_p2y",
+    1
+   ],
+   [
+    "block74_z",
+    1
+   ],
+   [
+    "block75_f",
+    1
+   ],
+   [
+    "block76_out",
+    1
+   ],
+   [
+    "block77_q",
+    8
+   ],
+   [
+    "block78_q",
+    1
+   ],
+   [
+    "block79_min",
+    8
+   ],
+   [
+    "block80_done",
+    1
+   ],
+   [
+    "block81_out",
+    1
+   ],
+   [
+    "block82_z",
+    1
+   ],
+   [
+    "block83_out",
+    100
+   ],
+   [
+    "block84_out_xor",
+    1
+   ],
+   [
+    "block85_walk_left",
+    1
+   ],
+   [
+    "block85_walk_right",
+    1
+   ],
+   [
+    "block85_aaah",
+    1
+   ],
+   [
+    "block85_digging",
+    1
+   ],
+   [
+    "block86_Q",
+    1
+   ],
+   [
+    "block87_next_state",
+    2
+   ],
+   [
+    "block87_out",
+    1
+   ],
+   [
+    "block88_out",
+    1
+   ],
+   [
+    "block89_next_state",
+    2
+   ],
+   [
+    "block89_out",
+    1
+   ],
+   [
+    "block90_out",
+    1
+   ],
+   [
+    "block91_out",
+    1
+   ],
+   [
+    "block92_predict_history",
+    32
+   ],
+   [
+    "block93_Q",
+    1
+   ],
+   [
+    "block94_z",
+    1
+   ],
+   [
+    "block95_out",
+    1
+   ],
+   [
+    "block96_heater",
+    1
+   ],
+   [
+    "block96_aircon",
+    1
+   ],
+   [
+    "block96_fan",
+    1
+   ],
+   [
+    "block97_q",
+    8
+   ],
+   [
+    "block98_out_both",
+    100
+   ],
+   [
+    "block98_out_any",
+    100
+   ],
+   [
+    "block98_out_different",
+    100
+   ],
+   [
+    "block99_q",
+    1
+   ],
+   [
+    "block100_out",
+    1
+   ],
+   [
+    "block101_pos",
+    3
+   ],
+   [
+    "block102_out",
+    4
+   ],
+   [
+    "block103_s",
+    8
+   ],
+   [
+    "block103_overflow",
+    1
+   ],
+   [
+    "block104_out_or_bitwise",
+    3
+   ],
+   [
+    "block104_out_or_logical",
+    1
+   ],
+   [
+    "block104_out_not",
+    6
+   ],
+   [
+    "block105_out",
+    4
+   ],
+   [
+    "block105_valid",
+    1
+   ],
+   [
+    "block106_out_assign",
+    1
+   ],
+   [
+    "block106_out_always_comb",
+    1
+   ],
+   [
+    "block106_out_always_ff",
+    1
+   ],
+   [
+    "block107_out",
+    4
+   ],
+   [
+    "block108_q",
+    8
+   ],
+   [
+    "block109_heater",
+    1
+   ],
+   [
+    "block109_aircon",
+    1
+   ],
+   [
+    "block109_fan",
+    1
+   ],
+   [
+    "block110_min",
+    8
+   ],
+   [
+    "block111_out_and",
+    1
+   ],
+   [
+    "block111_out_or",
+    1
+   ],
+   [
+    "block111_out_xor",
+    1
+   ],
+   [
+    "block113_s",
+    8
+   ],
+   [
+    "block113_overflow",
+    1
+   ],
+   [
+    "block114_pos",
+    3
+   ],
+   [
+    "block115_out",
+    1
+   ],
+   [
+    "block116_out",
+    8
+   ],
+   [
+    "block117_z",
+    1
+   ],
+   [
+    "block118_q",
+    1
+   ],
+   [
+    "block119_q",
+    4
+   ],
+   [
+    "block120_walk_left",
+    1
+   ],
+   [
+    "block120_walk_right",
+    1
+   ],
+   [
+    "block120_aaah",
+    1
+   ],
+   [
+    "block122_walk_left",
+    1
+   ],
+   [
+    "block122_walk_right",
+    1
+   ],
+   [
+    "block122_aaah",
+    1
+   ],
+   [
+    "block122_digging",
+    1
+   ],
+   [
+    "block123_out",
+    1
+   ],
+   [
+    "block124_walk_left",
+    1
+   ],
+   [
+    "block124_walk_right",
+    1
+   ],
+   [
+    "block125_out",
+    16
+   ],
+   [
+    "block126_p1y",
+    1
+   ],
+   [
+    "block126_p2y",
+    1
+   ],
+   [
+    "block127_q",
+    1
+   ],
+   [
+    "block128_Q",
+    1
+   ],
+   [
+    "block129_out",
+    4
+   ],
+   [
+    "block130_pos",
+    2
+   ],
+   [
+    "block131_out",
+    4
+   ],
+   [
+    "block132_out_xor",
+    1
+   ],
+   [
+    "block133_q",
+    1
+   ],
+   [
+    "block134_out",
+    4
+   ],
+   [
+    "block135_q",
+    1
+   ],
+   [
+    "block135_state",
+    1
+   ],
+   [
+    "block136_q",
+    4
+   ],
+   [
+    "block137_f",
+    1
+   ],
+   [
+    "block138_f",
+    1
+   ],
+   [
+    "block139_q",
+    8
+   ],
+   [
+    "block140_out_assign",
+    1
+   ],
+   [
+    "block140_out_always_comb",
+    1
+   ],
+   [
+    "block140_out_always_ff",
+    1
+   ],
+   [
+    "block141_next_state",
+    2
+   ],
+   [
+    "block141_out",
+    1
+   ],
+   [
+    "block142_out",
+    32
+   ],
+   [
+    "block143_out",
+    8
+   ],
+   [
+    "block144_walk_left",
+    1
+   ],
+   [
+    "block144_walk_right",
+    1
+   ],
+   [
+    "block144_aaah",
+    1
+   ],
+   [
+    "block144_digging",
+    1
+   ],
+   [
+    "block145_out",
+    1
+   ],
+   [
+    "block145_out_n",
+    1
+   ],
+   [
+    "block146_q",
+    4
+   ],
+   [
+    "block147_q",
+    512
+   ],
+   [
+    "block148_out",
+    4
+   ],
+   [
+    "block148_valid",
+    1
+   ],
+   [
+    "block149_out",
+    1
+   ],
+   [
+    "block150_next_state",
+    2
+   ],
+   [
+    "block150_out",
+    1
+   ],
+   [
+    "block151_out",
+    2
+   ],
+   [
+    "block152_out",
+    8
+   ],
+   [
+    "block153_out",
+    4
+   ],
+   [
+    "block154_z",
+    1
+   ],
+   [
+    "block155_walk_left",
+    1
+   ],
+   [
+    "block155_walk_right",
+    1
+   ],
+   [
+    "block155_aaah",
+    1
+   ],
+   [
+    "block156_p1y",
+    1
+   ],
+   [
+    "block156_p2y",
+    1
+   ],
+   [
+    "block157_walk_left",
+    1
+   ],
+   [
+    "block157_walk_right",
+    1
+   ],
+   [
+    "block158_out",
+    8
+   ],
+   [
+    "block159_Q",
+    1
+   ],
+   [
+    "block160_out_assign",
+    1
+   ],
+   [
+    "block160_out_alwaysblock",
+    1
+   ],
+   [
+    "block161_z",
+    1
+   ],
+   [
+    "block162_out",
+    1
+   ],
+   [
+    "block163_walk_left",
+    1
+   ],
+   [
+    "block163_walk_right",
+    1
+   ],
+   [
+    "block163_aaah",
+    1
+   ],
+   [
+    "block164_done",
+    1
+   ],
+   [
+    "block165_cout",
+    1
+   ],
+   [
+    "block165_sum",
+    1
+   ],
+   [
+    "block166_q",
+    4
+   ],
+   [
+    "block167_q",
+    8
+   ],
+   [
+    "block168_p1y",
+    1
+   ],
+   [
+    "block168_p2y",
+    1
+   ],
+   [
+    "block169_out_and",
+    1
+   ],
+   [
+    "block169_out_or",
+    1
+   ],
+   [
+    "block169_out_xor",
+    1
+   ],
+   [
+    "block169_out_nand",
+    1
+   ],
+   [
+    "block169_out_nor",
+    1
+   ],
+   [
+    "block169_out_xnor",
+    1
+   ],
+   [
+    "block169_out_anotb",
+    1
+   ],
+   [
+    "block170_z",
+    1
+   ],
+   [
+    "block171_z",
+    1
+   ],
+   [
+    "block172_q",
+    8
+   ],
+   [
+    "block173_cout",
+    1
+   ],
+   [
+    "block173_sum",
+    1
+   ],
+   [
+    "block174_Q",
+    1
+   ],
+   [
+    "block175_q",
+    8
+   ],
+   [
+    "block176_out_both",
+    100
+   ],
+   [
+    "block176_out_any",
+    100
+   ],
+   [
+    "block176_out_different",
+    100
+   ],
+   [
+    "block177_heater",
+    1
+   ],
+   [
+    "block177_aircon",
+    1
+   ],
+   [
+    "block177_fan",
+    1
+   ],
+   [
+    "block178_out",
+    2
+   ],
+   [
+    "block179_p1y",
+    1
+   ],
+   [
+    "block179_p2y",
+    1
+   ],
+   [
+    "block180_out",
+    32
+   ],
+   [
+    "block181_z",
+    1
+   ],
+   [
+    "block182_q",
+    16
+   ],
+   [
+    "block183_out",
+    1
+   ],
+   [
+    "block184_q",
+    8
+   ],
+   [
+    "block185_q",
+    1
+   ],
+   [
+    "block186_q",
+    1
+   ],
+   [
+    "block187_q",
+    512
+   ],
+   [
+    "block188_out_and",
+    1
+   ],
+   [
+    "block188_out_or",
+    1
+   ],
+   [
+    "block188_out_xor",
+    1
+   ],
+   [
+    "block189_walk_left",
+    1
+   ],
+   [
+    "block189_walk_right",
+    1
+   ],
+   [
+    "block190_out_assign",
+    1
+   ],
+   [
+    "block190_out_always_comb",
+    1
+   ],
+   [
+    "block190_out_always_ff",
+    1
+   ],
+   [
+    "block191_out_both",
+    100
+   ],
+   [
+    "block191_out_any",
+    100
+   ],
+   [
+    "block191_out_different",
+    100
+   ],
+   [
+    "block192_out",
+    1
+   ],
+   [
+    "block193_walk_left",
+    1
+   ],
+   [
+    "block193_walk_right",
+    1
+   ],
+   [
+    "block193_aaah",
+    1
+   ],
+   [
+    "block193_digging",
+    1
+   ],
+   [
+    "block194_q",
+    1
+   ],
+   [
+    "block194_state",
+    1
+   ],
+   [
+    "block195_out",
+    1
+   ],
+   [
+    "block195_out_n",
+    1
+   ],
+   [
+    "block196_Q",
+    1
+   ],
+   [
+    "block197_cout",
+    1
+   ],
+   [
+    "block197_sum",
+    1
+   ],
+   [
+    "block198_z",
+    1
+   ],
+   [
+    "block199_walk_left",
+    1
+   ],
+   [
+    "block199_walk_right",
+    1
+   ],
+   [
+    "block200_out_assign",
+    1
+   ],
+   [
+    "block200_out_always_comb",
+    1
+   ],
+   [
+    "block200_out_always_ff",
+    1
+   ],
+   [
+    "block201_q",
+    1
+   ],
+   [
+    "block202_s",
+    8
+   ],
+   [
+    "block202_overflow",
+    1
+   ],
+   [
+    "block203_out",
+    1
+   ],
+   [
+    "block203_out_n",
+    1
+   ],
+   [
+    "block204_Q",
+    1
+   ],
+   [
+    "block205_walk_left",
+    1
+   ],
+   [
+    "block205_walk_right",
+    1
+   ],
+   [
+    "block206_q",
+    512
+   ],
+   [
+    "block207_f",
+    1
+   ],
+   [
+    "block208_p1y",
+    1
+   ],
+   [
+    "block208_p2y",
+    1
+   ],
+   [
+    "block209_out",
+    16
+   ],
+   [
+    "block210_f",
+    1
+   ],
+   [
+    "block211_out",
+    32
+   ],
+   [
+    "block212_out",
+    8
+   ],
+   [
+    "block213_out",
+    16
+   ],
+   [
+    "block214_out_and",
+    1
+   ],
+   [
+    "block214_out_or",
+    1
+   ],
+   [
+    "block214_out_xor",
+    1
+   ],
+   [
+    "block215_out",
+    1
+   ],
+   [
+    "block216_q",
+    512
+   ],
+   [
+    "block217_walk_left",
+    1
+   ],
+   [
+    "block217_walk_right",
+    1
+   ],
+   [
+    "block217_aaah",
+    1
+   ],
+   [
+    "block217_digging",
+    1
+   ],
+   [
+    "block218_out_assign",
+    1
+   ],
+   [
+    "block218_out_always_comb",
+    1
+   ],
+   [
+    "block219_walk_left",
+    1
+   ],
+   [
+    "block219_walk_right",
+    1
+   ],
+   [
+    "block219_aaah",
+    1
+   ],
+   [
+    "block219_digging",
+    1
+   ],
+   [
+    "block220_out",
+    32
+   ],
+   [
+    "block221_out",
+    8
+   ],
+   [
+    "block222_out",
+    1
+   ],
+   [
+    "block223_out",
+    8
+   ],
+   [
+    "block224_out",
+    4
+   ],
+   [
+    "block224_valid",
+    1
+   ],
+   [
+    "block225_q",
+    1
+   ],
+   [
+    "block226_out",
+    25
+   ],
+   [
+    "block227_z",
+    1
+   ],
+   [
+    "block228_out_assign",
+    1
+   ],
+   [
+    "block228_out_alwaysblock",
+    1
+   ],
+   [
+    "block229_q",
+    1
+   ],
+   [
+    "block230_out_and",
+    1
+   ],
+   [
+    "block230_out_or",
+    1
+   ],
+   [
+    "block230_out_xor",
+    1
+   ],
+   [
+    "block230_out_nand",
+    1
+   ],
+   [
+    "block230_out_nor",
+    1
+   ],
+   [
+    "block230_out_xnor",
+    1
+   ],
+   [
+    "block230_out_anotb",
+    1
+   ],
+   [
+    "block231_out",
+    1
+   ],
+   [
+    "block232_out",
+    16
+   ],
+   [
+    "block233_heater",
+    1
+   ],
+   [
+    "block233_aircon",
+    1
+   ],
+   [
+    "block233_fan",
+    1
+   ],
+   [
+    "block234_out_or_bitwise",
+    3
+   ],
+   [
+    "block234_out_or_logical",
+    1
+   ],
+   [
+    "block234_out_not",
+    6
+   ],
+   [
+    "block235_q",
+    4
+   ],
+   [
+    "block236_out_and",
+    1
+   ],
+   [
+    "block236_out_or",
+    1
+   ],
+   [
+    "block236_out_xor",
+    1
+   ],
+   [
+    "block237_out",
+    4
+   ],
+   [
+    "block237_valid",
+    1
+   ],
+   [
+    "block238_f",
+    1
+   ],
+   [
+    "block239_predict_history",
+    32
+   ],
+   [
+    "block240_q",
+    1
+   ],
+   [
+    "block240_state",
+    1
+   ],
+   [
+    "block241_out",
+    32
+   ],
+   [
+    "block242_walk_left",
+    1
+   ],
+   [
+    "block242_walk_right",
+    1
+   ],
+   [
+    "block243_done",
+    1
+   ],
+   [
+    "block244_out",
+    16
+   ],
+   [
+    "block245_s",
+    8
+   ],
+   [
+    "block245_overflow",
+    1
+   ],
+   [
+    "block246_out",
+    100
+   ],
+   [
+    "block247_z",
+    1
+   ],
+   [
+    "block248_q",
+    16
+   ],
+   [
+    "block249_q",
+    512
+   ],
+   [
+    "block251_out",
+    1
+   ],
+   [
+    "block252_q",
+    8
+   ],
+   [
+    "block253_out",
+    1
+   ],
+   [
+    "block254_pos",
+    3
+   ],
+   [
+    "block255_out",
+    1
+   ],
+   [
+    "block256_z",
+    1
+   ],
+   [
+    "block257_q",
+    16
+   ],
+   [
+    "block258_out_assign",
+    1
+   ],
+   [
+    "block258_out_always_comb",
+    1
+   ],
+   [
+    "block258_out_always_ff",
+    1
+   ],
+   [
+    "block259_q",
+    8
+   ],
+   [
+    "block260_walk_left",
+    1
+   ],
+   [
+    "block260_walk_right",
+    1
+   ],
+   [
+    "block260_aaah",
+    1
+   ],
+   [
+    "block261_out_and",
+    1
+   ],
+   [
+    "block261_out_or",
+    1
+   ],
+   [
+    "block261_out_xor",
+    1
+   ],
+   [
+    "block261_out_nand",
+    1
+   ],
+   [
+    "block261_out_nor",
+    1
+   ],
+   [
+    "block261_out_xnor",
+    1
+   ],
+   [
+    "block261_out_anotb",
+    1
+   ],
+   [
+    "block262_q",
+    1
+   ],
+   [
+    "block263_pos",
+    2
+   ],
+   [
+    "block264_q",
+    8
+   ],
+   [
+    "block265_q",
+    1
+   ],
+   [
+    "block265_state",
+    1
+   ],
+   [
+    "block266_out",
+    32
+   ],
+   [
+    "block267_out",
+    1
+   ],
+   [
+    "block268_out",
+    1
+   ],
+   [
+    "block268_out_n",
+    1
+   ],
+   [
+    "block269_out_or_bitwise",
+    3
+   ],
+   [
+    "block269_out_or_logical",
+    1
+   ],
+   [
+    "block269_out_not",
+    6
+   ],
+   [
+    "block270_walk_left",
+    1
+   ],
+   [
+    "block270_walk_right",
+    1
+   ],
+   [
+    "block271_out",
+    4
+   ],
+   [
+    "block272_q",
+    1
+   ],
+   [
+    "block273_out",
+    1
+   ],
+   [
+    "block274_out",
+    1
+   ],
+   [
+    "block275_walk_left",
+    1
+   ],
+   [
+    "block275_walk_right",
+    1
+   ],
+   [
+    "block275_aaah",
+    1
+   ],
+   [
+    "block275_digging",
+    1
+   ],
+   [
+    "block276_out",
+    4
+   ],
+   [
+    "block276_valid",
+    1
+   ],
+   [
+    "block277_q",
+    512
+   ],
+   [
+    "block278_out",
+    100
+   ],
+   [
+    "block279_q",
+    8
+   ],
+   [
+    "block280_out",
+    1
+   ],
+   [
+    "block281_q",
+    8
+   ],
+   [
+    "block282_z",
+    1
+   ],
+   [
+    "block283_out",
+    32
+   ],
+   [
+    "block284_q",
+    512
+   ],
+   [
+    "block285_q",
+    512
+   ],
+   [
+    "block286_out",
+    1
+   ],
+   [
+    "block287_out",
+    8
+   ],
+   [
+    "block288_out",
+    8
+   ],
+   [
+    "block289_q",
+    4
+   ],
+   [
+    "block290_out",
+    32
+   ],
+   [
+    "block291_out",
+    32
+   ],
+   [
+    "block292_f",
+    1
+   ],
+   [
+    "block293_cout",
+    1
+   ],
+   [
+    "block293_sum",
+    1
+   ],
+   [
+    "block294_done",
+    1
+   ],
+   [
+    "block295_out",
+    1
+   ],
+   [
+    "block295_out_n",
+    1
+   ],
+   [
+    "block296_walk_left",
+    1
+   ],
+   [
+    "block296_walk_right",
+    1
+   ],
+   [
+    "block296_aaah",
+    1
+   ],
+   [
+    "block297_out_and",
+    1
+   ],
+   [
+    "block297_out_or",
+    1
+   ],
+   [
+    "block297_out_xor",
+    1
+   ],
+   [
+    "block298_done",
+    1
+   ],
+   [
+    "block299_out_and",
+    1
+   ],
+   [
+    "block299_out_or",
+    1
+   ],
+   [
+    "block299_out_xor",
+    1
+   ],
+   [
+    "block299_out_nand",
+    1
+   ],
+   [
+    "block299_out_nor",
+    1
+   ],
+   [
+    "block299_out_xnor",
+    1
+   ],
+   [
+    "block299_out_anotb",
+    1
+   ],
+   [
+    "block300_out",
+    8
+   ],
+   [
+    "block301_q",
+    512
+   ],
+   [
+    "block302_cout",
+    1
+   ],
+   [
+    "block302_sum",
+    1
+   ],
+   [
+    "block303_out_and",
+    1
+   ],
+   [
+    "block303_out_or",
+    1
+   ],
+   [
+    "block303_out_xor",
+    1
+   ],
+   [
+    "block303_out_nand",
+    1
+   ],
+   [
+    "block303_out_nor",
+    1
+   ],
+   [
+    "block303_out_xnor",
+    1
+   ],
+   [
+    "block303_out_anotb",
+    1
+   ],
+   [
+    "block304_out",
+    1
+   ],
+   [
+    "block305_out",
+    1
+   ],
+   [
+    "block306_s",
+    8
+   ],
+   [
+    "block306_overflow",
+    1
+   ],
+   [
+    "block307_z",
+    1
+   ],
+   [
+    "block308_out",
+    32
+   ],
+   [
+    "block309_out",
+    25
+   ],
+   [
+    "block310_out",
+    1
+   ],
+   [
+    "block311_heater",
+    1
+   ],
+   [
+    "block311_aircon",
+    1
+   ],
+   [
+    "block311_fan",
+    1
+   ],
+   [
+    "block312_out",
+    4
+   ],
+   [
+    "block313_out",
+    1
+   ],
+   [
+    "block314_z",
+    1
+   ],
+   [
+    "block315_q",
+    4
+   ],
+   [
+    "block316_out",
+    32
+   ],
+   [
+    "block317_q",
+    1
+   ],
+   [
+    "block318_out",
+    25
+   ],
+   [
+    "block319_q",
+    512
+   ],
+   [
+    "block320_q",
+    1
+   ],
+   [
+    "block321_done",
+    1
+   ],
+   [
+    "block322_pos",
+    2
+   ],
+   [
+    "block323_out_assign",
+    1
+   ],
+   [
+    "block323_out_alwaysblock",
+    1
+   ],
+   [
+    "block324_q",
+    512
+   ],
+   [
+    "block325_out",
+    1
+   ],
+   [
+    "block326_q",
+    512
+   ],
+   [
+    "block327_out",
+    4
+   ],
+   [
+    "block328_z",
+    1
+   ],
+   [
+    "block329_out",
+    1
+   ],
+   [
+    "block330_p1y",
+    1
+   ],
+   [
+    "block330_p2y",
+    1
+   ],
+   [
+    "block331_q",
+    8
+   ],
+   [
+    "block332_q",
+    16
+   ],
+   [
+    "block333_out",
+    4
+   ],
+   [
+    "block334_walk_left",
+    1
+   ],
+   [
+    "block334_walk_right",
+    1
+   ],
+   [
+    "block334_aaah",
+    1
+   ],
+   [
+    "block335_out",
+    1
+   ],
+   [
+    "block336_done",
+    1
+   ],
+   [
+    "block337_out_and",
+    1
+   ],
+   [
+    "block337_out_or",
+    1
+   ],
+   [
+    "block337_out_xor",
+    1
+   ],
+   [
+    "block338_predict_history",
+    32
+   ],
+   [
+    "block339_q",
+    512
+   ],
+   [
+    "block340_out",
+    32
+   ],
+   [
+    "block341_out",
+    4
+   ],
+   [
+    "block342_min",
+    8
+   ],
+   [
+    "block343_f",
+    1
+   ],
+   [
+    "block344_walk_left",
+    1
+   ],
+   [
+    "block344_walk_right",
+    1
+   ],
+   [
+    "block344_aaah",
+    1
+   ],
+   [
+    "block344_digging",
+    1
+   ],
+   [
+    "block345_q",
+    8
+   ],
+   [
+    "block346_s",
+    8
+   ],
+   [
+    "block346_overflow",
+    1
+   ],
+   [
+    "block347_q",
+    8
+   ],
+   [
+    "block348_out",
+    4
+   ],
+   [
+    "block349_out",
+    32
+   ],
+   [
+    "block350_q",
+    1
+   ],
+   [
+    "block351_valid",
+    1
+   ],
+   [
+    "block352_out",
+    1
+   ],
+   [
+    "block353_out",
+    4
+   ],
+   [
+    "block354_out",
+    2
+   ],
+   [
+    "block355_out",
+    32
+   ],
+   [
+    "block356_out",
+    25
+   ],
+   [
+    "block357_out",
+    1
+   ],
+   [
+    "block358_out_both",
+    100
+   ],
+   [
+    "block358_out_any",
+    100
+   ],
+   [
+    "block358_out_different",
+    100
+   ],
+   [
+    "block359_done",
+    1
+   ],
+   [
+    "block360_out",
+    1
+   ],
+   [
+    "block361_out",
+    4
+   ],
+   [
+    "block361_valid",
+    1
+   ],
+   [
+    "block362_cout",
+    1
+   ],
+   [
+    "block362_sum",
+    1
+   ],
+   [
+    "block363_pos",
+    2
+   ],
+   [
+    "block364_next_state",
+    2
+   ],
+   [
+    "block364_out",
+    1
+   ],
+   [
+    "block365_walk_left",
+    1
+   ],
+   [
+    "block365_walk_right",
+    1
+   ],
+   [
+    "block366_q",
+    16
+   ],
+   [
+    "block367_out",
+    4
+   ],
+   [
+    "block368_min",
+    8
+   ],
+   [
+    "block369_q",
+    1
+   ],
+   [
+    "block369_state",
+    1
+   ],
+   [
+    "block370_q",
+    512
+   ],
+   [
+    "block371_out",
+    16
+   ],
+   [
+    "block372_out",
+    100
+   ],
+   [
+    "block373_out_and",
+    1
+   ],
+   [
+    "block373_out_or",
+    1
+   ],
+   [
+    "block373_out_xor",
+    1
+   ],
+   [
+    "block373_out_nand",
+    1
+   ],
+   [
+    "block373_out_nor",
+    1
+   ],
+   [
+    "block373_out_xnor",
+    1
+   ],
+   [
+    "block373_out_anotb",
+    1
+   ],
+   [
+    "block374_out_assign",
+    1
+   ],
+   [
+    "block374_out_alwaysblock",
+    1
+   ],
+   [
+    "block375_q",
+    8
+   ],
+   [
+    "block376_pos",
+    2
+   ],
+   [
+    "block377_out_or_bitwise",
+    3
+   ],
+   [
+    "block377_out_or_logical",
+    1
+   ],
+   [
+    "block377_out_not",
+    6
+   ],
+   [
+    "block378_q",
+    16
+   ],
+   [
+    "block379_min",
+    8
+   ],
+   [
+    "block380_q",
+    8
+   ],
+   [
+    "block381_out",
+    4
+   ],
+   [
+    "block381_valid",
+    1
+   ],
+   [
+    "block382_q",
+    8
+   ],
+   [
+    "block384_s",
+    8
+   ],
+   [
+    "block384_overflow",
+    1
+   ],
+   [
+    "block385_out_assign",
+    1
+   ],
+   [
+    "block385_out_alwaysblock",
+    1
+   ],
+   [
+    "block386_out_and",
+    1
+   ],
+   [
+    "block386_out_or",
+    1
+   ],
+   [
+    "block386_out_xor",
+    1
+   ],
+   [
+    "block387_heater",
+    1
+   ],
+   [
+    "block387_aircon",
+    1
+   ],
+   [
+    "block387_fan",
+    1
+   ],
+   [
+    "block388_cout",
+    1
+   ],
+   [
+    "block388_sum",
+    1
+   ],
+   [
+    "block389_min",
+    8
+   ],
+   [
+    "block390_pos",
+    2
+   ],
+   [
+    "block391_out",
+    100
+   ],
+   [
+    "block392_predict_history",
+    32
+   ],
+   [
+    "block393_q",
+    8
+   ],
+   [
+    "block394_out",
+    1
+   ],
+   [
+    "block395_cout",
+    1
+   ],
+   [
+    "block395_sum",
+    1
+   ],
+   [
+    "block396_q",
+    8
+   ],
+   [
+    "block397_predict_history",
+    32
+   ],
+   [
+    "block398_pos",
+    3
+   ],
+   [
+    "block399_out_and",
+    1
+   ],
+   [
+    "block399_out_or",
+    1
+   ],
+   [
+    "block399_out_xor",
+    1
+   ],
+   [
+    "block400_out",
+    2
+   ],
+   [
+    "block401_next_state",
+    2
+   ],
+   [
+    "block401_out",
+    1
+   ],
+   [
+    "block402_out",
+    8
+   ],
+   [
+    "block403_out",
+    2
+   ],
+   [
+    "block404_out_both",
+    100
+   ],
+   [
+    "block404_out_any",
+    100
+   ],
+   [
+    "block404_out_different",
+    100
+   ],
+   [
+    "block405_out",
+    8
+   ],
+   [
+    "block406_z",
+    1
+   ],
+   [
+    "block407_out_or_bitwise",
+    3
+   ],
+   [
+    "block407_out_or_logical",
+    1
+   ],
+   [
+    "block407_out_not",
+    6
+   ],
+   [
+    "block408_walk_left",
+    1
+   ],
+   [
+    "block408_walk_right",
+    1
+   ],
+   [
+    "block408_aaah",
+    1
+   ],
+   [
+    "block408_digging",
+    1
+   ],
+   [
+    "block409_pos",
+    2
+   ],
+   [
+    "block410_out_assign",
+    1
+   ],
+   [
+    "block410_out_alwaysblock",
+    1
+   ],
+   [
+    "block411_z",
+    1
+   ],
+   [
+    "block412_out",
+    25
+   ],
+   [
+    "block413_out",
+    1
+   ],
+   [
+    "block414_q",
+    8
+   ],
+   [
+    "block415_walk_left",
+    1
+   ],
+   [
+    "block415_walk_right",
+    1
+   ],
+   [
+    "block415_aaah",
+    1
+   ],
+   [
+    "block415_digging",
+    1
+   ],
+   [
+    "block416_out",
+    1
+   ],
+   [
+    "block418_pos",
+    3
+   ],
+   [
+    "block419_out",
+    1
+   ],
+   [
+    "block420_out_xor",
+    1
+   ],
+   [
+    "block421_predict_history",
+    32
+   ],
+   [
+    "block422_out_assign",
+    1
+   ],
+   [
+    "block422_out_always_comb",
+    1
+   ],
+   [
+    "block422_out_always_ff",
+    1
+   ],
+   [
+    "block423_out",
+    16
+   ],
+   [
+    "block424_z",
+    1
+   ],
+   [
+    "block425_out",
+    1
+   ],
+   [
+    "block426_out_xor",
+    1
+   ],
+   [
+    "block427_out",
+    2
+   ],
+   [
+    "block428_out",
+    1
+   ],
+   [
+    "block429_out_assign",
+    1
+   ],
+   [
+    "block429_out_alwaysblock",
+    1
+   ],
+   [
+    "block430_out",
+    8
+   ],
+   [
+    "block431_q",
+    4
+   ],
+   [
+    "block432_out",
+    1
+   ],
+   [
+    "block432_out_n",
+    1
+   ],
+   [
+    "block433_pos",
+    3
+   ],
+   [
+    "block434_out",
+    1
+   ],
+   [
+    "block435_s",
+    8
+   ],
+   [
+    "block435_overflow",
+    1
+   ],
+   [
+    "block436_q",
+    1
+   ],
+   [
+    "block436_state",
+    1
+   ],
+   [
+    "block437_pos",
+    3
+   ],
+   [
+    "block438_out",
+    25
+   ],
+   [
+    "block439_out",
+    16
+   ]
+  ],
+  "seed_try": 0,
+  "seed": 6606,
+  "copies": 8,
+  "reference": "same second implementations as the design",
+  "repair_rounds": [
+   {
+    "round": 0,
+    "stuck": 15,
+    "outputs": 1,
+    "inputs": 520,
+    "seconds": 54
+   },
+   {
+    "round": 1,
+    "stuck": 0,
+    "outputs": 13,
+    "inputs": 536,
+    "seconds": 53
+   }
+  ],
+  "rewired_blocks": [
+   "block28",
+   "block67",
+   "block114",
+   "block122",
+   "block194",
+   "block219",
+   "block251",
+   "block352",
+   "block386",
+   "block418"
+  ],
+  "longest_chain": 254,
+  "canonical_reference": {
+   "mismatched_samples": 1989,
+   "samples": 6008,
+   "outputs_that_differ": 5
+  }
+ }
+]

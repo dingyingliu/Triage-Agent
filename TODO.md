@@ -5,6 +5,7 @@ Sara decided on 4 October 2026 (UTC) that there is one current goal, and that ev
 ## The one current goal
 
 - Make one design bigger than 220 modules. Attempt all ways until that succeeds. Progress is logged in PROGRESS.md.
+- **Done on 4 October 2026, 07.52 UTC.** A clean design of 440 modules is in designs_huge_440/ (14,335 lines, 536 inputs, 13 outputs, longest chain 254 blocks), built by compose_huge.py and verified by a second simulation. It has no fault yet. The list below is now open for Sara to choose from.
 
 ## Waiting, to revisit after the big design exists
 
