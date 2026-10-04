@@ -8,3 +8,4 @@ OpenTitan shared blocks,hw/ip files under an rtl folder,lowRISC/opentitan,master
 OpenTitan Earl Grey top,hw/top_earlgrey files under an rtl folder,lowRISC/opentitan,master,8cfac43aa637,136,146148,105722,the top level and generated code of one chip
 OpenTitan vendored code,hw/vendor files under an rtl folder,lowRISC/opentitan,master,8cfac43aa637,40,25558,18141,includes the Ibex core
 OpenTitan all hardware,every file under hw whose path has an rtl folder,lowRISC/opentitan,master,8cfac43aa637,1171,778706,552798,three chip variants together so it overstates one chip
+OpenCores Ethernet MAC (ethmac),the rtl/verilog folder,freecores/ethmac,master,dd26899086ed,28,12320,7622,suggested by Cowork R40.2. plain Verilog. its own testbench folder has 14 files and 31681 lines. the doc folder holds a specification and a design document as PDF
