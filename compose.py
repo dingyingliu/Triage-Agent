@@ -352,7 +352,10 @@ def main():
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--seed", type=int, default=SEED, help="another seed builds a separate set, e.g. the hunter-only set")
     ap.add_argument("--n-designs", type=int, default=N_DESIGNS)
+    ap.add_argument("--sizes", default=None, help="module counts to cycle through, e.g. 24,32,40,48 (bigger designs)")
     a = ap.parse_args()
+    if a.sizes:
+        SIZES[:] = [int(x) for x in a.sizes.split(",")]
     REWRITES, OUT, SEED, N_DESIGNS = a.rewrites, a.out, a.seed, a.n_designs
     WORK = "work/" + os.path.basename(OUT) + "_build"
     checks = [json.loads(l) for l in open(a.spec_check, encoding="utf-8")]
@@ -399,7 +402,7 @@ def main():
             for j in range(start, start + 16):
                 rng = random.Random(SEED + 1000 * i + j)
                 slack = 1 + 2 * (start // 64)  # least-used first (Cowork R1.4), loosened only after 64 failed tries
-                ms = sorted(pool, key=lambda m: use[m["p"]] + slack * rng.random())[:SIZES[i % 7]]
+                ms = sorted(pool, key=lambda m: use[m["p"]] + slack * rng.random())[:SIZES[i % len(SIZES)]]
                 rng.shuffle(ms)
                 d = wire(ms, rng, dead)
                 path = f"{WORK}/{name}/try{j}"
