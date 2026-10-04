@@ -1,0 +1,7 @@
+09:08:26 UTC start
+265 modules (55 distinct), first wiring: inputs 293, outputs 12, wires between blocks 407
+round 0: stuck signals 19 of 419 probed, outputs 12, outputs unknown after 1000 ps 0, simulation 39 s
+   blocks given fresh top-level inputs: 11, outputs left unconnected so far: 0
+round 1: stuck signals 0 of 419 probed, outputs 31, outputs unknown after 1000 ps 0, simulation 42 s
+ACCEPTED: 265 modules, 9703 lines, inputs 317, outputs 31, longest chain 94 blocks, repair rounds 1, blocks rewired 11. Against the canonical reference: 179 of 6008 samples differ, on 8 outputs.
+09:10:34 UTC end
