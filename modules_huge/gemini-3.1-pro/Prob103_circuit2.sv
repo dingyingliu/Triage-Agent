@@ -1,0 +1,16 @@
+module RefModule (
+  input a,
+  input b,
+  input c,
+  input d,
+  output q
+);
+
+  logic ab_xor;
+  logic cd_xor;
+
+  assign ab_xor = a ^ b;
+  assign cd_xor = c ^ d;
+  assign q = ~(ab_xor ^ cd_xor);
+
+endmodule

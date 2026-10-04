@@ -31,6 +31,7 @@ ports, with the same names, directions, widths and order. Do not use x or z valu
 </reference>
 """
 lock, spent = threading.Lock(), [0.0]
+MAX_TOKENS, PROVIDER = 6000, {}  # --out (several writers for the huge design) raises the limit and pins the provider
 
 
 def norm(code):
@@ -43,8 +44,8 @@ def similarity(a, b):
 
 
 def ask(model, effort, msgs):
-    args = dict(model=model["id"], messages=msgs, max_tokens=6000,
-                extra_body={"reasoning": {"effort": effort}, "usage": {"include": True}})
+    args = dict(model=model["id"], messages=msgs, max_tokens=MAX_TOKENS,
+                extra_body={"reasoning": effort if isinstance(effort, dict) else {"effort": effort}, "usage": {"include": True}} | PROVIDER)
     if model["temperature_supported"]:
         args["temperature"] = 0
     err = None
@@ -98,7 +99,16 @@ def main():
     ap.add_argument("--slot", default="gemini-3.8-flash")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--budget", type=float, default=2.0)
+    ap.add_argument("--out", default=None, help="another folder for the accepted code, e.g. modules_huge/<slot> (Sara, 4 October 2026)")
     a = ap.parse_args()
+    global OUT, WORK, MAX_TOKENS, PROVIDER
+    if a.out:  # one writer of several for the huge design: its lowest reasoning setting and its pinned provider, as in run_even.py
+        import run_even
+        OUT, WORK, MAX_TOKENS = a.out, f"work/rewrite_{a.slot}", 16000
+        B.WORK = WORK  # its own list of simulations, so several writers can run at once
+        a.effort = run_even.MODELS[a.slot][1] if a.effort == "lowest" else a.effort
+        if run_even.MODELS[a.slot][2]:
+            PROVIDER = {"provider": {"order": [run_even.MODELS[a.slot][2]], "allow_fallbacks": False}}
     model = next(m for m in CFG["models"] if m["slot"] == a.slot)
     recs = [json.loads(l) for l in open("results/spec_check_20261003_010221/grok-4.7.jsonl", encoding="utf-8")]
     probs = sorted(r["problem"] for r in recs if (r.get("parsed") or {}).get("verdict") == "consistent" and r["problem"] not in EXCLUDE)

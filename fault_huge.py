@@ -12,16 +12,46 @@ import compose as C, compose_expected as E, decoys as DC
 from inject import sites, apply
 from build_cases import one_line_diff
 
-SRC, W, OUT, SEED, COPIES = "designs_huge_440", "work/huge_440_pair", "cases_huge_440", 6606, 8
+TAG = os.environ.get("HUGE", "440")  # which huge design: 440 (identical copies with harmless edits) or b (copies written differently)
+SRC, W, OUT, SEED, COPIES = f"designs_huge_{TAG}", f"work/huge_{TAG}_pair", f"cases_huge_{TAG}", 6606, 8
 C.REWRITES, C.WORK, C.SIM_TIMEOUT = "modules_v3", W, 3600
 E.V3 = E.V4 = True
 BANDS = (30, 15, 8, 4, 1)  # blocks between a candidate's block and the nearest block that drives a top-level output
+CLOSE = 0.8  # way (b): a fault only goes into a block whose text is less like every one of its copies than this
 
 
 def load():
     x = json.load(open(f"{SRC}/designs.json"))[0]
-    d, ms = E.design_of(x)
+    if "variants" not in x:
+        d, ms = E.design_of(x)
+        return x, d, ms
+    import compose_huge as H  # way (b): every block has its own implementation, named by its writer
+    C.REWRITES = None
+    base = {p: C.load(p) for p in set(x["modules"])}
+    ms = [dict(base[b["p"]], alt=H.variant_code(x["variants"], b["impl"], b["p"])) for b in x["blocks"]]
+    d = dict(blocks=x["blocks"], ins=[tuple(v) for v in x["inputs"]], outs=[tuple(v) for v in x["outputs"]], wires=[tuple(v) for v in x["wires"]])
+    d["src"] = {f"{b['name']}_{pn}": (b["name"], pn) for b, m in zip(d["blocks"], ms) for pn, _ in m["outs"] if b["conn"][pn]}
     return x, d, ms
+
+
+def cmd_plain():
+    """Way (b). No harmless edits. The block texts as built, and for each block how like its closest copy it is."""
+    import compose_huge as H
+    x, d, ms = load()
+    os.makedirs(W, exist_ok=True)
+    blocks = [C.block_text(m, b["name"]) for b, m in zip(d["blocks"], ms)]
+    assert top_of(d, blocks) == open(f"{SRC}/designs/D01/TopModule.sv").read()
+    json.dump(blocks, open(f"{W}/blocks.json", "w"))
+    fam = collections.defaultdict(list)
+    for k, m in enumerate(ms):
+        fam[m["p"]].append(k)
+    masked = {k: H.blind(m["alt"], H.ports_of(m)) for k, m in enumerate(ms)}
+    close = {str(k): max([H.likeness(masked[k], masked[j]) for j in fam[ms[k]["p"]] if j != k], default=0.0) for k in range(len(ms))}
+    state(dict(mode="variants", close=close, edits=0, copies_with_edits=0, screened={}, twins={}))
+    v = sorted(close.values())
+    print(f"blocks {len(blocks)}. Likeness of a block to its closest copy, with names masked and the harmless edit kinds undone: "
+          f"median {v[len(v) // 2]:.2f}, highest {v[-1]:.2f}. Blocks below {CLOSE}: {sum(c < CLOSE for c in v)}. "
+          f"Blocks with an identical copy: {sum(c == 1.0 for c in v)}.")
 
 
 def state(new=None):
@@ -146,7 +176,12 @@ def all_candidates(d, ms, blocks, st):
     out = []
     for k, (b, m) in enumerate(zip(d["blocks"], ms)):
         far = dist[b["name"]]
-        if far < 1 or far >= 10 ** 6 or st["sites"][m["p"]] < 3 or st["distinct_copies"][m["p"]] < COPIES:
+        if far < 1 or far >= 10 ** 6:
+            continue
+        if st.get("mode") == "variants":
+            if st["close"][str(k)] >= CLOSE:
+                continue
+        elif st["sites"][m["p"]] < 3 or st["distinct_copies"][m["p"]] < COPIES:
             continue
         plain, dec = C.block_text(m, b["name"]), blocks[k]
         pl, dl, base, seen = plain.split("\n"), dec.split("\n"), E.lint(dec), set()
@@ -415,7 +450,8 @@ def cmd_emit(cid):
                     original_line=old.strip(), mutated_line=new.strip(), candidate=cid, n_modules=len(ms), design_lines=top.count("\n"),
                     outputs=len(d["outs"]), inputs=len(d["ins"]), expected_x_digits=sum(files["expected.mem"].count(ch) for ch in "xX"),
                     mismatches=int(mm[0]), samples=int(mm[1]), **C.shape(files["sim.log"], len(d["outs"])),
-                    decoys=f"{st['edits']} harmless edits in {st['copies_with_edits']} of {len(ms)} blocks", extra_decoy="",
+                    decoys="none, every copy of a module is a different implementation" if st.get("mode") == "variants"
+                    else f"{st['edits']} harmless edits in {st['copies_with_edits']} of {len(ms)} blocks", extra_decoy="",
                     half="", distance=c["distance"], wrong_outputs=c["wrong_outputs"])
         E.put(f"{OUT}/D01_{side}", dict(files, **{"spec.txt": spec}))
         json.dump(meta, open(f"{OUT}/D01_{side}/meta.json", "w"), indent=2)
@@ -432,6 +468,8 @@ if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "decoys":
         cmd_decoys()
+    elif cmd == "plain":
+        cmd_plain()
     elif cmd == "screen":
         cmd_screen(int(args[0]))
     elif cmd == "twins":
