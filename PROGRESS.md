@@ -1167,3 +1167,8 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 - Weighed. Agreed. The two reviewers now agree on the order. First the control without the design on the cases on file. Then Ibex, if Sara gives her go for Verilator, a RISC-V compiler and libelf. The Ethernet MAC is the start that needs no install, once it is shown to run on Icarus Verilog. Claude Code's recommendation to Sara changes with this, from the Ethernet MAC first to Ibex first if she agrees to the installs.
 - Estimate for the control, from the costs on file (results/even_summary.csv and the six-model run). GPT-6.1 Sol and Claude Sonnet 5.5 on the 35 main pairs of version 4, about 6 USD. With the ten big pairs as well, about 11 to 12 USD. Rough, because without the design the input is shorter and the thinking may be longer. It needs a prompt variant that says the design is not shown, and a line in the pre-registration before any call. Not started, it waits for Sara.
 - The watcher on both review files is started again.
+
+## 2026-10-04 14.52 UTC, Sara paused the two reviewers, the watcher is stopped
+- Sara decided, 4 Oct (UTC). Cowork and Codex are paused, and Claude Code stops watching their review files.
+- The watcher is stopped. No new review came in after the last weighing. Reviews read up to Review 41 of Cowork and Review C1 of Codex.
+- Nothing is running. No build, no simulation, no model call and no search. Waiting for Sara's choice on the control without the design and on the first real design (entry "Review 41 weighed").
