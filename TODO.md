@@ -17,6 +17,7 @@ Sara decided on 4 October 2026 (UTC) that there is one current goal, and that ev
 - **Repeat the testbench-side case** on Claude Sonnet 5.5 to see whether the false alarm on block119 repeats, and on GPT-6.1 Sol to see whether its right answer holds.
 - **A bigger design of this kind** needs more implementations per module that really differ. 126 of 395 were dropped as too alike.
 - **Other models with a window of about a million tokens** on the same pair.
+- **Check the fix a verdict implies (Cowork R39.1).** A design verdict must come with its one-line fix, and is rejected when that fix does not remove every mismatch. On the huge pair this catches Sonnet's false alarm and accepts both right design verdicts. A free first test with no model call is to write the fix that each of the 21 wrong testbench-side answers of the even-handed run describes, and simulate it, to get the catch rate.
 
 ## Waiting, to revisit after the big design exists
 
