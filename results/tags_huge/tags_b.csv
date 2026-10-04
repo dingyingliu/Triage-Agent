@@ -1,0 +1,14 @@
+fault,candidate,tagger_1,tagger_2
+F01,b70s16,literal,literal
+F02,b70s26,literal,literal
+F03,b115s2,behavioural,behavioural
+F04,b115s5,behavioural,behavioural
+F05,b115s8,behavioural,behavioural
+F06,b115s11,behavioural,behavioural
+F07,b115s12,literal,literal
+F08,b1s9,behavioural,behavioural
+F09,b128s27,behavioural,behavioural
+F10,b119s16,literal,literal
+F11,b160s3,literal,behavioural
+F12,b113s13,literal,behavioural
+F13,b84s2,literal,literal
