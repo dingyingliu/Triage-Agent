@@ -1,0 +1,14 @@
+{"model": "nemotron-3-ultra", "case": "D02_tb", "blamed_block": "block2", "fix_stated": "partly", "mismatches_before": 285, "after": [652, 648], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D02_design", "blamed_block": "block4", "fix_stated": "yes", "mismatches_before": 285, "after": [0], "any_variant_removes_all": true}
+{"model": "nemotron-3-ultra", "case": "D05_tb", "blamed_block": "block5", "fix_stated": "yes", "mismatches_before": 756, "after": [1645], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D05_design", "blamed_block": "block5", "fix_stated": "yes", "mismatches_before": 756, "after": [4371], "any_variant_removes_all": false, "note": "the verdict DESIGN is right but the answer blames the wrong block, and its stated fix makes the mismatches worse"}
+{"model": "nemotron-3-ultra", "case": "D06_tb", "blamed_block": "block6", "fix_stated": "partly", "mismatches_before": 1449, "after": [2909, 3584], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D06_design", "blamed_block": "block3", "fix_stated": "yes", "mismatches_before": 1449, "after": [0], "any_variant_removes_all": true}
+{"model": "nemotron-3-ultra", "case": "D12_tb", "blamed_block": "block10", "fix_stated": "partly", "mismatches_before": 911, "after": [1095, 1095, 1095], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D12_design", "blamed_block": "block1", "fix_stated": "partly", "mismatches_before": 911, "after": [0, 261, 1095], "any_variant_removes_all": true, "note": "the answer names two bugs, only the block1 fix alone clears the log"}
+{"model": "nemotron-3-ultra", "case": "D23_tb", "blamed_block": "block2", "fix_stated": "yes", "mismatches_before": 1152, "after": [905], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D23_design", "blamed_block": "block2", "fix_stated": "no", "mismatches_before": 1152, "after": [0], "any_variant_removes_all": true}
+{"model": "nemotron-3-ultra", "case": "D31_tb", "blamed_block": "block3", "fix_stated": "no", "mismatches_before": 9, "after": [1437], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D31_design", "blamed_block": "block5", "fix_stated": "partly", "mismatches_before": 9, "after": [0, 1430, 1436], "any_variant_removes_all": true, "note": "the answer names two bugs, only the block5 fix alone clears the log"}
+{"model": "nemotron-3-ultra", "case": "D32_tb", "blamed_block": "block8", "fix_stated": "partly", "mismatches_before": 2992, "after": [3004, 3010], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D32_design", "blamed_block": "block8", "fix_stated": "yes", "mismatches_before": 2992, "after": [0], "any_variant_removes_all": true}

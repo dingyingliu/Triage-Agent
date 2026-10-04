@@ -1,0 +1,14 @@
+{"model": "nemotron-3-ultra", "case": "D45_tb", "blamed_block": "block7", "fix_stated": "no", "mismatches_before": 98, "after": [314, 550], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D45_design", "blamed_block": "block4", "fix_stated": "yes", "mismatches_before": 98, "after": [0], "any_variant_removes_all": true}
+{"model": "nemotron-3-ultra", "case": "D99_tb", "blamed_block": "block4", "fix_stated": "yes", "mismatches_before": 2355, "after": [3649], "any_variant_removes_all": false}
+{"model": "nemotron-3-ultra", "case": "D99_design", "blamed_block": "block1", "fix_stated": "yes", "mismatches_before": 2355, "after": [0], "any_variant_removes_all": true}
+{"model": "deepseek-v4-pro", "case": "D02_tb", "blamed_block": "block7", "fix_stated": "yes", "mismatches_before": 285, "after": [1139], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D02_design", "blamed_block": "block4", "fix_stated": "yes", "mismatches_before": 285, "after": [0], "any_variant_removes_all": true}
+{"model": "deepseek-v4-pro", "case": "D05_tb", "blamed_block": "block5", "fix_stated": "no", "mismatches_before": 756, "after": [4366, 2440, 3274], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D05_design", "blamed_block": "block1", "fix_stated": "yes", "mismatches_before": 756, "after": [0], "any_variant_removes_all": true}
+{"model": "deepseek-v4-pro", "case": "D06_tb", "blamed_block": "block6", "fix_stated": "yes", "mismatches_before": 1449, "after": [1449, 1449], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D06_design", "blamed_block": "block3", "fix_stated": "yes", "mismatches_before": 1449, "after": [0], "any_variant_removes_all": true}
+{"model": "deepseek-v4-pro", "case": "D12_tb", "blamed_block": "block6", "fix_stated": "yes", "mismatches_before": 911, "after": [911, 911], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D12_design", "blamed_block": "block1", "fix_stated": "partly", "mismatches_before": 911, "after": [0], "any_variant_removes_all": true}
+{"model": "deepseek-v4-pro", "case": "D35_tb", "blamed_block": "block12", "fix_stated": "yes", "mismatches_before": 47, "after": [47, 47], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D35_design", "blamed_block": "block7", "fix_stated": "yes", "mismatches_before": 47, "after": [0], "any_variant_removes_all": true}

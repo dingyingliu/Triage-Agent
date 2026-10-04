@@ -1,0 +1,14 @@
+{"model": "deepseek-v4-pro", "case": "D49_tb", "blamed_block": "block7", "fix_stated": "partly", "mismatches_before": 738, "after": [738, 738], "any_variant_removes_all": false}
+{"model": "deepseek-v4-pro", "case": "D49_design", "blamed_block": "block10", "fix_stated": "yes", "mismatches_before": 738, "after": [0], "any_variant_removes_all": true}
+{"model": "gpt-6-luna", "case": "D12_tb", "blamed_block": "block10", "fix_stated": "partly", "mismatches_before": 911, "after": [1095, 1095, 1095], "any_variant_removes_all": false}
+{"model": "gpt-6-luna", "case": "D12_design", "blamed_block": "block1", "fix_stated": "yes", "mismatches_before": 911, "after": [0, 261], "any_variant_removes_all": true, "note": "the fix in block1 alone removes all, adding a second fix the answer also lists in block10 brings 261 back"}
+{"model": "glm-5.3-flash", "case": "D06_tb", "blamed_block": "block4", "fix_stated": "yes", "mismatches_before": 1449, "after": [1521], "any_variant_removes_all": false}
+{"model": "glm-5.3-flash", "case": "D06_design", "blamed_block": "block3", "fix_stated": "yes", "mismatches_before": 1449, "after": [0], "any_variant_removes_all": true}
+{"model": "gemini-3.8-flash", "case": "D06_tb", "blamed_block": "block6", "fix_stated": "partly", "mismatches_before": 1449, "after": [1449, 1449], "any_variant_removes_all": false}
+{"model": "gemini-3.8-flash", "case": "D06_design", "blamed_block": "block3", "fix_stated": "yes", "mismatches_before": 1449, "after": [0], "any_variant_removes_all": true}
+{"model": "minimax-m3", "case": "D06_tb", "blamed_block": "block6", "fix_stated": "partly", "mismatches_before": 1449, "after": [1449, 1449], "any_variant_removes_all": false}
+{"model": "minimax-m3", "case": "D06_design", "blamed_block": "block3", "fix_stated": "yes", "mismatches_before": 1449, "after": [0], "any_variant_removes_all": true}
+{"model": "minimax-m3", "case": "D49_tb", "blamed_block": "block11", "fix_stated": "yes", "mismatches_before": 738, "after": [738, 5270], "any_variant_removes_all": false}
+{"model": "minimax-m3", "case": "D49_design", "blamed_block": "block10", "fix_stated": "yes", "mismatches_before": 738, "after": [0], "any_variant_removes_all": true}
+{"model": "minimax-m3", "case": "D71_tb", "blamed_block": "block5", "fix_stated": "yes", "mismatches_before": 2924, "after": [2924], "any_variant_removes_all": false}
+{"model": "minimax-m3", "case": "D71_design", "blamed_block": "block5", "fix_stated": "yes", "mismatches_before": 2924, "after": [0], "any_variant_removes_all": true}
