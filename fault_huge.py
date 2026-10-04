@@ -183,6 +183,46 @@ def clean_run(d, top):
     return mem, E.judge_tb(ins, outs, mem.count("\n"))
 
 
+def per_output(mem, outs):
+    """Each sample's word cut into one hex string per output (version 3 pads every output to whole hex digits)."""
+    cuts, pos = [], 0
+    for _, w in outs:
+        cuts.append((pos, pos + (w + 3) // 4))
+        pos = cuts[-1][1]
+    rows = [l for l in mem.split("\n") if l]
+    assert all(len(l) == pos for l in rows), (pos, len(rows[0]))
+    return [[l[a:b].lower() for a, b in cuts] for l in rows]
+
+
+def canonical(d, ms):
+    """Cowork R36.1. The canonical reference's outputs for this design, recorded once."""
+    if not os.path.exists(f"{W}/rec_canon/expected.mem"):
+        E.put(f"{W}/rec_canon", {"TopModule.sv": "module TopModule; endmodule\n", "tb.sv": E.recorder(d["ins"], d["outs"]),
+                                 "ref.sv": C.ref_text(d, ms)})
+        run([f"{W}/rec_canon"])
+    return per_output(open(f"{W}/rec_canon/expected.mem").read(), d["outs"])
+
+
+def cmd_list():
+    """The screened candidates that show at an output, farthest first, and which outputs agree with the canonical code."""
+    x, d, ms = load()
+    st, blocks = state(), json.load(open(f"{W}/blocks.json"))
+    mem, _ = clean_run(d, top_of(d, blocks))
+    cm, km = per_output(mem, d["outs"]), canonical(d, ms)
+    agree = {n: sum(not re.search("[xz]", k[o]) and k[o] == c[o] for c, k in zip(cm, km)) for o, (n, _) in enumerate(d["outs"])}
+    print("samples where the canonical value is known and equal to the clean design's, per output, of", len(cm))
+    for n, v in agree.items():
+        print(f"   {n}: {v}")
+    rows = sorted((v for v in st["screened"].values() if v["mismatches"]), key=lambda v: (-(v["distance"] or 0), v["id"]))
+    for v in rows:
+        log = open(f"{W}/screen/{v['id']}/sim.log").read()
+        wrong = [nm for nm, cnt, _ in C.HIT.findall(log)]
+        sound = all(agree[nm] == len(cm) for nm in wrong)
+        print(f"{v['id']:10} distance {v['distance']} near-output {v['far']:3} {v['op']} {v['problem']:28} mismatches {v['mismatches']:5} "
+              f"wrong outputs {len(wrong)} all-agreeing-outputs {sound} unknown-in-log {v['unknown_in_log']} | "
+              f"{blocks[v['block']].split(chr(10))[v['line']].strip()[:60]!r} -> {(v['new'] or '(line deleted)').strip()[:60]!r}")
+
+
 def cmd_screen(n):
     x, d, ms = load()
     st, blocks = state(), json.load(open(f"{W}/blocks.json"))
@@ -246,7 +286,12 @@ def cmd_twins(ids):
                    unknown_digits_in_expected=sum(fmem.count(ch) for ch in "xXzZ"),
                    no_unknown_in_log=not any(re.search(r"=[0-9a-fA-F]*[xXzZ]", l) for l in (ld + lt).split("\n") if l.startswith("Mismatch")),
                    no_loop=not DC.has_loop(fb, p + "/loop"))
-        res["passes"] = all(v is True for k, v in res.items() if k not in ("mismatches", "unknown_digits_in_expected"))
+        cm, fm, km = per_output(mem, d["outs"]), per_output(fmem, d["outs"]), canonical(d, ms)  # Cowork R36.1
+        changed = [(t, o) for t in range(len(cm)) for o in range(n_out) if fm[t][o] != cm[t][o]]
+        unsound = [(t, o) for t, o in changed if re.search("[xz]", km[t][o]) or km[t][o] != cm[t][o]]
+        res.update(changed_output_samples=len(changed), changed_where_canonical_differs=len(unsound), canonical_agrees_where_changed=not unsound)
+        numbers = ("mismatches", "unknown_digits_in_expected", "changed_output_samples", "changed_where_canonical_differs")
+        res["passes"] = all(v is True for k, v in res.items() if k not in numbers)
         st["twins"][cid] = res
         state(st)
         print(cid, res, flush=True)
@@ -367,3 +412,5 @@ if __name__ == "__main__":
         cmd_xcheck(args[0])
     elif cmd == "emit":
         cmd_emit(args[0])
+    elif cmd == "list":
+        cmd_list()
