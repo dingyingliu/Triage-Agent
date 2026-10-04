@@ -11,6 +11,12 @@ Sara decided on 4 October 2026 (UTC) that there is one current goal, and that ev
 
 - **The pair on a huge design, and the boundary probe.** The first pair (cases_huge_440, 440 blocks, identical copies with harmless edits) was built and checked but not sent, after Cowork showed that comparing copies gives the side away (R37.1). Sara chose way (b). A design of 265 blocks with differently written copies (designs_huge_b), one behavioural fault 8 blocks upstream (cases_huge_b), all checks and two label checks passed. Four calls, 2.52 USD. GPT-6.1 Sol right on both cases. Claude Sonnet 5.5 right on the design side and wrong on the testbench side, where it blamed a correct block. Details in PROGRESS.md, 4 October, 10.2x UTC.
 
+- **Three steps and one more run (4 October, 12.47 to 13.27 UTC).** The fix check on the 21 wrong testbench-side answers (21 of 21 false alarms rejected, 20 of 21 right verdicts accepted). Three repeats of the huge testbench-side case (GPT-6.1 Sol 4 of 4, Claude Sonnet 5.5 3 of 4). The ten big pairs on six models (GPT-6.1 Sol and Claude Sonnet 5.5 10 of 10, the other four 4 to 6 of 10). The huge pair on Kimi K3, DeepSeek V4 Pro and GLM 5.3. Details in PROGRESS.md.
+
+## The current question (Sara, 4 October 2026, about 13.3x UTC)
+
+- **A test on one real open design.** Does this triage carry over to an actual design, where the parts mean something together, there is no spec paragraph per block, and the design may not fit in one context window. Open points are which design, how to engineer for size (blocks, a memory store, compaction), and what papers and industry have done. Cowork and a second reviewer, Codex (codex_handoff/), are asked for their views. This takes up item 9 and item 15 below.
+
 ## Follow-ups from the probe, for Sara to choose from
 
 - **More pairs of this kind.** One pair is a probe. Five more behavioural candidates on this design passed the twin check (b115s5, b115s11, b1s9 at distance 8, and others nearer). Each new pair needs the unknown-value check and two label checks, and costs about 2.5 USD for the same two models.
