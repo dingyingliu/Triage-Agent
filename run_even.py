@@ -34,6 +34,7 @@ MODELS = {
     "claude-opus-5.5": (HIGH, {"effort": "low"}, "claude-on-aws"),  # last: the most expensive
 }
 PROMPT_VERSION = "even_v1"
+MAX_OUT = {"gemini-3.8-flash": 65536, "qwen3.8-27b": 65536}  # the most these providers allow in one answer
 INTRO = """A hardware design failed its testbench. The testbench compares the design's
 outputs against expected values that were recorded from a separate reference
 model, which is not shown. The expected values count as part of the testbench.
@@ -98,6 +99,7 @@ def score(content, finish):
 
 
 def main():
+    global CASES
     ap = argparse.ArgumentParser()
     ap.add_argument("kind")
     ap.add_argument("designs", nargs="+", help="design ids or 'all'")
@@ -105,10 +107,12 @@ def main():
     ap.add_argument("--variant", default="even", choices=["even", "no_sentence"])
     ap.add_argument("--reasoning", default="main", choices=["main", "lowest"])
     ap.add_argument("--max-tokens", type=int, default=32000)
+    ap.add_argument("--cases", default=CASES, help="cases folder, e.g. cases_big")
     ap.add_argument("--budget", type=float, default=5.0)
     ap.add_argument("--resume", default="")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
+    CASES = a.cases
     first = tb_first_by_design()
     designs = sorted(first) if a.designs == ["all"] else a.designs
     slots = [s for s in MODELS if not a.slots or s in a.slots.split(",")]
@@ -138,7 +142,7 @@ def main():
         body = {"reasoning": reasoning, "usage": {"include": True}}
         if tag:
             body["provider"] = {"order": [tag], "allow_fallbacks": False}
-        base = {"model": by_slot[slot]["id"], "messages": [{"role": "user", "content": build(case_id, first[d], a.variant)}], "max_tokens": a.max_tokens}
+        base = {"model": by_slot[slot]["id"], "messages": [{"role": "user", "content": build(case_id, first[d], a.variant)}], "max_tokens": min(a.max_tokens, MAX_OUT.get(slot, a.max_tokens))}
         if by_slot[slot]["temperature_supported"]:
             base["temperature"] = 0
         rec = dict(case_id=case_id, slot=slot, model=base["model"], prompt_version=PROMPT_VERSION, variant=a.variant, tb_first=first[d], pinned=tag)

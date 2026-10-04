@@ -257,3 +257,29 @@ The answer limit is raised from 32,000 to 64,000 tokens for every model, since 7
 32,000 (GLM 5.3 2, MiMo V2.6 Pro 2, Qwen 3.8 27B 2, MiniMax M3 1) and both Gemini models came within about 1,000
 tokens of it. The scoring rule is unchanged, all 53 usable smoke answers fit the strict rule. The smoke answers are
 not reused. The main run sends D02 and D03 again under the final setup.
+
+Added 4 October 2026, 01.29 UTC, before any model call on the big designs. Sara's decision of 3 October 2026 (UTC) and Cowork Review 32.
+
+Bigger designs, exploratory. Ten pairs in cases_big/, built by compose.py --sizes 24,28,32,36,40,44,48 (seed 5505)
+and compose_expected.py --v4 --wrong-signal with every version 4 check. Chosen in build order by the rule in
+cases_big/selection.csv. Both taggers call the fault behavioural, the two logs are exact mirror images, the faulty
+block has no wrong output of its own in the log, the fault is not one of the version 4 set's faults, at most two
+faults per module. Each pair has two independent label checks. No fresh shortcut hunt. The five surface rules score
+9 or 10 of 20 on these cases.
+
+Run. The same 13 models, prompt even_v1, reasoning levels, pinned providers, option-order rule and scoring rule as
+the even-handed run. The answer limit is 128,000 tokens, or 65,536 for Gemini 3.8 Flash and Qwen 3.8 27B, the most
+their providers allow. A smoke test on one pair (D08) for all 13 models comes first, and its answers are not reused.
+
+Outcomes. Each answer is right, wrong or unfinished (cut off at the limit, empty, or no final line). Unfinished
+answers are reported on their own and count as not right. A second scoring counts any answer with more than 64,000
+completion tokens as unfinished, so one comparison has the budget of the version 4 run. Thinking tokens are reported
+by side.
+
+Measures. Testbench-side accuracy and pairs right. Per model they are given as a description. For the claim they
+are pooled over the 13 models. The baseline is the version 4 main pairs (D07 on) with a behavioural fault whose
+block has no wrong output of its own, from results/even_main_20261003_191538Z, same models. The sample is the
+designs, not the model answers. The interval for the difference between the big designs and the baseline comes from
+resampling designs with replacement in both sets (10,000 draws, 95% interval). A size effect is claimed only if that
+interval lies wholly below zero, under the 64,000-token scoring as well. Results are also shown by number of modules
+and by distance, the number of blocks from the faulty block to the first block with a wrong top-level output.
