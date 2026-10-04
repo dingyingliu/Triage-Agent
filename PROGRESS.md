@@ -745,3 +745,10 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 ## 2026-10-04 01.37 UTC, D47 confirmed, smoke test on one big pair sent
 - D47 got yes from both of its label checkers. Both traced the logged mismatch at time 2870 from block9 through eight more blocks, and both report that the five printed mismatches do not depend on any unknown value (every signal is known from time 1835 on, the fault first acts at 2780, and one checker reran the clean design with ten different starting values for the registers without reset). So all ten pairs now have two yes verdicts.
 - Smoke test, pair D08 (24 modules), 13 models, 26 calls, prompt even_v1, limit 128,000 tokens (65,536 for Gemini 3.8 Flash and Qwen 3.8 27B), budget stop $8. Its answers are not reused. It gives the firm cost estimate for Sara before the full send.
+
+## 2026-10-04 01.53 UTC, smoke test on one big pair
+- Smoke test on D08 (24 modules), 13 models, 26 calls, no API errors, no answer cut off, every pinned provider answered, cost $2.24 (results/even_big_smoke_20261004_013748Z). Not reused.
+- Answers. Design side 13 of 13 right. Testbench side 10 of 13 right, with DeepSeek V4 Pro, MiniMax M3 and Nemotron 3 Ultra answering design. All 26 final lines fit the strict rule.
+- Thinking grows a lot on the testbench side. Completion tokens there, MiMo V2.6 Pro about 108,000, GLM 5.3 about 87,000, Gemini 3.8 Flash about 63,600 (its limit is 65,536), Qwen 3.8 27B about 48,500, GLM 5.3 Flash about 38,900. Under the old 64,000 limit MiMo V2.6 Pro and GLM 5.3 would have been cut off. Prompt size for this smallest design is 21,000 to 28,000 tokens.
+- Firm estimate for the ten pairs. Ten times the smoke cost is $22. D08 is the smallest design and the others are up to twice as long, so about $30 to $45. Key usage is about $96 of $150, so about $54 is left. Budget stop to be set at $50.
+- Waiting for Sara's go before the full send, as told to her.
