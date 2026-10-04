@@ -23,7 +23,7 @@
   "hit_rate": 0.0005,
   "decoys": "641 harmless edits in 280 of 440 blocks",
   "extra_decoy": "",
-  "half": "",
+  "half": "literal",
   "distance": 6,
   "wrong_outputs": 1
 }
