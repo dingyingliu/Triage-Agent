@@ -1,0 +1,55 @@
+design,n_modules,design_lines,operator,problem,block,wrong_outputs,own_output_wrong,distance,chosen,why_not
+D01,24,776,CON,Prob114_bugs_case,block4,4,False,2,no,literal
+D02,28,931,CON,Prob120_fsm3s,block16,3,False,6,no,literal
+D03,32,1088,CON,Prob097_mux9to1v,block23,2,False,5,no,literal
+D04,36,1201,CON,Prob087_gates,block35,1,True,0,no,faulty block has a wrong output of its own
+D05,40,1248,CON,Prob114_bugs_case,block13,2,False,4,no,literal
+D06,44,1393,CON,Prob126_circuit6,block20,3,False,9,no,literal
+D07,48,1553,CON,Prob152_lemmings3,block33,1,False,3,yes,
+D08,24,874,SIG,Prob127_lemmings1,block20,3,False,1,yes,
+D09,28,951,SIG,Prob072_thermostat,block1,2,False,3,no,literal
+D10,32,998,CON,Prob114_bugs_case,block28,2,True,0,no,literal
+D11,36,1207,CON,Prob087_gates,block19,6,False,4,yes,
+D13,44,1489,SIG,Prob074_ece241_2014_q4,block20,4,False,3,no,literal
+D14,48,1569,IDX,Prob023_vector100r,block44,1,False,1,no,logs are not mirror images
+D15,24,727,CON,Prob126_circuit6,block20,6,False,1,no,literal
+D16,28,965,RST,Prob128_fsm_ps2,block1,7,False,5,no,same fault as a version 4 case
+D17,32,1175,CON,Prob026_alwaysblock1,block24,1,True,0,no,logs are not mirror images
+D18,36,1140,SIG,Prob152_lemmings3,block6,8,False,2,yes,
+D19,40,1225,SIG,Prob027_fadd,block3,2,False,6,no,same fault as a version 4 case
+D20,44,1483,CON,Prob114_bugs_case,block43,1,True,0,no,literal
+D21,48,1504,IDX,Prob128_fsm_ps2,block36,5,False,3,yes,
+D22,24,841,NEG,Prob152_lemmings3,block15,4,False,1,no,literal
+D23,28,919,CON,Prob126_circuit6,block25,1,True,0,no,literal
+D24,32,1058,CON,Prob114_bugs_case,block9,3,False,5,no,literal
+D25,36,1166,CON,Prob058_alwaysblock2,block17,2,False,3,yes,
+D26,40,1289,CON,Prob114_bugs_case,block4,1,False,6,no,literal
+D27,44,1388,SIG,Prob128_fsm_ps2,block5,4,False,9,no,same fault as a version 4 case
+D28,48,1626,SIG,Prob074_ece241_2014_q4,block43,1,False,1,yes,
+D29,24,752,SIG,Prob142_lemmings2,block18,2,False,2,no,same fault as a version 4 case
+D30,28,988,CON,Prob058_alwaysblock2,block23,3,False,3,yes,
+D31,32,1048,CON,Prob152_lemmings3,block27,1,True,0,no,faulty block has a wrong output of its own
+D32,36,1165,CAS,Prob087_gates,block10,2,False,6,yes,
+D33,40,1304,LOG,Prob074_ece241_2014_q4,block6,5,False,4,no,literal
+D34,44,1458,CAS,Prob087_gates,block17,1,False,3,no,logs are not mirror images
+D35,48,1608,CON,Prob056_ece241_2013_q7,block12,1,False,7,no,literal
+D36,24,808,SIG,Prob055_conditional,block7,3,False,4,no,same fault as a version 4 case
+D37,28,875,CON,Prob126_circuit6,block15,2,False,3,no,literal
+D38,32,1083,SIG,Prob072_thermostat,block26,2,False,1,no,taggers disagree
+D39,36,1122,CON,Prob056_ece241_2013_q7,block3,2,False,5,no,literal
+D40,40,1375,CAS,Prob087_gates,block36,6,True,0,no,faulty block has a wrong output of its own
+D41,44,1436,NEG,Prob152_lemmings3,block42,2,False,1,no,literal
+D42,48,1537,SIG,Prob072_thermostat,block16,2,False,5,no,same fault as a version 4 case
+D43,24,788,CON,Prob126_circuit6,block2,12,False,5,no,literal
+D44,28,999,CON,Prob152_lemmings3,block24,4,False,1,no,same fault as a version 4 case
+D45,32,997,SIG,Prob074_ece241_2014_q4,block32,1,True,0,no,faulty block has a wrong output of its own
+D46,36,1176,SIG,Prob055_conditional,block16,1,False,5,yes,
+D47,40,1332,SIG,Prob074_ece241_2014_q4,block9,3,False,6,no,set is full
+D48,44,1428,SIG,Prob074_ece241_2014_q4,block1,6,False,9,no,literal
+D49,48,1571,SIG,Prob142_lemmings2,block22,1,False,3,no,literal
+D50,24,901,SIG,Prob057_kmap2,block8,3,False,4,no,set is full
+D51,28,830,SIG,Prob055_conditional,block4,3,False,3,no,set is full
+D52,32,1075,SIG,Prob055_conditional,block6,7,False,2,no,set is full
+D53,36,1232,SIG,Prob033_ece241_2014_q1c,block13,4,False,6,no,set is full
+D55,44,1431,SIG,Prob058_alwaysblock2,block9,3,False,4,no,same fault as a version 4 case
+D56,48,1590,SIG,Prob142_lemmings2,block17,4,False,3,no,same fault as a version 4 case

@@ -1,0 +1,1245 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  block1_bump_left
+ - input  block1_bump_right
+ - input  block1_ground
+ - input  block2_in_hi (7 bits)
+ - input  block3_b_hi (2 bits)
+ - input  block4_a
+ - input  block5_d_hi (2 bits)
+ - input  block6_c
+ - input  block8_in_hi (7 bits)
+ - input  block9_b
+ - input  block10_in_hi (75 bits)
+ - input  block14_predict_valid
+ - input  block14_predict_taken
+ - input  block14_train_mispredicted
+ - input  block14_train_history (32 bits)
+ - input  block15_j
+ - input  block17_in_hi (2 bits)
+ - input  block18_a_hi (6 bits)
+ - input  block18_b (8 bits)
+ - input  block18_c_hi (7 bits)
+ - input  block18_d_hi (4 bits)
+ - input  block20_x2
+ - input  block21_in_hi (99 bits)
+ - input  block22_in
+ - input  block22_state_hi
+ - input  block23_B_hi
+ - input  block24_bump_left
+ - input  block25_b
+ - input  block26_in_hi (254 bits)
+ - input  block28_data_hi (511 bits)
+ - input  block29_a
+ - input  block30_bump_left
+ - input  block31_mode
+ - input  block32_data_hi (511 bits)
+ - input  block33_bump_left
+ - input  block33_ground
+ - input  block37_b
+ - input  block37_c
+ - input  block38_a
+ - input  block39_p1b
+ - input  block39_p1e
+ - input  block39_p2a
+ - input  block39_p2c
+ - input  block39_p2d
+ - input  block40_d_hi (7 bits)
+ - input  block41_b
+ - input  block42_in_hi (7 bits)
+ - input  block43_in_hi
+ - input  block44_a
+ - input  block45_in_hi (1023 bits)
+ - input  block45_sel (8 bits)
+ - input  block46_in_hi (31 bits)
+ - input  block47_in_hi (99 bits)
+ - output block43_pos (2 bits)
+ - output block44_out_nand
+ - output block44_out_anotb
+ - output block45_out (4 bits)
+ - output block47_out (100 bits)
+ - output block48_out
+ - output block48_out_n
+
+TopModule is built from 48 submodules, block1 to block48, each used once. Each submodule is
+specified further below. They are connected as follows.
+
+ - clk drives the clock input of block1, block5, block11, block12, block14, block15, block24, block27, block28, block29, block30, block32, block33, block35, block36, block40.
+ - reset drives the reset input of block1, block5, block11, block12, block14, block24, block27, block30, block33, block36, block40, inverted for a submodule whose reset input is active low.
+ - Input bump_left of block1 is driven by the top-level input block1_bump_left.
+ - Input bump_right of block1 is driven by the top-level input block1_bump_right.
+ - Input ground of block1 is driven by the top-level input block1_ground.
+ - Input in of block2 is driven by the top-level input block2_in_hi as the upper bits and output walk_right of block1 as the lower bits.
+ - Input a of block3 is driven by bits [2:0] of output out of block2.
+ - Input b of block3 is driven by the top-level input block3_b_hi as the upper bits and output aaah of block1 as the lower bits.
+ - Input a of block4 is driven by the top-level input block4_a.
+ - Input b of block4 is driven by output out_or_logical of block3.
+ - Input c of block4 is driven by bit 0 of output out_or_bitwise of block3.
+ - Input d of block5 is driven by the top-level input block5_d_hi as the upper bits and output out_not of block3 as the lower bits.
+ - Input a of block6 is driven by output walk_left of block1.
+ - Input b of block6 is driven by output out of block4.
+ - Input c of block6 is driven by the top-level input block6_c.
+ - Input d of block6 is driven by bit 0 of output q of block5.
+ - Input in1 of block7 is driven by output q of block6.
+ - Input in2 of block7 is driven by bit 0 of output out_or_bitwise of block3.
+ - Input in3 of block7 is driven by bit 0 of output out_or_bitwise of block3.
+ - Input in of block8 is driven by the top-level input block8_in_hi as the upper bits and output out of block7 as the lower bits.
+ - Input a of block9 is driven by bit 0 of output out of block8.
+ - Input b of block9 is driven by the top-level input block9_b.
+ - Input c of block9 is driven by bit 0 of output out_or_bitwise of block3.
+ - Input d of block9 is driven by bit 0 of output out of block8.
+ - Input e of block9 is driven by output out_or_logical of block3.
+ - Input in of block10 is driven by the top-level input block10_in_hi as the upper bits and output out of block9 as the lower bits.
+ - Input in of block11 is driven by bits [7:0] of output out_both of block10.
+ - Input x of block13 is driven by bits [3:0] of output out_different of block10.
+ - Input predict_valid of block14 is driven by the top-level input block14_predict_valid.
+ - Input predict_taken of block14 is driven by the top-level input block14_predict_taken.
+ - Input train_mispredicted of block14 is driven by the top-level input block14_train_mispredicted.
+ - Input train_taken of block14 is driven by bit 0 of output out_any of block10.
+ - Input train_history of block14 is driven by the top-level input block14_train_history.
+ - Input j of block15 is driven by the top-level input block15_j.
+ - Input k of block15 is driven by output f of block13.
+ - Input x of block16 is driven by output Q of block15.
+ - Input y of block16 is driven by bit 0 of output predict_history of block14.
+ - Input in of block17 is driven by the top-level input block17_in_hi as the upper bits and output done of block11 as the lower bits.
+ - Input a of block18 is driven by the top-level input block18_a_hi as the upper bits and output out of block17 as the lower bits.
+ - Input b of block18 is driven by the top-level input block18_b.
+ - Input c of block18 is driven by the top-level input block18_c_hi as the upper bits and output z of block16 as the lower bits.
+ - Input d of block18 is driven by the top-level input block18_d_hi as the upper bits and output q of block12 as the lower bits.
+ - Input code of block19 is driven by output min of block18.
+ - Input x3 of block20 is driven by output valid of block19.
+ - Input x2 of block20 is driven by the top-level input block20_x2.
+ - Input x1 of block20 is driven by bit 0 of output out of block19.
+ - Input in of block21 is driven by the top-level input block21_in_hi as the upper bits and output f of block20 as the lower bits.
+ - Output out_and of block21 is not used.
+ - Output out_or of block21 is not used.
+ - Input in of block22 is driven by the top-level input block22_in.
+ - Input state of block22 is driven by the top-level input block22_state_hi as the upper bits and output out_xor of block21 as the lower bits.
+ - Input A of block23 is driven by output next_state of block22.
+ - Input B of block23 is driven by the top-level input block23_B_hi as the upper bits and output out of block22 as the lower bits.
+ - Input bump_left of block24 is driven by the top-level input block24_bump_left.
+ - Input bump_right of block24 is driven by output z of block23.
+ - Input ground of block24 is driven by output q of block6.
+ - Input dig of block24 is driven by output Q of block15.
+ - Input a of block25 is driven by output digging of block24.
+ - Input b of block25 is driven by the top-level input block25_b.
+ - Input c of block25 is driven by output walk_left of block24.
+ - Input d of block25 is driven by output walk_right of block24.
+ - Input in of block26 is driven by the top-level input block26_in_hi as the upper bits and output out of block25 as the lower bits.
+ - Input in of block27 is driven by bit 0 of output out of block26.
+ - Input load of block28 is driven by output out of block27.
+ - Input data of block28 is driven by the top-level input block28_data_hi as the upper bits and output aaah of block24 as the lower bits.
+ - Input a of block29 is driven by the top-level input block29_a.
+ - Input b of block29 is driven by bit 0 of output q of block28.
+ - Input bump_left of block30 is driven by the top-level input block30_bump_left.
+ - Input bump_right of block30 is driven by output out_always_ff of block29.
+ - Input mode of block31 is driven by the top-level input block31_mode.
+ - Input too_cold of block31 is driven by output out_assign of block29.
+ - Input too_hot of block31 is driven by output walk_right of block30.
+ - Input fan_on of block31 is driven by output out_always_comb of block29.
+ - Input load of block32 is driven by output heater of block31.
+ - Input data of block32 is driven by the top-level input block32_data_hi as the upper bits and output aircon of block31 as the lower bits.
+ - Input bump_left of block33 is driven by the top-level input block33_bump_left.
+ - Input bump_right of block33 is driven by output walk_left of block30.
+ - Input ground of block33 is driven by the top-level input block33_ground.
+ - Input dig of block33 is driven by output fan of block31.
+ - Input a of block34 is driven by bits [2:0] of output q of block32.
+ - Input x of block35 is driven by output walk_left of block33.
+ - Input d of block36 is driven by bits [7:0] of output q of block34.
+ - Input a of block37 is driven by output z of block35.
+ - Input b of block37 is driven by the top-level input block37_b.
+ - Input c of block37 is driven by the top-level input block37_c.
+ - Input d of block37 is driven by bit 0 of output q of block36.
+ - Input a of block38 is driven by the top-level input block38_a.
+ - Input b of block38 is driven by output aaah of block33.
+ - Input c of block38 is driven by output out of block37.
+ - Input d of block38 is driven by output walk_right of block33.
+ - Input p1a of block39 is driven by output digging of block33.
+ - Input p1b of block39 is driven by the top-level input block39_p1b.
+ - Input p1c of block39 is driven by output q of block38.
+ - Input p1d of block39 is driven by output walk_right of block33.
+ - Input p1e of block39 is driven by the top-level input block39_p1e.
+ - Input p1f of block39 is driven by output out_or_logical of block3.
+ - Input p2a of block39 is driven by the top-level input block39_p2a.
+ - Input p2b of block39 is driven by output out_or_logical of block3.
+ - Input p2c of block39 is driven by the top-level input block39_p2c.
+ - Input p2d of block39 is driven by the top-level input block39_p2d.
+ - Input d of block40 is driven by the top-level input block40_d_hi as the upper bits and output p2y of block39 as the lower bits.
+ - Input a of block41 is driven by bit 0 of output q of block40.
+ - Input b of block41 is driven by the top-level input block41_b.
+ - Input in of block42 is driven by the top-level input block42_in_hi as the upper bits and output p1y of block39 as the lower bits.
+ - Input in of block43 is driven by the top-level input block43_in_hi as the upper bits and output pos of block42 as the lower bits.
+ - Output pos of block43 drives the top-level output block43_pos.
+ - Input a of block44 is driven by the top-level input block44_a.
+ - Input b of block44 is driven by output out_assign of block41.
+ - Output out_nand of block44 drives the top-level output block44_out_nand.
+ - Output out_anotb of block44 drives the top-level output block44_out_anotb.
+ - Input in of block45 is driven by the top-level input block45_in_hi as the upper bits and output out_alwaysblock of block41 as the lower bits.
+ - Input sel of block45 is driven by the top-level input block45_sel.
+ - Output out of block45 drives the top-level output block45_out.
+ - Input in of block46 is driven by the top-level input block46_in_hi as the upper bits and output out_xnor of block44 as the lower bits.
+ - Input in of block47 is driven by the top-level input block47_in_hi as the upper bits and output out_nor of block44 as the lower bits.
+ - Output out of block47 drives the top-level output block47_out.
+ - Input a of block48 is driven by output out_and of block44.
+ - Input b of block48 is driven by output out_xor of block44.
+ - Input c of block48 is driven by bit 0 of output out of block46.
+ - Input d of block48 is driven by output out_or of block44.
+ - Output out of block48 drives the top-level output block48_out.
+ - Output out_n of block48 drives the top-level output block48_out_n.
+
+Submodule block1
+
+Submodule block1 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - output walk_left
+ - output walk_right
+ - output aaah
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say "aaah!". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+Submodule block2
+
+Submodule block2 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8  bits)
+ - output out (32 bits)
+
+One common place to see a replication operator is when sign-extending a
+smaller number to a larger one, while preserving its signed value. This
+is done by replicating the sign bit (the most significant bit) of the
+smaller number to the left. For example, sign-extending 4'b0101 (5) to 8
+bits results in 8'b00000101 (5), while sign-extending 4'b1101 (-3) to 8
+bits results in 8'b11111101 (-3). Implement a module that sign-extends an
+8-bit number to 32 bits. This requires a concatenation of 24 copies of
+the sign bit (i.e., replicate bit[7] 24 times) followed by the 8-bit
+number itself.
+
+Submodule block3
+
+Submodule block3 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a              (3 bits)
+ - input  b              (3 bits)
+ - output out_or_bitwise (3 bits)
+ - output out_or_logical
+ - output out_not        (6 bits)
+
+Implement a module with two 3-bit inputs that computes the bitwise-OR of
+the two vectors, the logical-OR of the two vectors, and the inverse (NOT)
+of both vectors. Place the inverse of b in the upper half of out_not
+(i.e., bits [5:3]), and the inverse of a in the lower half.
+
+Submodule block4
+
+Submodule block4 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+          a
+   bc   0   1
+   00 | 0 | 1 |
+   01 | 1 | 1 |
+   11 | 1 | 1 |
+   10 | 1 | 1 |
+
+Submodule block5
+
+Submodule block5 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+Implement a module that includes 8 D flip-flops with active high
+synchronous reset. The flip-flops must be reset to 0x34 rather than zero.
+All DFFs should be triggered by the negative edge of clk.
+
+Submodule block6
+
+Submodule block6 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  1
+  5ns   0  0  0  0  1
+  10ns  0  0  0  0  1
+  15ns  0  0  0  0  1
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  1
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  0
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  0
+  75ns  1  1  0  0  1
+  80ns  1  1  0  1  0
+  85ns  1  1  1  0  0
+  90ns  1  1  1  1  1
+
+Submodule block7
+
+Submodule block7 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in1
+ - input  in2
+ - input  in3
+ - output out
+
+The module should impement the following circuit: A two-input XNOR
+(connected to 'in1' and 'in2) has an output connected to the input of a
+two-input XOR. The second input of the XOR is 'in3.' The output of the
+XOR is 'out'.
+
+Submodule block8
+
+Submodule block8 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output out (8 bits)
+
+The module should reverse the bit ordering of the input port and write
+the result to the output port.
+
+Submodule block9
+
+Submodule block9 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - input  e
+ - output out (25 bits)
+
+Implement a module that given five 1-bit signals (a, b, c, d, and e),
+compute all 25 pairwise one-bit comparisons in the 25-bit output vector.
+The output should be 1 if the two bits being compared are equal. Example:
+out[24] = ~a ^ a; out[23] = ~a ^ b; out[22] = ~a ^ c; ...
+out[ 1] = ~e ^ d; out[ 0] = ~e ^ e.
+
+Submodule block10
+
+Submodule block10 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in            (100 bits)
+ - output out_both      (100 bits)
+ - output out_any       (100 bits)
+ - output out_different (100 bits)
+
+The module takes as input a 100-bit input vector in[99:0] and should
+produce the following three outputs:
+
+  (1) out_both: Each bit of this output vector should indicate whether
+  both the corresponding input bit and its neighbour to the left are '1'.
+  For example, out_both[98] should indicate if in[98] and in[99] are both
+  1. Since in[99] has no neighbour to the left, the answer is obvious so
+  simply set out_both[99] to be zero.
+
+  (2) out_any: Each bit of this output vector should indicate whether any
+  of the corresponding input bit and its neighbour to the right are '1'.
+  For example, out_any[2] should indicate if either in[2] or in[1] are 1.
+  Since in[0] has no neighbour to the right, the answer is obvious so
+  simply set out_any[0] to be zero.
+
+  (3) out_different: Each bit of this output vector should indicate
+  whether the corresponding input bit is different from its neighbour to
+  the left. For example, out_different[98] should indicate if in[98] is
+  different from in[99]. For this part, treat the vector as wrapping
+  around, so in[99]'s neighbour to the left is in[0].
+
+Submodule block11
+
+Submodule block11 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in (8 bits)
+ - output done
+
+The PS/2 mouse protocol sends messages that are three bytes long.
+However, within a continuous byte stream, it's not obvious where messages
+start and end. The only indication is that the first byte of each three
+byte message always has in[3]=1 (but in[3] of the other two bytes may be
+1 or 0 depending on data).
+
+The module should implement a finite state machine that will search for
+message boundaries when given an input byte stream. The algorithm we'll
+use is to discard bytes until we see one with in[3]=1. We then assume
+that this is byte 1 of a message, and signal the receipt of a message
+once all 3 bytes have been received (done). The FSM should signal done in
+the cycle immediately after the third byte of each message was
+successfully received. Reset should be active high synchronous. Assume
+all sequential logic is triggered on the positive edge of the clock.
+
+Submodule block12
+
+Submodule block12 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (4 bits)
+
+The module should implement a 4-bit binary counter that counts from 0
+through 15, inclusive, with a period of 16. Assume all sequential logic
+is triggered on the positive edge of the clock. The reset input is active
+high synchronous, and should reset the counter to 0.
+
+Submodule block13
+
+Submodule block13 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  x (4 bits)
+ - output f
+
+The module should implement the function f shown in the Karnaugh map
+below.
+
+             x[0]x[1]
+x[2]x[3]  00  01  11  10
+  00     | 1 | 0 | 0 | 1 |
+  01     | 0 | 0 | 0 | 0 |
+  11     | 1 | 1 | 1 | 0 |
+  10     | 1 | 1 | 0 | 1 |
+
+Submodule block14
+
+Submodule block14 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  predict_valid
+ - input  predict_taken
+ - input  train_mispredicted
+ - input  train_taken
+ - input  train_history   (32 bits)
+ - output predict_history (32 bits)
+
+The module should implement a 32-bit global history shift register,
+including support for rolling back state in response to a pipeline flush
+caused by a branch misprediction. When a branch prediction is made
+(predict_valid = 1), shift in predict_taken from the LSB side to update
+the branch history for the predicted branch. (predict_history[0] is the
+direction of the youngest branch.) When a branch misprediction occurs
+(train_mispredicted = 1), load the branch history register with the
+history after the completion of the mispredicted branch. This is the
+history before the mispredicted branch (train_history) concatenated with
+the actual result of the branch (train_taken). If both a prediction and
+misprediction occur at the same time, the misprediction takes precedence,
+because the pipeline flush will also flush out the branch that is
+currently making a prediction. predict_history is the value of the branch
+history register. areset is a positive edge triggered asynchronous reset
+that resets the history counter to zero. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+Submodule block15
+
+Submodule block15 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  j
+ - input  k
+ - output Q
+
+The module should implement a JK flip-flop with the following truth
+table. Note: Qold is the output of the flip-flop before the positive
+clock edge.
+
+  J | K | Q
+  0 | 0 | Qold
+  0 | 1 | 0
+  1 | 0 | 1
+  1 | 1 | ~Qold
+
+Submodule block16
+
+Submodule block16 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  x
+ - input  y
+ - output z
+
+The module should implement the boolean function z = (x^y) & x.
+
+Submodule block17
+
+Submodule block17 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (3 bits)
+ - output out (2 bits)
+
+The module should implement a "population count" circuit that counts the
+number of '1's in the input vector.
+
+Submodule block18
+
+Submodule block18 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a   (8 bits)
+ - input  b   (8 bits)
+ - input  c   (8 bits)
+ - input  d   (8 bits)
+ - output min (8 bits)
+
+The module should find the minimum of the four input values. Unsigned
+numbers can be compared with standard comparison operators (a < b).
+
+Submodule block19
+
+Submodule block19 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  code (8 bits)
+ - output out  (4 bits)
+ - output valid
+
+The module should recognize 8-bit keyboard scancodes for keys 0 through
+9. It should indicate whether one of the 10 cases were recognized
+(valid), and if so, which key was detected. If the 8-bit input is 8'h45,
+8'h16, 8'h1e, 8'h26, 8'h25, 8'h2e, 8'h36, 8'h3d, 8'h3e, or 8'h46, the
+4-bit output will be set to 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9 respectively,
+the 1-bit valid would be set to 1. If the input does not match any of the
+cases, both output signals would be set to 0.
+
+Submodule block20
+
+Submodule block20 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  x3
+ - input  x2
+ - input  x1
+ - output f
+
+The module should implement a combinational circuit for the following
+truth table:
+
+  x3 | x2 | x1 | f
+  0  | 0  | 0  | 0
+  0  | 0  | 1  | 0
+  0  | 1  | 0  | 1
+  0  | 1  | 1  | 1
+  1  | 0  | 0  | 0
+  1  | 0  | 1  | 1
+  1  | 1  | 0  | 0
+  1  | 1  | 1  | 1
+
+Submodule block21
+
+Submodule block21 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in (100 bits)
+ - output out_and
+ - output out_or
+ - output out_xor
+
+The module should implement a combinational circuit with 100 inputs,
+in[99:0]. There are 3 outputs:
+
+  (1) out_and : output of a 100-input AND gate
+  (2) out_or  : output of a 100-input OR  gate
+  (3) out_xor : output of a 100-input XOR gate
+
+Submodule block22
+
+Submodule block22 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in
+ - input  state (2 bits)
+ - output next_state (2 bits)
+ - output out
+
+The module should implement the following is the state transition table
+for a Moore state machine with one input, one output, and four states.
+Use the following state encoding: A=2'b00, B=2'b01, C=2'b10,
+D=2'b11.Implement only the state transition logic and output logic (the
+combinational logic portion) for this state machine. Given the current
+state (state), compute the next_state and output (out) based on the state
+transition table.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block23
+
+Submodule block23 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  A (2 bits)
+ - input  B (2 bits)
+ - output z
+
+The module should implement a circuit that has two 2-bit inputs A[1:0]
+and B[1:0], and produces an output z. The value of z should be 1 if A =
+B, otherwise z should be 0.
+
+Submodule block24
+
+Submodule block24 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - input  dig
+ - output walk_left
+ - output walk_right
+ - output aaah
+ - output digging
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say ""aaah!"". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+In addition to walking and falling, Lemmings can sometimes be told to do
+useful things, like dig (it starts digging when dig=1). A Lemming can dig
+if it is currently walking on ground (ground=1 and not falling), and will
+continue digging until it reaches the other side (ground=0). At that
+point, since there is no ground, it will fall (aaah!), then continue
+walking in its original direction once it hits ground again. As with
+falling, being bumped while digging has no effect, and being told to dig
+when falling or when there is no ground is ignored. (In other words, a
+walking Lemming can fall, dig, or switch directions. If more than one of
+these conditions are satisfied, fall has higher precedence than dig,
+which has higher precedence than switching directions.)
+
+Although Lemmings can walk, fall, and dig, Lemmings aren't invulnerable.
+If a Lemming falls for too long then hits the ground, it can splatter. In
+particular, if a Lemming falls for more than 20 clock cycles then hits
+the ground, it will splatter and cease walking, falling, or digging (all
+4 outputs become 0), forever (Or until the FSM gets reset). There is no
+upper limit on how far a Lemming can fall before hitting the ground.
+Lemmings only splatter when hitting the ground; they do not splatter in
+mid-air.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left.
+
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+Submodule block25
+
+Submodule block25 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the Karnaugh map below.
+
+             ab
+  cd   00  01  11  10
+  00 | 0 | 1 | 0 | 1 |
+  01 | 1 | 0 | 1 | 0 |
+  11 | 0 | 1 | 0 | 1 |
+  10 | 1 | 0 | 1 | 0 |
+
+Submodule block26
+
+Submodule block26 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (255 bits)
+ - output out (  8 bits)
+
+A "population count" circuit counts the number of '1's in an input
+vector. The module should implement a population count circuit for a
+255-bit input vector.
+
+Submodule block27
+
+Submodule block27 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Include a synchronous active high reset that resets the FSM to state A.
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+Submodule block28
+
+Submodule block28 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk,
+ - input  load,
+ - input  data (512 bits)
+ - output q    (512 bits)
+
+The module should implement Rule 90, a one-dimensional cellular automaton
+with interesting properties. The rules are simple. There is a
+one-dimensional array of cells (on or off). At each time step, the next
+state of each cell is the XOR of the cell's two current neighbours:
+
+  Left | Center | Right | Center's next state
+  1    | 1      | 1     | 0
+  1    | 1      | 0     | 1
+  1    | 0      | 1     | 0
+  1    | 0      | 0     | 1
+  0    | 1      | 1     | 1
+  0    | 1      | 0     | 0
+  0    | 0      | 1     | 1
+  0    | 0      | 0     | 0
+
+In this circuit, create a 512-cell system (q[511:0]), and advance by one
+time step each clock cycle. The load input indicates the state of the
+system should be loaded with data[511:0]. Assume the boundaries (q[-1]
+and q[512]) are both zero (off). Assume all sequential logic is triggered
+on the positive edge of the clock.
+
+Submodule block29
+
+Submodule block29 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_always_comb
+ - output out_always_ff
+
+The module should implement an XOR gate three ways, using an assign
+statement (output out_assign), a combinational always block (output
+out_always_comb), and a clocked always block (output out_always_ff). Note
+that the clocked always block produces a different circuit from the other
+two: There is a flip- flop so the output is delayed. Assume all
+sequential logic is triggered on the positive edge of the clock.
+
+Submodule block30
+
+Submodule block30 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - output walk_left
+ - output walk_right
+
+The module should implement a simple game called Lemmings which involves
+critters with fairly simple brains. So simple that we are going to model
+it using a finite state machine. In the Lemmings' 2D world, Lemmings can
+be in one of two states: walking left (walk_left is 1) or walking right
+(walk_right is 1). It will switch directions if it hits an obstacle. In
+particular, if a Lemming is bumped on the left (by receiving a 1 on
+bump_left), it will walk right. If it's bumped on the right (by receiving
+a 1 on bump_right), it will walk left. If it's bumped on both sides at
+the same time, it will still switch directions.
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output (internal to the module) that models this
+behaviour. areset is positive edge triggered asynchronous resetting the
+Lemming machine to walk left. Assume all sequential logic is triggered on
+the positive edge of the clock.
+
+Submodule block31
+
+Submodule block31 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  mode
+ - input  too_cold
+ - input  too_hot
+ - input  fan_on
+ - output heater
+ - output aircon
+ - output fan
+
+The module should implement a heating/cooling thermostat controller which
+controls both a heater (during winter) and an air conditioner (during
+summer). The module should on and off the heater, air conditioning, and
+blower fan as appropriate. The thermostat can be in one of two modes:
+heating (mode = 1) and cooling (mode = 0). In heating mode, turn the
+heater on when it is too cold (too_cold = 1) but do not use the air
+conditioner. In cooling mode, turn the air conditioner on when it is too
+hot (too_hot = 1), but do not turn on the heater. When the heater or air
+conditioner are on, also turn on the fan to circulate the air. In
+addition, the user can also request the fan to turn on (fan_on = 1), even
+if the heater and air conditioner are off.
+
+Submodule block32
+
+Submodule block32 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  data (512 bits)
+ - output q    (512 bits)
+
+The module should implement Rule 110, a one-dimensional cellular
+automaton with interesting properties (such as being Turing-complete).
+There is a one-dimensional array of cells (on or off). At each time step,
+the state of each cell changes. In Rule 110, the next state of each cell
+depends only on itself and its two neighbours, according to the following
+table:
+
+  Left[i+1] | Center[i] | Right[i-1] | Center's next state 
+  1         | 1         | 1          | 0
+  1         | 1         | 0          | 1
+  1         | 0         | 1          | 1
+  1         | 0         | 0          | 0
+  0         | 1         | 1          | 1
+  0         | 1         | 0          | 1
+  0         | 0         | 1          | 1
+  0         | 0         | 0          | 0
+
+In this circuit, create a 512-cell system (q[511:0]), and advance by one
+time step each clock cycle. The synchronous active high load input
+indicates the state of the system should be loaded with data[511:0].
+Assume the boundaries (q[-1] and q[512], if they existed) are both zero
+(off). Assume all sequential logic is triggered on the positive edge of the clock.
+
+Submodule block33
+
+Submodule block33 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - input  dig
+ - output walk_left
+ - output walk_right
+ - output aaah
+ - output digging
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say "aaah!". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+In addition to walking and falling, Lemmings can sometimes be told to do
+useful things, like dig (it starts digging when dig=1). A Lemming can dig
+if it is currently walking on ground (ground=1 and not falling), and will
+continue digging until it reaches the other side (ground=0). At that
+point, since there is no ground, it will fall (aaah!), then continue
+walking in its original direction once it hits ground again. As with
+falling, being bumped while digging has no effect, and being told to dig
+when falling or when there is no ground is ignored. (In other words, a
+walking Lemming can fall, dig, or switch directions. If more than one of
+these conditions are satisfied, fall has higher precedence than dig,
+which has higher precedence than switching directions.)
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+Submodule block34
+
+Submodule block34 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a ( 3 bits)
+ - output q (16 bits)
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a     q
+  0ns   x     x
+  5ns   x     x
+  10ns  x     x
+  15ns  0  1232
+  20ns  1  aee0
+  25ns  2  27d4
+  30ns  3  5a0e
+  35ns  4  2066
+  40ns  5  64ce
+  45ns  6  c526
+  50ns  7  2f19
+  55ns  0  1232
+  60ns  1  aee0
+  65ns  2  27d4
+  70ns  4  2066
+  75ns  1  aee0
+  80ns  1  aee0
+  85ns  3  5a0e
+  90ns  5  64ce
+
+Submodule block35
+
+Submodule block35 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  x
+ - output z
+
+The module should implement a finite state machine with the following
+behavior. Input x goes to three different two-input gates: an XOR, an
+AND, and a OR gate. Each of the three gates is connected to the input of
+a D flip-flop and then the flip-flop outputs all go to a three-input
+NOR gate, whose output is Z. The second input of the XOR is its corresponding
+flip-flop's output, the second input of the AND is its corresponding
+flip-flop's complemented output, and finally the second input of the OR
+is its corresponding flip-flop's complementary output.
+
+Assume that the D flip-flops are initially reset to zero before the
+machine begins. Assume all sequential logic is triggered on the positive
+edge of the clock.
+
+Submodule block36
+
+Submodule block36 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+The module should include 8 D flip-flops with active high synchronous
+reset setting the output to zero. All DFFs should be triggered by the
+positive edge of clk.
+
+Submodule block37
+
+Submodule block37 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+
+The module should implement the circuit described by the Karnaugh map
+below.
+
+              ab
+   cd   00  01  11  10
+   00 | 1 | 1 | 0 | 1 |
+   01 | 1 | 0 | 0 | 1 |
+   11 | 0 | 1 | 1 | 1 |
+   10 | 1 | 1 | 0 | 0 |
+
+Submodule block38
+
+Submodule block38 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output q
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a  b  c  d  q
+  0ns   0  0  0  0  0
+  5ns   0  0  0  0  0
+  10ns  0  0  0  0  0
+  15ns  0  0  0  0  0
+  20ns  0  0  0  1  0
+  25ns  0  0  1  0  0
+  30ns  0  0  1  1  0
+  35ns  0  1  0  0  0
+  40ns  0  1  0  1  1
+  45ns  0  1  1  0  1
+  50ns  0  1  1  1  1
+  55ns  1  0  0  0  0
+  60ns  1  0  0  1  1
+  65ns  1  0  1  0  1
+  70ns  1  0  1  1  1
+  75ns  1  1  0  0  0
+  80ns  1  1  0  1  1
+  85ns  1  1  1  0  1
+  90ns  1  1  1  1  1
+
+Submodule block39
+
+Submodule block39 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  p1a
+ - input  p1b
+ - input  p1c
+ - input  p1d
+ - input  p1e
+ - input  p1f
+ - input  p2a
+ - input  p2b
+ - input  p2c
+ - input  p2d
+ - output p1y
+ - output p2y
+
+The 7458 is a chip with four AND gates and two OR gates. Implement a
+module with the same functionality as the 7458 chip. It has 10 inputs and
+2 outputs. You may choose to use an `assign` statement to drive each of
+the output wires, or you may choose to declare (four) wires for use as
+intermediate signals, where each internal wire is driven by the output of
+one of the AND gates.
+
+In this circuit, p1y should be the OR of two 3-input AND gates: one that
+ANDs p1a, p1b, and p1c, and the second that ANDs p1d, p1e, and p1f. The
+output p2y is the OR of two 2-input AND gates: one that ANDs p2a and p2b,
+and the second that ANDs p2c and p2d.
+
+Submodule block40
+
+Submodule block40 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  d      (8 bits)
+ - output q      (8 bits)
+
+The module should include 8 D flip-flops with active high asynchronous
+reset. The output should be reset to 0. All DFFs should be triggered by
+the positive edge of clk.
+
+Submodule block41
+
+Submodule block41 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_assign
+ - output out_alwaysblock
+
+The module should implement an AND gate using both an assign statement
+and a combinational always block.
+
+Submodule block42
+
+Submodule block42 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output pos (3 bits)
+
+The module should implement a priority encoder for an 8-bit input. Given
+an 8-bit vector, the output should report the first (least significant)
+bit in the vector that is 1. Report zero if the input vector has no bits
+that are high. For example, the input 8'b10010000 should output 3'd4,
+because bit[4] is first bit that is high.
+
+Submodule block43
+
+Submodule block43 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (4 bits)
+ - output pos (2 bits)
+
+The module should implement a priority encoder. A priority encoder is a
+combinational circuit that, when given an input bit vector, outputs the
+position of the first 1 bit in the vector. For example, a 8-bit priority
+encoder given the input 8'b10010000 would output 3'd4, because bit[4] is
+first bit that is high. Build a 4-bit priority encoder. For this problem,
+if none of the input bits are high (i.e., input is zero), output zero.
+Note that a 4-bit number has 16 possible combinations.
+
+Submodule block44
+
+Submodule block44 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - output out_and
+ - output out_or
+ - output out_xor
+ - output out_nand
+ - output out_nor
+ - output out_xnor
+ - output out_anotb
+
+The module should implement a combinational circuit with two inputs, a
+and b. There are 7 outputs, each with a logic gate driving it:
+
+  (1) out_and: a and b
+  (2) out_or: a or b
+  (3) out_xor: a xor b
+  (4) out_nand: a nand b
+  (5) out_nor: a nor b
+  (6) out_xnor: a xnor b
+  (7) out_anotb: a and-not b
+
+Submodule block45
+
+Submodule block45 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (1024 bits)
+ - input  sel (   8 bits)
+ - output out (   4 bits)
+
+The module should implement a 4-bit wide, 256-to-1 multiplexer. The 256
+4-bit inputs are all packed into a single 1024-bit input vector. sel=0
+should select bits in[3:0], sel=1 selects bits in[7:4], sel=2 selects
+bits in[11:8], etc.
+
+Submodule block46
+
+Submodule block46 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (32 bits)
+ - output out (32 bits)
+
+The module should reverse the byte order of a 32-bit vector.
+
+Submodule block47
+
+Submodule block47 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (100 bits)
+ - output out (100 bits)
+
+The module should reverse the bit ordering of the input and write to the
+output.
+
+Submodule block48
+
+Submodule block48 has the following interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a
+ - input  b
+ - input  c
+ - input  d
+ - output out
+ - output out_n
+
+The module should implement the following circuit. Create two
+intermediate wires (named anything you want) to connect the AND and OR
+gates together. Note that the wire that feeds the NOT gate is really wire
+`out`, so you do not necessarily need to declare a third wire here.
+Notice how wires are driven by exactly one source (output of a gate), but
+can feed multiple inputs.
+
+The circuit is composed of two layers. The first layer, counting from the
+input, is two AND gates: one whose input is connected to a and b, and the
+second is connected to c and d. The second layer there is an OR gate to
+OR the two AND outputs, connected the output 'out'. Additionally, there
+is an inverted output 'out_n'.

@@ -1,0 +1,5 @@
+code_4     cases_big          10/20 (50%)  reweighted to version 3's mix 50%  design side 10/10  tb side 0/10  CAS 1/2 CON 4/8 IDX 1/2 SIG 4/8
+log_4      cases_big          9/20 (45%)  reweighted to version 3's mix 34%  design side 3/10  tb side 6/10  CAS 1/2 CON 1/8 IDX 2/2 SIG 5/8
+log_5      cases_big          10/20 (50%)  reweighted to version 3's mix 50%  design side 0/10  tb side 10/10  CAS 1/2 CON 4/8 IDX 1/2 SIG 4/8
+spec_4     cases_big          10/20 (50%)  reweighted to version 3's mix 50%  design side 0/10  tb side 10/10  CAS 1/2 CON 4/8 IDX 1/2 SIG 4/8
+spec_6     cases_big          10/20 (50%)  reweighted to version 3's mix 50%  design side 0/10  tb side 10/10  CAS 1/2 CON 4/8 IDX 1/2 SIG 4/8
