@@ -1172,3 +1172,8 @@ End your answer with one line that says only DESIGN or TESTBENCH.
 - Sara decided, 4 Oct (UTC). Cowork and Codex are paused, and Claude Code stops watching their review files.
 - The watcher is stopped. No new review came in after the last weighing. Reviews read up to Review 41 of Cowork and Review C1 of Codex.
 - Nothing is running. No build, no simulation, no model call and no search. Waiting for Sara's choice on the control without the design and on the first real design (entry "Review 41 weighed").
+
+## 2026-10-04 15.53 UTC, Sara: push everything except the key and what the ignore list holds
+- Sara decided, 4 Oct (UTC). GitHub is where she keeps the whole project in case her laptop breaks. From now on every push holds everything, except the API key and what .gitignore lists. Nothing already pushed is to be removed.
+- Done. cowork_handoff/ and codex_handoff/ are no longer kept out of git and are pushed with this entry (16 files, with both reviewers' review files). Both folders were scanned for API keys first and none was found.
+- Still not on GitHub, by .gitignore. The file .env with the key, .venv, vendor/ (VerilogEval and MAGE, pinned by commit in ENVIRONMENT.md) and work/ (simulation scratch).
