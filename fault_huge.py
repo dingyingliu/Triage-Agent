@@ -31,10 +31,11 @@ def state(new=None):
     return json.load(open(p)) if os.path.exists(p) else {}
 
 
-def run(paths):
+def run(paths, may_not_compile=False):
+    """may_not_compile: a candidate fault whose design does not compile is just a failed candidate."""
     C.simulate(paths)
     out = [C.result(p) for p in paths]
-    bad = [p for p, r in zip(paths, out) if r[0] != "ran"]
+    bad = [p for p, r in zip(paths, out) if r[0] != "ran" and not (may_not_compile and r[0] == "compile_error")]
     if bad:  # Cowork R35.1: a simulation that does not finish stops the work
         raise SystemExit(f"simulation did not finish: {bad[:3]}. Stopped.")
     return out
@@ -223,6 +224,27 @@ def cmd_list():
               f"{blocks[v['block']].split(chr(10))[v['line']].strip()[:60]!r} -> {(v['new'] or '(line deleted)').strip()[:60]!r}")
 
 
+def cmd_items(ids):
+    """What a tagger sees for each named candidate, in the layout of tag_items.py."""
+    x, d, ms = load()
+    st, blocks = state(), json.load(open(f"{W}/blocks.json"))
+    spec = open(f"{SRC}/designs/D01/spec.txt", encoding="utf-8").read()
+    out = []
+    for n, cid in enumerate(ids, 1):
+        c = st["screened"][cid]
+        name = d["blocks"][c["block"]]["name"]
+        sec = re.search(rf"^Submodule {name}\n(.*?)(?=^Submodule block\d+\n|\Z)", spec, re.S | re.M).group(1).strip()
+        clean, code = blocks[c["block"]].split("\n"), faulty_block(blocks, c).split("\n")
+        ln = c["line"]
+        shown = "\n".join((">> " if i == ln and c["new"] is not None else "   ") + code[i] for i in range(max(0, ln - 8), min(len(code), ln + 9)))
+        out.append(f"### Fault F{n:02d}\n\nSpec section of the module that holds the fault:\n```\n{sec}\n```\n\n"
+                   f"Code around the changed line (faulty version, changed line marked >>):\n```\n{shown}\n```\n\n"
+                   f"Original line: `{clean[ln].strip()}`\n\nChanged line: `{(c['new'] or '').strip() or '(line deleted)'}`\n")
+    open(f"{W}/tag_items.md", "w", encoding="utf-8", newline="\n").write("\n".join(out))
+    json.dump({f"F{n:02d}": cid for n, cid in enumerate(ids, 1)}, open(f"{W}/tag_ids.json", "w"), indent=1)
+    print("written", f"{W}/tag_items.md", len(ids), "faults")
+
+
 def cmd_screen(n):
     x, d, ms = load()
     st, blocks = state(), json.load(open(f"{W}/blocks.json"))
@@ -238,7 +260,10 @@ def cmd_screen(n):
         for c in batch:
             ftop = top_of(d, blocks[:c["block"]] + [faulty_block(blocks, c)] + blocks[c["block"] + 1:])
             E.put(f"{W}/screen/{c['id']}", {"TopModule.sv": ftop, "tb.sv": tb, "ref.sv": stub, "expected.mem": mem})
-        for c, (_, log, mm) in zip(batch, run([f"{W}/screen/{c['id']}" for c in batch])):
+        for c, (status, log, mm) in zip(batch, run([f"{W}/screen/{c['id']}" for c in batch], may_not_compile=True)):
+            if status == "compile_error":
+                st["screened"][c["id"]] = dict(c, mismatches=0, wrong_outputs=0, first=None, distance=None, unknown_in_log=False, does_not_compile=True)
+                continue
             hits = [(nm, int(cnt), int(t)) for nm, cnt, t in C.HIT.findall(log)]
             bad = {d["src"][nm][0] for nm, _, _ in hits}
             shown = [l for l in log.split("\n") if l.startswith("Mismatch at time")]
@@ -298,11 +323,14 @@ def cmd_twins(ids):
 
 
 def registers(text):
-    """Names assigned at the start of a statement in a block's text. The simulation then says which start unknown."""
+    """State registers of a block: names with a non-blocking assignment (<=) at the start of a statement, without loop
+    counters. Names assigned with = are left out. Forcing a loop counter hangs the simulation, and a combinational
+    variable would keep a stale random value until its inputs change. The simulation then says which start unknown."""
     names = set()
-    for m in re.finditer(r"(?:^|;|\)|\bbegin\b|\belse\b|:)\s*(\{[^}]*\}|[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?(?:<=|=(?!=))", text, re.M):
+    for m in re.finditer(r"(?:^|;|\)|\bbegin\b|\belse\b|:)\s*(\{[^}]*\}|[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?<=", text, re.M):
         names |= set(re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", "", m.group(1))))
-    return sorted(names - {"begin", "else", "if", "end", "assign", "always", "wire", "reg", "logic", "integer", "input", "output", "default"})
+    loops = set(re.findall(r"\bfor\s*\(\s*(?:int\s+|integer\s+|genvar\s+)?([A-Za-z_]\w*)\s*=", text))
+    return sorted(names - loops - {"begin", "else", "if", "end", "assign", "always", "wire", "reg", "logic", "integer", "input", "output", "default"})
 
 
 def with_block(tb, lines):
@@ -414,3 +442,5 @@ if __name__ == "__main__":
         cmd_emit(args[0])
     elif cmd == "list":
         cmd_list()
+    elif cmd == "items":
+        cmd_items(args)
