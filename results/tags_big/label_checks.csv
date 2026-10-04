@@ -1,0 +1,21 @@
+checker,design,label_holds
+G2a,D25,yes
+G2a,D28,yes
+G2a,D30,yes
+G2a,D32,yes
+G2a,D46,yes
+G2b,D25,yes
+G2b,D28,yes
+G2b,D30,yes
+G2b,D32,yes
+G2b,D46,yes
+G1b,D07,"yes, with a caveat on unknown (x) inputs in the logged mismatches"
+G1b,D08,yes
+G1b,D11,yes
+G1b,D18,yes
+G1b,D21,yes
+G1a,D07,doubtful
+G1a,D08,yes
+G1a,D11,yes
+G1a,D18,yes
+G1a,D21,yes

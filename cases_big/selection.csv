@@ -5,7 +5,7 @@ D03,32,1088,CON,Prob097_mux9to1v,block23,2,False,5,no,literal
 D04,36,1201,CON,Prob087_gates,block35,1,True,0,no,faulty block has a wrong output of its own
 D05,40,1248,CON,Prob114_bugs_case,block13,2,False,4,no,literal
 D06,44,1393,CON,Prob126_circuit6,block20,3,False,9,no,literal
-D07,48,1553,CON,Prob152_lemmings3,block33,1,False,3,yes,
+D07,48,1553,CON,Prob152_lemmings3,block33,1,False,3,no,label doubtful (one of two checkers): the logged mismatches rest on unknown (x) inputs
 D08,24,874,SIG,Prob127_lemmings1,block20,3,False,1,yes,
 D09,28,951,SIG,Prob072_thermostat,block1,2,False,3,no,literal
 D10,32,998,CON,Prob114_bugs_case,block28,2,True,0,no,literal
@@ -44,7 +44,7 @@ D43,24,788,CON,Prob126_circuit6,block2,12,False,5,no,literal
 D44,28,999,CON,Prob152_lemmings3,block24,4,False,1,no,same fault as a version 4 case
 D45,32,997,SIG,Prob074_ece241_2014_q4,block32,1,True,0,no,faulty block has a wrong output of its own
 D46,36,1176,SIG,Prob055_conditional,block16,1,False,5,yes,
-D47,40,1332,SIG,Prob074_ece241_2014_q4,block9,3,False,6,no,set is full
+D47,40,1332,SIG,Prob074_ece241_2014_q4,block9,3,False,6,yes,
 D48,44,1428,SIG,Prob074_ece241_2014_q4,block1,6,False,9,no,literal
 D49,48,1571,SIG,Prob142_lemmings2,block22,1,False,3,no,literal
 D50,24,901,SIG,Prob057_kmap2,block8,3,False,4,no,set is full
