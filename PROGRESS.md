@@ -1070,3 +1070,9 @@ End your answer with one line that says only DESIGN or TESTBENCH.
   5. The fix check carries over as it is, since it needs one simulation whatever the size.
 - Needs Sara's go. Putting a copy of a design's source into the project, which is a download. Installing a RISC-V compiler or Verilator, if wanted.
 - Nothing is started. The choice of design and method waits for the reviewers and for Sara.
+
+## 2026-10-04 13.55 UTC, Codex has started its first review, one correction taken at once
+- Codex's file codex_handoff/codex_review.md appeared at 13.53 UTC. Review C1 is still being written (points C1.1 to C1.3 so far, and it says a closing marker will show when it is complete). It will be weighed as a whole when it is complete.
+- C1.3 is right and is taken up now. The judge is shown four files, spec.txt, sim.log, TopModule.sv and tb.sv (run_even.py, function build). It is not shown expected.mem. Claude Code's briefing codex_handoff/HANDOFF.md wrongly listed expected.mem among the files shown, and is corrected. Checked on four cases. The log prints five mismatch lines and a count per output, and expected.mem holds 6,008 samples. So of the expected values a judge sees only those five lines. The pre-registration and the prompt text ("a separate reference model, which is not shown") already described this correctly, and no score changes.
+- What C1.3 adds, in Codex's words in short. On the testbench side the judge decides without the full expected values and without the reference. Codex suggests that the real-design test fixes beforehand what evidence the agent may open (all observed and expected values, the checker, the reference model, the spec), the same for every condition. This goes to Sara with the rest of the review.
+- The watcher on both review files is started again.
