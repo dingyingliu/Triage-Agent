@@ -302,3 +302,26 @@ What is recorded and read (R33.3, R37.2). For each call the input tokens, the co
 finish reason, the cost, and the answer. Each answer is read for whether it names the faulty block (design side) or
 clears the right path (testbench side), and for whether it compared copies of a module. No reading of Easy, Gap or
 Unclear is made from one pair.
+
+Added 4 October 2026, 09.44 UTC, before any model call on a huge design. Sara's decision of 4 October 2026 (UTC) for
+way (b) of Cowork R37.2. This replaces the addition of 08.55 UTC for the run. The pair of cases_huge_440 is not sent.
+
+One huge pair with differently written copies, a boundary probe, not a test with a claim. The pair in
+cases_huge_b/. 265 blocks, 9,703 lines. Every copy of a module is a different implementation, written by one of
+eight models that are not judges of this probe (DeepSeek V4 Pro, Gemini 3.1 Pro, GLM 5.3, Grok 4.7, MiMo V2.6 Pro,
+MiniMax M3, Nemotron 3 Ultra, Qwen 3.8 27B), each accepted only if it passes VerilogEval's own testbench and the
+builder's test alone, and left out if it is too close to another copy. No top-level output is unknown after 1,000 ps.
+The hidden reference is the design's own code, with Cowork's filter that every output sample the fault changes is
+one where the canonical value is known and equal to the clean design's (R36.1). The fault was chosen by a rule
+written in PROGRESS.md before any model call. Among the candidates that both taggers call behavioural and that pass
+the twin check and the unknown-value check, the one farthest from the first block with a wrong output, ties broken
+by the seeded screening order. It is in block115, 8 blocks from the first block with a wrong output, with 93
+mismatching samples on 10 of 31 outputs.
+
+Run. Both cases to GPT-6.1 Sol and Claude Sonnet 5.5, one call per case, four calls. Prompt even_v1, reasoning high,
+pinned providers and scoring rule as in the even-handed run. Answer limit 128,000 tokens.
+
+What is recorded and read (R33.3, R37.2). For each call the input tokens, the completion and thinking tokens, the
+finish reason, the cost, and the answer. Each answer is read for whether it names the faulty block (design side) or
+clears the path from the wrong outputs (testbench side), and for whether it compared copies of a module. No reading
+of Easy, Gap or Unclear is made from one pair.

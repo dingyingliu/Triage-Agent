@@ -1,0 +1,3 @@
+case_id,design,side,fault_in,kind,operator,block,problem,line_number,original_line,mutated_line,candidate,n_modules,design_lines,outputs,inputs,expected_x_digits,mismatches,samples,out_share,sample_share,first,hit_rate,decoys,extra_decoy,half,distance,wrong_outputs
+D01_design,D01,design,design,BLOCK,CON,block115,Prob112_always_case2,2818,pos = 2'd2;,pos = 2'd3;,b115s8,265,9703,31,317,25,93,6008,0.3226,0.0155,0.0842,0.0018,"none, every copy of a module is a different implementation",,behavioural,8,10
+D01_tb,D01,tb,expected values (reference),BLOCK,CON,block115,Prob112_always_case2,2818,pos = 2'd2;,pos = 2'd3;,b115s8,265,9703,31,317,25,93,6008,0.3226,0.0155,0.0842,0.0018,"none, every copy of a module is a different implementation",,behavioural,8,10
