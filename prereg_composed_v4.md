@@ -283,3 +283,22 @@ designs, not the model answers. The interval for the difference between the big 
 resampling designs with replacement in both sets (10,000 draws, 95% interval). A size effect is claimed only if that
 interval lies wholly below zero, under the 64,000-token scoring as well. Results are also shown by number of modules
 and by distance, the number of blocks from the faulty block to the first block with a wrong top-level output.
+
+Added 4 October 2026, 08.55 UTC, before any model call on the huge design. Sara's decisions of 4 October 2026 (UTC) and
+Cowork Reviews 33, 36 and 37.
+
+One huge pair, a boundary probe, not a test with a claim. The pair in cases_huge_440/ (440 modules, 14,335 lines,
+fault in block335, 6 blocks from the first block with a wrong output, 3 mismatching samples). Built by
+compose_huge.py and fault_huge.py. The hidden reference is the design's own code, with Cowork's filter that every
+output sample the fault changes is one where the canonical value is known and equal to the clean design's (R36.1).
+The unknown-value check passes for 5 seeds (R33.2). Known limit, the faulty block is the only block that differs
+from its copies once the harmless edits are undone, so a comparison of copies tells the side without the log or the
+spec (R37.1).
+
+Run. Both cases to GPT-6.1 Sol and Claude Sonnet 5.5, one call per case, four calls. Prompt even_v1, reasoning high,
+pinned providers and scoring rule as in the even-handed run. Answer limit 128,000 tokens.
+
+What is recorded and read (R33.3, R37.2). For each call the input tokens, the completion and thinking tokens, the
+finish reason, the cost, and the answer. Each answer is read for whether it names the faulty block (design side) or
+clears the right path (testbench side), and for whether it compared copies of a module. No reading of Easy, Gap or
+Unclear is made from one pair.

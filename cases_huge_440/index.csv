@@ -1,0 +1,3 @@
+case_id,design,side,fault_in,kind,operator,block,problem,line_number,original_line,mutated_line,candidate,n_modules,design_lines,outputs,inputs,expected_x_digits,mismatches,samples,out_share,sample_share,first,hit_rate,decoys,extra_decoy,half,distance,wrong_outputs
+D01_design,D01,design,design,BLOCK,CON,block335,Prob120_fsm3s,7488,3'b110: nxt = 2'd2;,3'b110: nxt = 2'd3;,b335s24,440,14335,13,536,2694,3,6008,0.0769,0.0005,0.6268,0.0005,641 harmless edits in 280 of 440 blocks,,,6,1
+D01_tb,D01,tb,expected values (reference),BLOCK,CON,block335,Prob120_fsm3s,7488,3'b110: nxt = 2'd2;,3'b110: nxt = 2'd3;,b335s24,440,14335,13,536,2694,3,6008,0.0769,0.0005,0.6268,0.0005,641 harmless edits in 280 of 440 blocks,,,6,1
