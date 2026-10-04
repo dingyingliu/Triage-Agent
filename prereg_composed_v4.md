@@ -325,3 +325,15 @@ What is recorded and read (R33.3, R37.2). For each call the input tokens, the co
 finish reason, the cost, and the answer. Each answer is read for whether it names the faulty block (design side) or
 clears the path from the wrong outputs (testbench side), and for whether it compared copies of a module. No reading
 of Easy, Gap or Unclear is made from one pair.
+
+Added 4 October 2026, 12.5x UTC, before the calls. Sara's decision of 4 October 2026 (UTC).
+Repeats on the huge pair. The testbench-side case of cases_huge_b is sent three more times to GPT-6.1 Sol and to
+Claude Sonnet 5.5, with the same prompt and settings as the first call (run_even.py --side tb, runs huge_b_rep1 to
+huge_b_rep3). Reported, per model, how many of the four answers in all are right, and for each wrong answer which
+block it blames.
+The ten pairs of cases_big, changed from the addition of 4 October 01.31 UTC. Six models in place of 13, GPT-6.1 Sol,
+Claude Sonnet 5.5, GPT-6 Luna, DeepSeek V4 Pro, GLM 5.3 Flash and Nemotron 3 Ultra. Everything else as written there
+(prompt even_v1, reasoning levels, pinned providers, answer limit 128,000 tokens, outcomes right, wrong or
+unfinished, the second scoring at 64,000 completion tokens, the baseline of version 4 main pairs with a behavioural
+fault whose block has no wrong output of its own, the interval from resampling designs). The claim is then pooled
+over these six models only.

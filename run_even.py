@@ -110,6 +110,7 @@ def main():
     ap.add_argument("--cases", default=CASES, help="cases folder, e.g. cases_big")
     ap.add_argument("--budget", type=float, default=5.0)
     ap.add_argument("--resume", default="")
+    ap.add_argument("--side", default=None, choices=["design", "tb"], help="only this side of each pair (repeats of one case)")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     CASES = a.cases
@@ -123,7 +124,7 @@ def main():
         for s in slots:
             if os.path.exists(f"{out}/{s}.jsonl"):
                 done |= {(s, r["case_id"]) for r in map(json.loads, open(f"{out}/{s}.jsonl", encoding="utf-8")) if not r.get("api_error")}
-    jobs = [(s, f"{d}_{side}") for d in designs for side in ("design", "tb") for s in slots if (s, f"{d}_{side}") not in done]
+    jobs = [(s, f"{d}_{side}") for d in designs for side in ((a.side,) if a.side else ("design", "tb")) for s in slots if (s, f"{d}_{side}") not in done]
     jobs.sort(key=lambda j: j[0] == "claude-opus-5.5")  # stable: Claude Opus goes last
     print(f"{out}: {len(jobs)} calls, {len(slots)} models, {len(designs)} pairs, prompt {PROMPT_VERSION}/{a.variant}, "
           f"reasoning {a.reasoning}, limit {a.max_tokens}, budget stop ${a.budget}")
