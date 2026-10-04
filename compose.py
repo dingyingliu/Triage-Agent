@@ -224,6 +224,9 @@ def write(path, top, tb, ref, spec=None):
         open(f"{path}/{name}", "w", newline="\n").write(text)
 
 
+SIM_TIMEOUT, SIM_JOBS = 30, 16  # seconds per simulation and simulations at once (compose_huge.py raises the first)
+
+
 def simulate(dirs):
     """Like build_cases.simulate, plus ref.sv, the hidden reference."""
     if not dirs:
@@ -234,9 +237,10 @@ if iverilog -Wall -Winfloop -Wno-timescale -g2012 -s tb -o sim.vvp TopModule.sv 
   timeout 30 vvp sim.vvp > sim.log 2>&1; rc=$?; [ $rc -eq 124 ] && echo timeout > status || echo ran > status
 else echo compile_error > status; fi
 rm -f sim.vvp wave.vcd"""
+    script = script.replace("timeout 30 ", f"timeout {SIM_TIMEOUT} ")
     open(f"{WORK}/sim1.sh", "w", newline="\n").write(script)
     subprocess.run(["wsl", "-e", "bash", "-c",
-                    f"cd '{wsl_path(WORK)}' && xargs -d '\\n' -P 16 -n 1 bash sim1.sh < list.txt"], check=True)
+                    f"cd '{wsl_path(WORK)}' && xargs -d '\\n' -P {SIM_JOBS} -n 1 bash sim1.sh < list.txt"], check=True)
 
 
 def result(path):
@@ -343,23 +347,9 @@ def fault_files(c, d, mods):
     return design_text(d, mods), tb_text(d, hook=(c["inst"], c["port"], c["expr"]))
 
 
-def main():
-    global REWRITES, OUT, SEED, N_DESIGNS, WORK
-    ap = argparse.ArgumentParser()
-    ap.add_argument("spec_check")
-    ap.add_argument("--rewrites", default=None, help="folder of second implementations for the design (version 3)")
-    ap.add_argument("--designs-only", action="store_true", help="stop after writing the 20 clean designs")
-    ap.add_argument("--out", default=OUT)
-    ap.add_argument("--seed", type=int, default=SEED, help="another seed builds a separate set, e.g. the hunter-only set")
-    ap.add_argument("--n-designs", type=int, default=N_DESIGNS)
-    ap.add_argument("--repeat", type=int, default=1, help="let a module appear up to this many times in one design (huge designs)")
-    ap.add_argument("--sizes", default=None, help="module counts to cycle through, e.g. 24,32,40,48 (bigger designs)")
-    a = ap.parse_args()
-    if a.sizes:
-        SIZES[:] = [int(x) for x in a.sizes.split(",")]
-    REWRITES, OUT, SEED, N_DESIGNS = a.rewrites, a.out, a.seed, a.n_designs
-    WORK = "work/" + os.path.basename(OUT) + "_build"
-    checks = [json.loads(l) for l in open(a.spec_check, encoding="utf-8")]
+def make_pool(spec_check):
+    """Step 1: the usable modules, each tested alone, and their outputs that never change (dead)."""
+    checks = [json.loads(l) for l in open(spec_check, encoding="utf-8")]
     # only "consistent" modules are used. The listed input assumptions are too noisy to filter on, and the modules
     # with real input limits (one-hot, never both 1) were all marked undecided
     flagged = {r["problem"]: r for r in checks if not r.get("parsed") or r["parsed"].get("verdict") != "consistent"}
@@ -392,6 +382,26 @@ def main():
         else:
             stats["alone_all_outputs_stuck"] += 1
     stats["pool"] = len(pool)
+    return pool, dead, stats
+
+
+def main():
+    global REWRITES, OUT, SEED, N_DESIGNS, WORK
+    ap = argparse.ArgumentParser()
+    ap.add_argument("spec_check")
+    ap.add_argument("--rewrites", default=None, help="folder of second implementations for the design (version 3)")
+    ap.add_argument("--designs-only", action="store_true", help="stop after writing the 20 clean designs")
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--seed", type=int, default=SEED, help="another seed builds a separate set, e.g. the hunter-only set")
+    ap.add_argument("--n-designs", type=int, default=N_DESIGNS)
+    ap.add_argument("--repeat", type=int, default=1, help="let a module appear up to this many times in one design (huge designs)")
+    ap.add_argument("--sizes", default=None, help="module counts to cycle through, e.g. 24,32,40,48 (bigger designs)")
+    a = ap.parse_args()
+    if a.sizes:
+        SIZES[:] = [int(x) for x in a.sizes.split(",")]
+    REWRITES, OUT, SEED, N_DESIGNS = a.rewrites, a.out, a.seed, a.n_designs
+    WORK = "work/" + os.path.basename(OUT) + "_build"
+    pool, dead, stats = make_pool(a.spec_check)
     pool = pool * a.repeat
     print("pool", len(pool), dict(stats))
 
