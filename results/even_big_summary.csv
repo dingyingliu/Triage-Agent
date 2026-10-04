@@ -1,0 +1,17 @@
+scoring,slot,pairs_right,pairs,design_right,design_wrong,design_unfinished,tb_right,tb_wrong,tb_unfinished,median_thinking_design,median_thinking_tb,baseline_pairs,baseline_pairs_right,baseline_tb_right,cost_usd,big_share,baseline_share,difference,interval_low,interval_high
+"as run, limit 128,000",claude-sonnet-5.5,10,10,10,0,0,10,0,0,1835.0,22328.0,13,13,13,3.91,,,,,
+"as run, limit 128,000",deepseek-v4-pro,4,10,10,0,0,4,6,0,10206.5,10424.5,13,12,12,0.15,,,,,
+"as run, limit 128,000",glm-5.3-flash,6,10,7,3,0,9,1,0,7766.0,21948.5,13,11,12,0.26,,,,,
+"as run, limit 128,000",gpt-6-luna,5,10,6,4,0,9,1,0,4280.0,8940.0,13,12,12,0.16,,,,,
+"as run, limit 128,000",gpt-6.1-sol,10,10,10,0,0,10,0,0,494.5,1620.0,13,13,13,1.79,,,,,
+"as run, limit 128,000",nemotron-3-ultra,4,10,9,1,0,5,5,0,10136.5,14180.5,13,10,10,1.03,,,,,
+"as run, limit 128,000","pooled, testbench side right",,10,,,,,,,,,13,,,,0.783,0.923,-0.14,-0.295,0.009
+"as run, limit 128,000","pooled, pairs right",,10,,,,,,,,,13,,,,0.65,0.91,-0.26,-0.408,-0.114
+"more than 64,000 counts as unfinished",claude-sonnet-5.5,10,10,10,0,0,10,0,0,1835.0,22328.0,13,13,13,3.91,,,,,
+"more than 64,000 counts as unfinished",deepseek-v4-pro,4,10,10,0,0,4,6,0,10206.5,10424.5,13,12,12,0.15,,,,,
+"more than 64,000 counts as unfinished",glm-5.3-flash,5,10,7,3,0,8,1,1,7766.0,21948.5,13,11,12,0.26,,,,,
+"more than 64,000 counts as unfinished",gpt-6-luna,5,10,6,4,0,9,1,0,4280.0,8940.0,13,12,12,0.16,,,,,
+"more than 64,000 counts as unfinished",gpt-6.1-sol,10,10,10,0,0,10,0,0,494.5,1620.0,13,13,13,1.79,,,,,
+"more than 64,000 counts as unfinished",nemotron-3-ultra,4,10,9,1,0,5,5,0,10136.5,14180.5,13,10,10,1.03,,,,,
+"more than 64,000 counts as unfinished","pooled, testbench side right",,10,,,,,,,,,13,,,,0.767,0.923,-0.156,-0.321,0.0
+"more than 64,000 counts as unfinished","pooled, pairs right",,10,,,,,,,,,13,,,,0.633,0.91,-0.277,-0.432,-0.122

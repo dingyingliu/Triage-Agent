@@ -1,0 +1,10 @@
+design,what_was_counted,repository,branch,commit,files,lines,lines_without_blank_and_comment,note
+Our huge design,designs_huge_b TopModule.sv,this project,,,1,9703,,265 blocks built from VerilogEval modules
+PicoRV32,the core file picorv32.v,YosysHQ/picorv32,main,ef203c2b0a3f,1,3049,2664,a small RISC-V processor core in one file
+Hazard3,the hdl folder,Wren6991/Hazard3,stable,8af992930f71,38,11824,8099,the RISC-V core in the RP2350 chip by its own readme. largest file hazard3_csr.v 1642 lines
+Ibex,the rtl folder,lowRISC/ibex,master,654ac71f91f7,33,24790,17610,a small RISC-V core. largest file ibex_core.sv 2523 lines
+CVA6,the core folder without submodules,openhwgroup/cva6,master,81245a47fad8,118,44495,33428,a 64-bit RISC-V core. the floating point unit is a submodule and is not counted. largest file csr_regfile.sv 3207 lines
+OpenTitan shared blocks,hw/ip files under an rtl folder,lowRISC/opentitan,master,8cfac43aa637,699,316282,219155,41 blocks. largest i3c 41823 lines. median block 4467 lines
+OpenTitan Earl Grey top,hw/top_earlgrey files under an rtl folder,lowRISC/opentitan,master,8cfac43aa637,136,146148,105722,the top level and generated code of one chip
+OpenTitan vendored code,hw/vendor files under an rtl folder,lowRISC/opentitan,master,8cfac43aa637,40,25558,18141,includes the Ibex core
+OpenTitan all hardware,every file under hw whose path has an rtl folder,lowRISC/opentitan,master,8cfac43aa637,1171,778706,552798,three chip variants together so it overstates one chip
